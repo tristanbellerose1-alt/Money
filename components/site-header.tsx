@@ -4,7 +4,7 @@ import { useEffect, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { LanguageSwitch, useCopy } from "@/components/language";
 import { Logo } from "@/components/logo";
-import { clubHref, waitlistHref } from "@/lib/site";
+import { waitlistHref } from "@/lib/site";
 
 function Arrow() {
   return (
@@ -35,10 +35,11 @@ export function SiteHeader() {
   const { t } = useCopy();
   const [open, setOpen] = useState(false);
   const links = [
-    { label: t.nav.club, href: clubHref },
+    { label: t.nav.club, href: "/#club" },
     { label: t.nav.trading, href: "/#trading" },
-    { label: t.nav.network, href: "/#network" },
-    { label: t.nav.events, href: "/#events" },
+    { label: t.nav.education, href: "/#education" },
+    { label: t.nav.network, href: "/#reseau" },
+    { label: t.nav.room, href: "/#salle" },
     { label: t.nav.membership, href: "/#membership" },
   ];
 
@@ -75,7 +76,7 @@ export function SiteHeader() {
               <Logo />
             </Link>
             <span className="hidden h-5 w-px bg-ivory/25 md:block" aria-hidden />
-            <nav className="hidden items-center md:flex" aria-label={t.nav.primary}>
+            <nav className="hidden items-center xl:flex" aria-label={t.nav.primary}>
               {links.map((item) => (
                 <a
                   key={item.href}
@@ -93,7 +94,7 @@ export function SiteHeader() {
           <a
             href={waitlistHref}
             onClick={(event) => goToSection(event, waitlistHref)}
-            className="pill group hidden md:inline-flex"
+            className="pill group hidden xl:inline-flex"
           >
             <Arrow />
             {t.nav.waitlist}
@@ -101,7 +102,7 @@ export function SiteHeader() {
 
           <button
             type="button"
-            className="flex h-11 w-11 items-center justify-center text-ivory md:hidden"
+            className="flex h-11 w-11 items-center justify-center text-ivory xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((value) => !value)}
@@ -130,7 +131,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div className="md:hidden">
+      <div className="xl:hidden">
         {open ? (
           <button
             type="button"

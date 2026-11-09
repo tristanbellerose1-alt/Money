@@ -22,17 +22,18 @@ export default function OpenGraphImage() {
         <div style={{ fontSize: 28, letterSpacing: 8 }}>MONEY</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 22, letterSpacing: 4, color: "#2F6BFF" }}>
-            CLUB DE TRADING PRIVÉ
+            CLUB PRIVÉ · QUÉBEC
           </div>
           <div
             style={{
               marginTop: 18,
-              fontSize: 64,
+              fontSize: 58,
               lineHeight: 1.05,
               letterSpacing: -1.5,
+              maxWidth: 900,
             }}
           >
-            Là où les traders se rencontrent.
+            Le club privé des traders et des bâtisseurs.
           </div>
         </div>
       </div>
