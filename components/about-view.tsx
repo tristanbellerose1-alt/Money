@@ -8,20 +8,23 @@ export function AboutView() {
   const { t } = useCopy();
 
   return (
-    <article className="bg-ivory pt-28 pb-24">
-      <div className={frame}>
-        <p className="font-serif text-lg italic text-blue">{t.founders.kicker}</p>
-        <h1 className="mt-5 max-w-3xl font-serif text-[2rem] leading-[1.15] font-normal tracking-[-0.02em] text-ink sm:text-[2.6rem]">
-          {t.founders.title}
-        </h1>
-        <div className="mt-8 max-w-2xl space-y-4 text-[15px] leading-[1.75] text-muted sm:text-base">
-          {t.founders.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+    <article className="bg-ivory pt-40 pb-28 sm:pt-48">
+      <div className={`${frame} grid gap-10 lg:grid-cols-12`}>
+        <p className="eyebrow hero-fade text-muted lg:col-span-3">{t.founders.eyebrow}</p>
+        <div className="lg:col-span-8">
+          <h1 className="headline hero-fade max-w-[18ch]">{t.founders.title}</h1>
+          <div className="mt-14 grid gap-8 md:grid-cols-3">
+            {t.founders.paragraphs.map((paragraph) => (
+              <p key={paragraph} className="border-t border-ink/15 pt-6 text-[15px] leading-relaxed text-muted">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+          <Link href="/#founders" className="btn btn-ghost mt-14">
+            <span aria-hidden>←</span>
+            {t.founders.back}
+          </Link>
         </div>
-        <Link href="/#founders" className="pill pill-ink mt-10">
-          {t.founders.back}
-        </Link>
       </div>
     </article>
   );

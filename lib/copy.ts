@@ -1,7 +1,17 @@
 export type Lang = "fr" | "en";
 
 type Line = { title: string; body: string };
-type Person = { name: string; role: string; city: string; tags: string[] };
+type Spec = { label: string; value: string };
+
+export type Discipline = {
+  id: string;
+  name: string;
+  line: string;
+  body: string;
+  image: string;
+  alt: string;
+  specs: Spec[];
+};
 
 export type Copy = {
   skip: string;
@@ -17,98 +27,52 @@ export type Copy = {
     primary: string;
     mobile: string;
     club: string;
-    trading: string;
-    education: string;
+    disciplines: string;
     network: string;
-    room: string;
     membership: string;
     waitlist: string;
-    waitlistShort: string;
     openMenu: string;
     closeMenu: string;
     language: string;
   };
   hero: {
-    kicker: string;
+    eyebrow: string;
+    title: string[];
+    body: string;
+    primary: string;
+    secondary: string;
+    scroll: string;
+    alt: string;
+  };
+  intro: { eyebrow: string; statement: string; body: string; not: string[] };
+  disciplines: { eyebrow: string; title: string; body: string; choose: string; items: Discipline[] };
+  figures: { eyebrow: string; items: { value: number; label: string }[]; note: string };
+  desk: {
+    eyebrow: string;
     title: string;
     body: string;
-    waitlist: string;
-    explore: string;
-    index: { href: string; index: string; label: string }[];
-  };
-  tape: { label: string; items: string[] };
-  ascent: {
-    kicker: string;
-    title: string;
-    note: string;
-    floors: { index: string; title: string; body: string }[];
-  };
-  study: {
-    kicker: string;
-    title: string;
-    hint: string;
-    items: { title: string; body: string }[];
-  };
-  photos: { desk: string; city: string; table: string };
-  position: {
-    kicker: string;
-    title: string;
-    lead: string;
-    paragraphs: string[];
-    notTitle: string;
-    not: string[];
-    is: string;
-  };
-  trading: {
-    index: string;
-    kicker: string;
-    title: string;
-    body: string;
-    points: string[];
     noteLabel: string;
     notRecommendation: string;
-    rooms: { id: string; label: string }[];
-    activeRoom: string;
-    desk: string;
+    market: string;
     symbol: string;
     disclaimer: string;
     fields: Line[];
-  };
-  education: {
-    index: string;
-    kicker: string;
-    title: string;
-    body: string;
-    personalTitle: string;
-    personal: string[];
-    buildTitle: string;
-    build: string[];
-    line: string;
+    image: string;
   };
   network: {
-    index: string;
-    kicker: string;
+    eyebrow: string;
     title: string;
     body: string;
-    businessTitle: string;
-    business: string;
-    peopleNote: string;
-    people: Person[];
+    alt: string;
+    profilesTitle: string;
+    profiles: Line[];
+    note: string;
   };
-  room: {
-    index: string;
-    kicker: string;
-    title: string;
-    body: string;
-    gatherings: Line[];
-    cities: string;
-    later: string;
-  };
-  members: { kicker: string; title: string; profiles: Line[] };
-  membership: { kicker: string; title: string; terms: Line[]; note: string };
-  founding: { kicker: string; title: string; body: string; benefits: string[]; cta: string };
-  founders: { kicker: string; title: string; paragraphs: string[]; back: string };
-  closing: { title: string; body: string };
+  room: { eyebrow: string; title: string; body: string; gatherings: Line[]; city: string; alt: string };
+  membership: { eyebrow: string; title: string; body: string; terms: Line[]; note: string };
+  founding: { eyebrow: string; title: string; body: string; benefits: string[]; cta: string; alt: string };
+  founders: { eyebrow: string; title: string; paragraphs: string[]; back: string };
+  closing: { eyebrow: string; title: string; body: string };
   form: {
     name: string;
     email: string;
@@ -120,239 +84,231 @@ export type Copy = {
     kept: string;
     notOpen: string;
   };
-  footer: { line: string; contact: string; club: string; label: string };
-  contact: { kicker: string; title: string; body: string };
+  footer: { line: string; contact: string; founders: string; club: string; label: string; legal: string };
+  contact: { eyebrow: string; title: string; body: string };
 };
 
 export const copy: Record<Lang, Copy> = {
   fr: {
     skip: "Aller au contenu",
     meta: {
-      homeTitle: "MONEY — Le club privé des traders et des bâtisseurs.",
+      homeTitle: "MONEY — Le club privé des traders et des bâtisseurs",
       description:
-        "MONEY est un club privé qui commence au Québec. Le trading est la culture commune. Le club réunit des traders, des professionnels de la finance, des entrepreneurs et des personnes ambitieuses.",
+        "MONEY est un club privé né à Montréal. Le trading réunit ses membres. La finance personnelle, la fiscalité, la finance corporative, l’immobilier et le réseau les font avancer.",
       aboutTitle: "Fondateurs — MONEY",
-      aboutDescription:
-        "MONEY a été fondé par deux traders qui cherchaient un club sérieux, pas un groupe de signaux et pas une formation.",
+      aboutDescription: "MONEY a été fondé par deux traders qui cherchaient un club sérieux.",
       contactTitle: "Contact — MONEY",
-      contactDescription: "Rejoindre la liste des fondateurs de MONEY. Les candidatures ne sont pas ouvertes.",
+      contactDescription: "Rejoindre la liste des membres fondateurs de MONEY.",
     },
     nav: {
-      primary: "Principal",
-      mobile: "Mobile",
+      primary: "Navigation principale",
+      mobile: "Navigation mobile",
       club: "Le club",
-      trading: "Trading",
-      education: "Savoir",
+      disciplines: "Disciplines",
       network: "Réseau",
-      room: "La salle",
       membership: "Adhésion",
       waitlist: "Rejoindre la liste",
-      waitlistShort: "REJOINDRE LA LISTE",
       openMenu: "Ouvrir le menu",
       closeMenu: "Fermer le menu",
       language: "Langue",
     },
     hero: {
-      kicker: "Salle des marchés · Québec",
-      title: "Entre. Monte.",
-      body: "MONEY est le club privé des traders ambitieux. La passion des marchés est la porte. Ensuite, on approfondit la finance personnelle, la fiscalité, la finance corporative et l’immobilier, avec des gens qui veulent réussir.",
-      waitlist: "Rejoindre la liste",
-      explore: "Monter dans le club",
-      index: [
-        { href: "#monter", index: "01", label: "Monter" },
-        { href: "#trading", index: "02", label: "Trading" },
-        { href: "#education", index: "03", label: "Savoir" },
-        { href: "#reseau", index: "04", label: "Réseau" },
-      ],
+      eyebrow: "Club privé — Montréal",
+      title: ["Le club privé", "des traders", "et des bâtisseurs."],
+      body: "Pour les traders ambitieux qui veulent aller plus loin que le graphique : finance personnelle, fiscalité, finance corporative, immobilier, et un réseau qui tire vers le haut.",
+      primary: "Rejoindre la liste",
+      secondary: "Découvrir le club",
+      scroll: "Défiler",
+      alt: "Le centre-ville au crépuscule, dans le brouillard.",
     },
-    tape: {
-      label: "Le langage de la salle. Exemples, pas des cours.",
-      items: ["Futures", "Actions", "Forex", "Finance personnelle", "Fiscalité", "Finance corporative", "Immobilier", "Réseau", "Québec"],
+    intro: {
+      eyebrow: "Le club",
+      statement: "Le trading nous réunit. L’ambition nous fait avancer.",
+      body: "MONEY rassemble des traders, des professionnels de la finance et des entrepreneurs qui prennent leur progression au sérieux. On y vient pour les marchés. On y reste pour les personnes, le savoir et ce qui peut se bâtir ensemble.",
+      not: ["Pas un groupe de signaux", "Pas un Discord de trading", "Pas une formation à vendre"],
     },
-    ascent: {
-      kicker: "L’ascension",
-      title: "Six étages. Une ambition.",
-      note: "On monte ensemble. Rien ici n’est un rendement promis.",
-      floors: [
-        { index: "01", title: "Trading", body: "Futures, actions, forex. Le processus, les journaux, les revues. Pas les signaux." },
-        { index: "02", title: "Finance personnelle", body: "Budget, crédit, patrimoine. La base, tenue avec sérieux." },
-        { index: "03", title: "Fiscalité", body: "L’impôt personnel, compris avant la décision." },
-        { index: "04", title: "Finance corporative", body: "Lire une entreprise, sa structure, son capital." },
-        { index: "05", title: "Immobilier", body: "L’actif, le financement, le risque. Sans formule magique." },
-        { index: "06", title: "Le réseau", body: "Des personnes qui tirent vers le haut. Aucune affaire n’est garantie." },
-      ],
-    },
-    study: {
-      kicker: "Approfondir",
-      title: "Ce que les membres vont chercher plus loin.",
-      hint: "Défile sur le côté.",
+    disciplines: {
+      eyebrow: "Disciplines",
+      title: "Six disciplines. Un même niveau d’exigence.",
+      body: "Le trading est la porte d’entrée. Le club couvre tout ce qui construit une trajectoire financière solide.",
+      choose: "Choisir une discipline",
       items: [
-        { title: "Trading", body: "Une culture de processus. Les idées s’écrivent, se critiquent, se revoient." },
-        { title: "Finance personnelle", body: "Tenir son budget, son crédit, et la direction de son patrimoine." },
-        { title: "Fiscalité", body: "Comprendre l’impôt des personnes avant de parler de gain." },
-        { title: "Finance corporative", body: "Lire un bilan, une structure, une décision de capital." },
-        { title: "Immobilier", body: "Regarder un actif comme un risque, pas comme une affiche." },
-        { title: "Bâtir", body: "Parfois, créer avec d’autres membres. Seulement si les personnes sont les bonnes." },
+        {
+          id: "trading",
+          name: "Trading",
+          line: "Le point de rassemblement.",
+          body: "Futures, actions, forex. Les membres partagent leur processus, écrivent leurs idées et revoient leurs trades. La culture du club est celle du processus, jamais celle du signal.",
+          image: "/club/lp-desk.jpg",
+          alt: "Un membre écrit dans un carnet devant son poste.",
+          specs: [
+            { label: "Marchés", value: "Futures, actions, forex" },
+            { label: "Format", value: "Salles, journaux, revues post-trade" },
+            { label: "Principe", value: "Le processus avant le résultat" },
+          ],
+        },
+        {
+          id: "personal",
+          name: "Finance personnelle",
+          line: "La base, tenue avec sérieux.",
+          body: "Budget, crédit, endettement, épargne. Avant de chercher le prochain trade, les membres tiennent leurs propres finances avec la même rigueur.",
+          image: "/club/lp-library.jpg",
+          alt: "Une salle de lecture en béton et en chêne.",
+          specs: [
+            { label: "Sujets", value: "Budget, crédit, endettement" },
+            { label: "Horizon", value: "Patrimoine à long terme" },
+            { label: "Principe", value: "Comprendre avant d’investir" },
+          ],
+        },
+        {
+          id: "tax",
+          name: "Fiscalité",
+          line: "L’impôt, compris avant la décision.",
+          body: "Fiscalité personnelle, revenus de placement, gains et pertes. Les membres en parlent pour comprendre. Ce ne sont pas des avis fiscaux.",
+          image: "/club/lp-papers.jpg",
+          alt: "Des documents et une plume sur une table de pierre.",
+          specs: [
+            { label: "Sujets", value: "Impôt personnel, revenus de placement" },
+            { label: "Contexte", value: "Québec et Canada" },
+            { label: "Principe", value: "Des échanges, pas un avis professionnel" },
+          ],
+        },
+        {
+          id: "corporate",
+          name: "Finance corporative",
+          line: "Lire une entreprise comme un marché.",
+          body: "États financiers, structure du capital, évaluation. Pour comprendre ce que l’on achète, ce que l’on bâtit, et avec qui l’on s’associe.",
+          image: "/club/lp-board.jpg",
+          alt: "Une salle du conseil au-dessus de la ville.",
+          specs: [
+            { label: "Sujets", value: "États financiers, capital, évaluation" },
+            { label: "Usage", value: "Analyser, s’associer, bâtir" },
+            { label: "Principe", value: "Les chiffres avant l’histoire" },
+          ],
+        },
+        {
+          id: "realestate",
+          name: "Immobilier",
+          line: "L’actif, le financement, le risque.",
+          body: "Lire un immeuble comme un actif : son financement, son rendement, ce qui peut mal tourner. Sans formule magique.",
+          image: "/club/lp-facade.jpg",
+          alt: "Une façade de pierre et de verre.",
+          specs: [
+            { label: "Sujets", value: "Acquisition, financement, levier" },
+            { label: "Regard", value: "Le risque avant le rendement" },
+            { label: "Principe", value: "Aucune promesse de gain" },
+          ],
+        },
+        {
+          id: "build",
+          name: "Bâtir",
+          line: "Parfois, créer ensemble.",
+          body: "Quand les bonnes personnes se rencontrent, des collaborations, des investissements et des entreprises peuvent naître. Le club rend la rencontre possible. Il ne garantit rien d’autre.",
+          image: "/club/lp-lounge.jpg",
+          alt: "Un salon privé au crépuscule.",
+          specs: [
+            { label: "Forme", value: "Collaborations, associations, projets" },
+            { label: "Condition", value: "Les bonnes personnes" },
+            { label: "Principe", value: "Aucune affaire garantie" },
+          ],
+        },
       ],
     },
-    photos: {
-      desk: "Un bureau de marché, la nuit. Image d’ambiance, pas une salle du club.",
-      city: "Des tours vues d’en bas.",
-      table: "Une table privée. Image d’ambiance, pas un dîner déjà tenu.",
+    figures: {
+      eyebrow: "Le club en chiffres",
+      items: [
+        { value: 100, label: "places de membres fondateurs" },
+        { value: 6, label: "disciplines" },
+        { value: 1, label: "première ville : Montréal" },
+        { value: 0, label: "signal de trading" },
+      ],
+      note: "Ce sont des intentions de lancement, pas des résultats.",
     },
-    position: {
-      kicker: "Le club",
-      title: "Une identité. Pas un produit à consommer.",
-      lead: "Le trading est le point de rassemblement. L’ambition est plus large.",
-      paragraphs: [
-        "MONEY est un club privé pour des gens qui veulent progresser financièrement, approfondir ce qu’ils comprennent, développer des relations d’affaires, investir et, éventuellement, créer quelque chose ensemble.",
-        "On y entre pour les personnes et pour la culture, pas pour un fil de messages de plus.",
-      ],
-      notTitle: "Ce que MONEY n’est pas",
-      not: [
-        "Un groupe de signaux",
-        "Un Discord de trading",
-        "Une formation pour devenir trader",
-        "Un simple groupe de networking",
-        "Une plateforme qui vend des formations",
-      ],
-      is: "Un club, avec une culture, des membres, une salle et un réseau.",
-    },
-    trading: {
-      index: "01",
-      kicker: "Trading",
-      title: "Le point de rassemblement.",
-      body: "Futures, actions, forex et les autres marchés. Les membres partagent leur processus et remettent leurs idées en question. MONEY n’est pas un service de signaux.",
-      points: [
-        "Discussions et analyses de marché",
-        "Idées et stratégies, écrites avec leur raisonnement",
-        "Journaux de trading",
-        "Revues post-trade",
-        "Salles de trading et discussions vocales",
-        "Sessions de marché",
-      ],
-      noteLabel: "Note d’un membre — exemple de format",
+    desk: {
+      eyebrow: "Sur le desk",
+      title: "Chaque idée s’écrit. Chaque trade se revoit.",
+      body: "Au club, une idée n’est pas un appel. C’est un raisonnement écrit, que les autres membres peuvent questionner. Voici le format.",
+      noteLabel: "Format d’une note de membre",
       notRecommendation: "Pas une recommandation",
-      rooms: [
-        { id: "rooms", label: "Salles de trading" },
-        { id: "ideas", label: "Idées" },
-        { id: "journals", label: "Journaux" },
-        { id: "reviews", label: "Revues post-trade" },
-        { id: "macro", label: "Marché" },
-        { id: "voice", label: "Voix" },
-      ],
-      activeRoom: "ideas",
-      desk: "Futures",
-      symbol: "ES — SHORT",
-      disclaimer:
-        "Illustration d’une note. Ce n’est pas une idée en cours, ni un signal, ni une invitation à prendre position.",
+      market: "Futures",
+      symbol: "ES — Short",
+      disclaimer: "Exemple de format. Ce n’est ni une idée en cours, ni un signal, ni une invitation à prendre position.",
       fields: [
         { title: "Thèse", body: "Pourquoi l’idée existe, dans les mots du membre." },
         { title: "Entrée", body: "La condition qui ouvrirait le trade." },
         { title: "Invalidation", body: "Le point où l’idée est fausse." },
-        { title: "Risque", body: "Taille et perte, définies avant l’ordre." },
+        { title: "Risque", body: "Taille et perte maximale, définies avant l’ordre." },
         { title: "Gestion", body: "Comment le trade est mené s’il bouge." },
         { title: "Revue", body: "Ce qui était prévu, ce qui a été fait, ce qui change." },
       ],
-    },
-    education: {
-      index: "02",
-      kicker: "Éducation",
-      title: "Développer ce que l’on comprend.",
-      body: "Le club est aussi un endroit pour les connaissances financières et entrepreneuriales. Ce n’est pas une école, et il n’y a pas de formation à acheter.",
-      personalTitle: "Finance personnelle",
-      personal: [
-        "Budget et finances personnelles",
-        "Crédit et endettement",
-        "Fiscalité personnelle",
-        "Investissement",
-      ],
-      buildTitle: "Bâtir",
-      build: [
-        "Lire une décision d’affaires",
-        "Parler d’association sans promesse",
-        "Créer, seulement quand les personnes sont les bonnes",
-      ],
-      line: "On apprend au contact des membres. On n’achète pas un programme.",
+      image: "/club/lp-desk.jpg",
     },
     network: {
-      index: "03",
-      kicker: "Réseau",
-      title: "Parfois, l’avantage est une personne.",
-      body: "Vous n’entrez pas dans une conversation. Vous entrez dans un réseau de traders, de professionnels de la finance, d’entrepreneurs et de personnes ambitieuses.",
-      businessTitle: "Les relations peuvent devenir autre chose.",
-      business:
-        "Des collaborations, des introductions, des conversations d’investissement, et parfois l’idée de créer ensemble. Le club rend la rencontre possible. Il ne garantit ni l’entente, ni l’embauche, ni l’associé, ni le capital.",
-      peopleNote: "Profils illustratifs. Pas des membres actuels. Pas des résultats.",
-      people: [
-        { name: "Alex", role: "Trader futures", city: "Montréal", tags: ["Futures", "Macro"] },
-        { name: "Sarah", role: "Recherche", city: "Québec", tags: ["Actions", "Finance"] },
-        { name: "Marc", role: "Entrepreneur", city: "Montréal", tags: ["Bâtisseur", "Fintech"] },
-        { name: "Thomas", role: "Trader financé", city: "Toronto", tags: ["Prop", "Futures"] },
+      eyebrow: "Réseau",
+      title: "Les bonnes personnes changent la trajectoire.",
+      body: "Un réseau de gens qui visent plus haut et qui tirent les autres avec eux. Des introductions, des conversations sérieuses, et parfois des projets.",
+      alt: "Un dîner privé entre membres. Image d’ambiance.",
+      profilesTitle: "Pour qui",
+      profiles: [
+        { title: "Le trader", body: "Indépendant ou financé, il cherche des pairs, pas un flux de signaux." },
+        { title: "Le professionnel de la finance", body: "Il travaille déjà dans les marchés et veut un cercle plus large." },
+        { title: "L’entrepreneur", body: "Il bâtit quelque chose et veut des relations qui comprennent les marchés." },
+        { title: "L’ambitieux", body: "Il veut progresser financièrement, auprès de gens exigeants." },
       ],
+      note: "Images d’ambiance. Ce ne sont pas des membres actuels.",
     },
     room: {
-      index: "04",
-      kicker: "La salle",
+      eyebrow: "La salle",
       title: "Le club existe aussi hors de l’écran.",
-      body: "MONEY commence au Québec. Montréal est la première salle. Aucune de ces rencontres n’a encore eu lieu : ce qui suit est l’intention, pas un calendrier passé.",
+      body: "Montréal sera la première salle. Ces rencontres sont prévues, aucune n’a encore eu lieu.",
       gatherings: [
         { title: "Dîners privés", body: "Peu de personnes. Des conversations sérieuses." },
-        { title: "Sessions de marché", body: "Reprendre la semaine, sans signal à recopier." },
-        { title: "Rencontres", body: "Mettre un visage sur les personnes du club." },
-        { title: "Un sommet", body: "Une salle, plus tard, quand le club le justifie." },
+        { title: "Sessions de marché", body: "Reprendre la semaine ensemble, sans signal à recopier." },
+        { title: "Rencontres", body: "Mettre un visage sur les membres du club." },
+        { title: "Sommet annuel", body: "Une salle, plus tard, quand le club le justifiera." },
       ],
-      cities: "Québec · Montréal",
-      later: "D’autres villes pourront suivre. Elles ne sont pas annoncées.",
-    },
-    members: {
-      kicker: "Les membres",
-      title: "Pour des gens qui prennent cela au sérieux.",
-      profiles: [
-        { title: "Le trader", body: "Indépendant ou financé. Il cherche des pairs, pas un flux de signaux." },
-        { title: "Le professionnel de la finance", body: "Il travaille déjà dans les marchés et veut un cercle plus large." },
-        { title: "L’entrepreneur", body: "Il construit quelque chose et veut des relations qui comprennent les marchés." },
-        { title: "La personne ambitieuse", body: "Elle veut progresser financièrement et apprendre auprès de gens exigeants." },
-      ],
+      city: "Montréal",
+      alt: "Une table privée à la lumière basse.",
     },
     membership: {
-      kicker: "Adhésion",
-      title: "Comment on entre.",
+      eyebrow: "Adhésion",
+      title: "Une adhésion, pas un abonnement.",
+      body: "On entre dans MONEY sur candidature. Le nombre de places est limité pour garder la qualité des échanges.",
       terms: [
-        { title: "Le club", body: "Une communauté privée. Des discussions, des salles, des profils." },
-        { title: "Le trading", body: "Le processus, les journaux, les revues. Pas les signaux." },
-        { title: "L’éducation", body: "Des échanges sur la finance personnelle et sur ce que les membres construisent." },
-        { title: "Le réseau et la salle", body: "Des introductions et, quand elles existent, des rencontres. Rien n’est garanti." },
+        { title: "Le club", body: "Une communauté privée : discussions, salles, profils de membres." },
+        { title: "Le trading", body: "Le processus, les journaux, les revues. Jamais de signaux." },
+        { title: "Le savoir", body: "Finance personnelle, fiscalité, finance corporative, immobilier." },
+        { title: "Le réseau", body: "Des introductions et, lorsqu’elles existent, des rencontres. Rien n’est garanti." },
       ],
-      note: "Les candidatures ouvrent périodiquement.",
+      note: "Les candidatures ouvrent périodiquement. Aucun prix n’est annoncé avant l’ouverture.",
     },
     founding: {
-      kicker: "Les 100 fondateurs",
+      eyebrow: "Membres fondateurs",
       title: "La première génération de MONEY.",
-      body: "Cent personnes. Pas dix mille. Celles qui ont leur place dans la première salle, au Québec.",
+      body: "Cent places. Pour celles et ceux qui veulent être dans la première salle.",
       benefits: [
-        "Statut de fondateur à vie",
-        "Profil de membre fondateur",
-        "Accès prioritaire quand la salle ouvrira",
+        "Statut de membre fondateur à vie",
+        "Accès prioritaire à l’ouverture",
         "Tarif d’adhésion préférentiel",
         "Groupe privé des fondateurs",
-        "Un mot à dire sur la culture du club",
+        "Une voix sur la culture du club",
       ],
       cta: "Rejoindre la liste des fondateurs",
+      alt: "Un salon privé, le soir.",
     },
     founders: {
-      kicker: "Fondateurs",
-      title: "Bâti par des traders. Bâti pour un club.",
+      eyebrow: "Fondateurs",
+      title: "Bâti par des traders. Pensé comme un club.",
       paragraphs: [
-        "Fondé par deux traders aux parcours différents, et la même obsession : les marchés.",
+        "MONEY a été fondé par deux traders aux parcours différents et à la même obsession : les marchés.",
         "L’un construit son chemin vers une rentabilité constante. L’autre trade déjà avec un compte financé.",
-        "Nous avons bâti MONEY parce que nous ne trouvions pas un endroit sérieux : échanger sur le processus, apprendre, se connaître, et laisser la place à ce qui peut naître entre les personnes.",
+        "Nous ne trouvions pas d’endroit sérieux pour échanger sur le processus, apprendre au-delà du trading et rencontrer des gens qui visent haut. Nous l’avons donc créé.",
       ],
       back: "Retour au club",
     },
     closing: {
+      eyebrow: "Liste des fondateurs",
       title: "La prochaine étape commence avec les bonnes personnes.",
-      body: "Rejoignez la liste des fondateurs.",
+      body: "Laissez vos coordonnées. Vous serez parmi les premiers informés de l’ouverture des candidatures.",
     },
     form: {
       name: "Nom",
@@ -361,244 +317,244 @@ export const copy: Record<Lang, Copy> = {
       focus: "Ce que vous faites",
       submit: "Rejoindre la liste",
       error: "Un nom et un courriel valide sont requis.",
-      note: "Rien n’est envoyé. La liste n’est pas encore ouverte, donc ceci ne confirme pas de place.",
+      note: "Rien n’est envoyé pour l’instant : la liste n’est pas encore ouverte et ceci ne confirme pas de place.",
       kept: "Conservé sur cet appareil. Rien n’a été envoyé.",
       notOpen: "{name}, la liste des fondateurs n’est pas encore ouverte. Ceci ne confirme pas de place.",
     },
     footer: {
-      line: "Le trading est la langue commune. Le club, ce sont les personnes.",
+      line: "Le club privé des traders et des bâtisseurs.",
       contact: "Contact",
-      club: "Club privé · Québec",
+      founders: "Fondateurs",
+      club: "Montréal, Québec",
       label: "Pied de page",
+      legal: "MONEY ne fournit aucun conseil financier, fiscal ou en placement, ni aucun signal de trading.",
     },
     contact: {
-      kicker: "Contact",
+      eyebrow: "Contact",
       title: "Rejoindre la liste des fondateurs.",
-      body: "Instagram, X, YouTube et Discord sont les futurs canaux du club. Les liens mènent à ces plateformes. Ce ne sont pas encore des profils MONEY actifs.",
+      body: "Instagram, X, YouTube et Discord seront les canaux du club. Ces liens mènent aux plateformes ; les profils MONEY ne sont pas encore actifs.",
     },
   },
   en: {
     skip: "Skip to content",
     meta: {
-      homeTitle: "MONEY — The private club for traders and builders.",
+      homeTitle: "MONEY — The private club for traders and builders",
       description:
-        "MONEY is a private club that starts in Quebec. Trading is the shared culture. The club brings together traders, finance professionals, entrepreneurs and ambitious people.",
+        "MONEY is a private club born in Montreal. Trading brings its members together. Personal finance, tax, corporate finance, real estate and the network move them forward.",
       aboutTitle: "Founders — MONEY",
-      aboutDescription:
-        "MONEY was founded by two traders who wanted a serious club, not a signal group and not a course.",
+      aboutDescription: "MONEY was founded by two traders who were looking for a serious club.",
       contactTitle: "Contact — MONEY",
-      contactDescription: "Join the MONEY founding list. Applications are not open.",
+      contactDescription: "Join the MONEY founding member list.",
     },
     nav: {
-      primary: "Primary",
-      mobile: "Mobile",
+      primary: "Main navigation",
+      mobile: "Mobile navigation",
       club: "The club",
-      trading: "Trading",
-      education: "Study",
+      disciplines: "Disciplines",
       network: "Network",
-      room: "The room",
       membership: "Membership",
       waitlist: "Join the list",
-      waitlistShort: "JOIN THE LIST",
       openMenu: "Open menu",
       closeMenu: "Close menu",
       language: "Language",
     },
     hero: {
-      kicker: "Trading floor · Quebec",
-      title: "Enter. Rise.",
-      body: "MONEY is the private club for ambitious traders. A passion for markets is the door. Then members go deeper on personal finance, tax, corporate finance and real estate, with people who want to succeed.",
-      waitlist: "Join the list",
-      explore: "Rise into the club",
-      index: [
-        { href: "#monter", index: "01", label: "Rise" },
-        { href: "#trading", index: "02", label: "Trading" },
-        { href: "#education", index: "03", label: "Study" },
-        { href: "#reseau", index: "04", label: "Network" },
-      ],
+      eyebrow: "Private club — Montreal",
+      title: ["The private club", "for traders", "and builders."],
+      body: "For ambitious traders who want to go further than the chart: personal finance, tax, corporate finance, real estate, and a network that pulls you upward.",
+      primary: "Join the list",
+      secondary: "Discover the club",
+      scroll: "Scroll",
+      alt: "Downtown at dusk, in the fog.",
     },
-    tape: {
-      label: "The language of the floor. Examples, not prices.",
-      items: ["Futures", "Equities", "Forex", "Personal finance", "Tax", "Corporate finance", "Real estate", "Network", "Quebec"],
+    intro: {
+      eyebrow: "The club",
+      statement: "Trading brings us together. Ambition moves us forward.",
+      body: "MONEY brings together traders, finance professionals and entrepreneurs who take their progress seriously. You come for the markets. You stay for the people, the knowledge, and what can be built together.",
+      not: ["Not a signal group", "Not a trading Discord", "Not a course for sale"],
     },
-    ascent: {
-      kicker: "The ascent",
-      title: "Six floors. One ambition.",
-      note: "You climb with other people. Nothing here is a promised return.",
-      floors: [
-        { index: "01", title: "Trading", body: "Futures, equities, forex. Process, journals, reviews. Not signals." },
-        { index: "02", title: "Personal finance", body: "Budget, credit, wealth. The base, kept seriously." },
-        { index: "03", title: "Tax", body: "Personal tax, understood before the decision." },
-        { index: "04", title: "Corporate finance", body: "Reading a company, its structure, its capital." },
-        { index: "05", title: "Real estate", body: "The asset, the financing, the risk. No magic formula." },
-        { index: "06", title: "The network", body: "People who pull upward. No deal is guaranteed." },
-      ],
-    },
-    study: {
-      kicker: "Go deeper",
-      title: "What members push further.",
-      hint: "Scroll sideways.",
+    disciplines: {
+      eyebrow: "Disciplines",
+      title: "Six disciplines. One standard.",
+      body: "Trading is the way in. The club covers everything that builds a solid financial trajectory.",
+      choose: "Choose a discipline",
       items: [
-        { title: "Trading", body: "A culture of process. Ideas are written, challenged and reviewed." },
-        { title: "Personal finance", body: "Holding a budget, credit, and the direction of your wealth." },
-        { title: "Tax", body: "Understanding personal tax before talking about a gain." },
-        { title: "Corporate finance", body: "Reading a balance sheet, a structure, a capital decision." },
-        { title: "Real estate", body: "Looking at an asset as a risk, not as a poster." },
-        { title: "Building", body: "Sometimes creating with other members. Only when the people are right." },
+        {
+          id: "trading",
+          name: "Trading",
+          line: "The gathering point.",
+          body: "Futures, equities, forex. Members share their process, write their ideas down and review their trades. The culture is process, never signals.",
+          image: "/club/lp-desk.jpg",
+          alt: "A member writes in a notebook at the desk.",
+          specs: [
+            { label: "Markets", value: "Futures, equities, forex" },
+            { label: "Format", value: "Rooms, journals, post-trade reviews" },
+            { label: "Principle", value: "Process before outcome" },
+          ],
+        },
+        {
+          id: "personal",
+          name: "Personal finance",
+          line: "The base, kept seriously.",
+          body: "Budget, credit, debt, savings. Before looking for the next trade, members run their own finances with the same discipline.",
+          image: "/club/lp-library.jpg",
+          alt: "A reading room in concrete and oak.",
+          specs: [
+            { label: "Topics", value: "Budget, credit, debt" },
+            { label: "Horizon", value: "Long-term wealth" },
+            { label: "Principle", value: "Understand before investing" },
+          ],
+        },
+        {
+          id: "tax",
+          name: "Tax",
+          line: "Tax, understood before the decision.",
+          body: "Personal tax, investment income, gains and losses. Members discuss it to understand it. This is not tax advice.",
+          image: "/club/lp-papers.jpg",
+          alt: "Documents and a fountain pen on a stone desk.",
+          specs: [
+            { label: "Topics", value: "Personal tax, investment income" },
+            { label: "Context", value: "Quebec and Canada" },
+            { label: "Principle", value: "Discussion, not professional advice" },
+          ],
+        },
+        {
+          id: "corporate",
+          name: "Corporate finance",
+          line: "Read a company like a market.",
+          body: "Financial statements, capital structure, valuation. To understand what you buy, what you build, and who you partner with.",
+          image: "/club/lp-board.jpg",
+          alt: "A boardroom above the city.",
+          specs: [
+            { label: "Topics", value: "Statements, capital, valuation" },
+            { label: "Use", value: "Analyse, partner, build" },
+            { label: "Principle", value: "Numbers before the story" },
+          ],
+        },
+        {
+          id: "realestate",
+          name: "Real estate",
+          line: "The asset, the financing, the risk.",
+          body: "Read a building as an asset: its financing, its yield, and what can go wrong. No magic formula.",
+          image: "/club/lp-facade.jpg",
+          alt: "A stone and glass facade.",
+          specs: [
+            { label: "Topics", value: "Acquisition, financing, leverage" },
+            { label: "Lens", value: "Risk before return" },
+            { label: "Principle", value: "No promised gain" },
+          ],
+        },
+        {
+          id: "build",
+          name: "Building",
+          line: "Sometimes, creating together.",
+          body: "When the right people meet, collaborations, investments and companies can follow. The club makes the meeting possible. It guarantees nothing else.",
+          image: "/club/lp-lounge.jpg",
+          alt: "A private lounge at dusk.",
+          specs: [
+            { label: "Form", value: "Collaborations, partnerships, projects" },
+            { label: "Condition", value: "The right people" },
+            { label: "Principle", value: "No guaranteed deal" },
+          ],
+        },
       ],
     },
-    photos: {
-      desk: "A market desk at night. Atmosphere, not a room the club owns.",
-      city: "Towers, seen from below.",
-      table: "A private table. Atmosphere, not a dinner already held.",
+    figures: {
+      eyebrow: "The club in numbers",
+      items: [
+        { value: 100, label: "founding member places" },
+        { value: 6, label: "disciplines" },
+        { value: 1, label: "first city: Montreal" },
+        { value: 0, label: "trading signals" },
+      ],
+      note: "These are launch intentions, not results.",
     },
-    position: {
-      kicker: "The club",
-      title: "An identity. Not something to consume.",
-      lead: "Trading is where people gather. The ambition is wider.",
-      paragraphs: [
-        "MONEY is a private club for people who want to progress financially, deepen what they understand, build business relationships, invest and, eventually, create something together.",
-        "You join for the people and the culture, not for another feed.",
-      ],
-      notTitle: "What MONEY is not",
-      not: [
-        "A signal group",
-        "A trading Discord",
-        "A course on becoming a trader",
-        "A casual networking group",
-        "A platform that sells financial courses",
-      ],
-      is: "A club, with a culture, members, a room and a network.",
-    },
-    trading: {
-      index: "01",
-      kicker: "Trading",
-      title: "The gathering point.",
-      body: "Futures, equities, forex and other markets. Members share their process and challenge their ideas. MONEY is not a signal service.",
-      points: [
-        "Market discussion and analysis",
-        "Ideas and strategies, written with the reasoning",
-        "Trading journals",
-        "Post-trade reviews",
-        "Trading rooms and voice",
-        "Market sessions",
-      ],
-      noteLabel: "A member note — example format",
+    desk: {
+      eyebrow: "On the desk",
+      title: "Every idea is written. Every trade is reviewed.",
+      body: "In the club, an idea is not a call. It is written reasoning that other members can question. This is the format.",
+      noteLabel: "Member note format",
       notRecommendation: "Not a recommendation",
-      rooms: [
-        { id: "rooms", label: "Trading rooms" },
-        { id: "ideas", label: "Ideas" },
-        { id: "journals", label: "Journals" },
-        { id: "reviews", label: "Post-trade reviews" },
-        { id: "macro", label: "Market" },
-        { id: "voice", label: "Voice" },
-      ],
-      activeRoom: "ideas",
-      desk: "Futures",
-      symbol: "ES — SHORT",
-      disclaimer: "An illustration of a note. Not a live idea, not a signal, and not an invitation to take a position.",
+      market: "Futures",
+      symbol: "ES — Short",
+      disclaimer: "Example format. Not a live idea, not a signal, and not an invitation to take a position.",
       fields: [
         { title: "Thesis", body: "Why the idea exists, in the member’s words." },
         { title: "Entry", body: "The condition that would open the trade." },
         { title: "Invalidation", body: "The point where the idea is wrong." },
-        { title: "Risk", body: "Size and loss, defined before the order." },
+        { title: "Risk", body: "Size and maximum loss, set before the order." },
         { title: "Management", body: "How the trade is handled if it moves." },
         { title: "Review", body: "What was planned, what was done, what changes." },
       ],
-    },
-    education: {
-      index: "02",
-      kicker: "Education",
-      title: "Deepen what you understand.",
-      body: "The club is also a place for financial and entrepreneurial knowledge. It is not a school, and there is no course for sale.",
-      personalTitle: "Personal finance",
-      personal: ["Budget and personal finances", "Credit and debt", "Personal tax", "Investing"],
-      buildTitle: "Building",
-      build: [
-        "Reading a business decision",
-        "Talking about partnership without a promise",
-        "Creating something, only when the people are right",
-      ],
-      line: "You learn from members. You do not buy a program.",
+      image: "/club/lp-desk.jpg",
     },
     network: {
-      index: "03",
-      kicker: "Network",
-      title: "Sometimes the edge is a person.",
-      body: "You do not enter a conversation. You enter a network of traders, finance professionals, entrepreneurs and ambitious people.",
-      businessTitle: "Relationships can become something else.",
-      business:
-        "Collaborations, introductions, investment conversations, and sometimes the idea of building together. The club makes the meeting possible. It does not guarantee a deal, a hire, a partner or capital.",
-      peopleNote: "Illustrative profiles. Not current members. Not results.",
-      people: [
-        { name: "Alex", role: "Futures trader", city: "Montreal", tags: ["Futures", "Macro"] },
-        { name: "Sarah", role: "Research", city: "Quebec City", tags: ["Equities", "Finance"] },
-        { name: "Marc", role: "Entrepreneur", city: "Montreal", tags: ["Builder", "Fintech"] },
-        { name: "Thomas", role: "Funded trader", city: "Toronto", tags: ["Prop", "Futures"] },
-      ],
-    },
-    room: {
-      index: "04",
-      kicker: "The room",
-      title: "The club also exists off the screen.",
-      body: "MONEY starts in Quebec. Montreal is the first room. None of these gatherings have happened. What follows is the intention, not a past calendar.",
-      gatherings: [
-        { title: "Private dinners", body: "Few people. Serious conversations." },
-        { title: "Market sessions", body: "Working through the week, with nothing to copy." },
-        { title: "Meetups", body: "A face for the people in the club." },
-        { title: "A summit", body: "One room, later, when the club earns it." },
-      ],
-      cities: "Quebec · Montreal",
-      later: "Other cities may follow. They are not announced.",
-    },
-    members: {
-      kicker: "Members",
-      title: "For people who take this seriously.",
+      eyebrow: "Network",
+      title: "The right people change the trajectory.",
+      body: "A network of people who aim higher and bring others with them. Introductions, serious conversations, and sometimes projects.",
+      alt: "A private dinner between members. Atmosphere image.",
+      profilesTitle: "Who it is for",
       profiles: [
-        { title: "The trader", body: "Independent or funded. Looking for peers, not a signal feed." },
+        { title: "The trader", body: "Independent or funded, looking for peers rather than a signal feed." },
         { title: "The finance professional", body: "Already working in markets, looking for a wider circle." },
         { title: "The entrepreneur", body: "Building something, and wanting relationships that understand markets." },
-        { title: "The ambitious person", body: "Wanting to progress financially and learn from demanding people." },
+        { title: "The ambitious", body: "Wanting to progress financially, among demanding people." },
       ],
+      note: "Atmosphere images. These are not current members.",
+    },
+    room: {
+      eyebrow: "The room",
+      title: "The club also exists off the screen.",
+      body: "Montreal will be the first room. These gatherings are planned; none has taken place yet.",
+      gatherings: [
+        { title: "Private dinners", body: "Few people. Serious conversations." },
+        { title: "Market sessions", body: "Working through the week together, with nothing to copy." },
+        { title: "Meetups", body: "Putting faces to the members of the club." },
+        { title: "Annual summit", body: "One room, later, when the club earns it." },
+      ],
+      city: "Montreal",
+      alt: "A private table in low light.",
     },
     membership: {
-      kicker: "Membership",
-      title: "How you enter.",
+      eyebrow: "Membership",
+      title: "A membership, not a subscription.",
+      body: "MONEY is joined by application. Places are limited to keep the quality of the conversation.",
       terms: [
-        { title: "The club", body: "A private community. Discussion, rooms, profiles." },
-        { title: "Trading", body: "Process, journals, reviews. Not signals." },
-        { title: "Education", body: "Exchange on personal finance and on what members are building." },
-        { title: "Network and room", body: "Introductions and, when they exist, gatherings. Nothing is guaranteed." },
+        { title: "The club", body: "A private community: discussion, rooms, member profiles." },
+        { title: "Trading", body: "Process, journals, reviews. Never signals." },
+        { title: "Knowledge", body: "Personal finance, tax, corporate finance, real estate." },
+        { title: "The network", body: "Introductions and, when they exist, gatherings. Nothing is guaranteed." },
       ],
-      note: "Applications open periodically.",
+      note: "Applications open periodically. No price is announced before opening.",
     },
     founding: {
-      kicker: "Founding 100",
+      eyebrow: "Founding members",
       title: "The first generation of MONEY.",
-      body: "One hundred people. Not ten thousand. The ones who belong in the first room, in Quebec.",
+      body: "One hundred places. For those who want to be in the first room.",
       benefits: [
-        "Lifetime founding status",
-        "Founding member profile",
-        "Priority when the room opens",
+        "Lifetime founding member status",
+        "Priority access at opening",
         "Preferred membership pricing",
-        "Private founding group",
-        "A say in the club’s culture",
+        "Private founders’ group",
+        "A voice in the club’s culture",
       ],
       cta: "Join the founding list",
+      alt: "A private lounge in the evening.",
     },
     founders: {
-      kicker: "Founders",
-      title: "Built by traders. Built as a club.",
+      eyebrow: "Founders",
+      title: "Built by traders. Designed as a club.",
       paragraphs: [
-        "Founded by two traders with different paths and the same obsession: the markets.",
-        "One is building toward consistent profitability. The other is already trading with a funded account.",
-        "We built MONEY because we could not find a serious place: to exchange on process, to learn, to know each other, and to leave room for what can start between people.",
+        "MONEY was founded by two traders with different paths and the same obsession: the markets.",
+        "One is building toward consistent profitability. The other already trades a funded account.",
+        "We could not find a serious place to discuss process, learn beyond trading and meet people who aim high. So we built it.",
       ],
       back: "Back to the club",
     },
     closing: {
+      eyebrow: "Founding list",
       title: "The next step starts with the right people.",
-      body: "Join the founding list.",
+      body: "Leave your details. You will be among the first to know when applications open.",
     },
     form: {
       name: "Name",
@@ -607,20 +563,22 @@ export const copy: Record<Lang, Copy> = {
       focus: "What you do",
       submit: "Join the list",
       error: "A name and a valid email are required.",
-      note: "Nothing is sent. The list is not open yet, so this does not confirm a place.",
+      note: "Nothing is sent for now: the list is not open yet and this does not confirm a place.",
       kept: "Kept on this device. Nothing was sent.",
       notOpen: "{name}, the founding list is not open yet. This does not confirm a place.",
     },
     footer: {
-      line: "Trading is the common language. The club is the people.",
+      line: "The private club for traders and builders.",
       contact: "Contact",
-      club: "Private club · Quebec",
+      founders: "Founders",
+      club: "Montreal, Quebec",
       label: "Footer",
+      legal: "MONEY does not provide financial, tax or investment advice, nor trading signals.",
     },
     contact: {
-      kicker: "Contact",
+      eyebrow: "Contact",
       title: "Join the founding list.",
-      body: "Instagram, X, YouTube and Discord are the club’s future channels. The links go to those platforms. They are not active MONEY profiles yet.",
+      body: "Instagram, X, YouTube and Discord will be the club’s channels. These links go to the platforms; MONEY profiles are not active yet.",
     },
   },
 };

@@ -1,22 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
+import { Geist } from "next/font/google";
 import { LanguageProvider, SkipLink } from "@/components/language";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { copy } from "@/lib/copy";
 import "./globals.css";
 
-const serif = Source_Serif_4({
-  subsets: ["latin"],
-  weight: ["400", "600"],
-  variable: "--font-source-serif",
-  display: "swap",
-});
-
-const sans = Source_Sans_3({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-source-sans",
+const geist = Geist({
+  subsets: ["latin", "latin-ext"],
+  weight: ["300", "400", "500"],
+  variable: "--font-geist",
   display: "swap",
 });
 
@@ -31,10 +24,13 @@ export const metadata: Metadata = {
   applicationName: "MONEY",
   keywords: [
     "MONEY",
-    "club de trading privé",
+    "club privé",
     "traders",
-    "marchés",
-    "réseau",
+    "finance personnelle",
+    "fiscalité",
+    "finance corporative",
+    "immobilier",
+    "Montréal",
   ],
   openGraph: {
     title: french.meta.homeTitle,
@@ -55,7 +51,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0b0b",
+  themeColor: "#0d0d0d",
   colorScheme: "light",
 };
 
@@ -65,11 +61,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="fr"
-      data-scroll-behavior="smooth"
-      className={`${serif.variable} ${sans.variable} h-full antialiased`}
-    >
+    <html lang="fr" data-scroll-behavior="smooth" className={`${geist.variable} h-full antialiased`}>
       <body className="min-h-full bg-ivory text-ink">
         <LanguageProvider>
           <SkipLink />

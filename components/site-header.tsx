@@ -2,29 +2,15 @@
 
 import { useEffect, useState, type MouseEvent } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { LanguageSwitch, useCopy } from "@/components/language";
 import { Logo } from "@/components/logo";
 import { waitlistHref } from "@/lib/site";
 
-function Arrow() {
-  return (
-    <svg viewBox="0 0 16 16" className="h-4 w-4" aria-hidden="true" fill="none">
-      <path
-        d="M3 8h10M9 4l4 4-4 4"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function goToSection(event: MouseEvent<HTMLAnchorElement>, href: string) {
+export function goToSection(event: MouseEvent<HTMLAnchorElement>, href: string) {
   if (typeof window === "undefined" || !href.startsWith("/#")) return;
   if (window.location.pathname !== "/") return;
-  const id = decodeURIComponent(href.slice(2));
-  const target = document.getElementById(id);
+  const target = document.getElementById(decodeURIComponent(href.slice(2)));
   if (!target) return;
   event.preventDefault();
   target.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -33,15 +19,31 @@ function goToSection(event: MouseEvent<HTMLAnchorElement>, href: string) {
 
 export function SiteHeader() {
   const { t } = useCopy();
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const overHero = pathname === "/" && !scrolled && !open;
+
   const links = [
-    { label: t.hero.index[0].label, href: "/#monter" },
-    { label: t.nav.trading, href: "/#trading" },
-    { label: t.nav.education, href: "/#education" },
+    { label: t.nav.club, href: "/#club" },
+    { label: t.nav.disciplines, href: "/#disciplines" },
     { label: t.nav.network, href: "/#reseau" },
-    { label: t.nav.room, href: "/#salle" },
-    { label: t.nav.membership, href: "/#membership" },
+    { label: t.nav.membership, href: "/#adhesion" },
   ];
+
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => setScrolled(window.scrollY > 24));
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", update);
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -59,126 +61,122 @@ export function SiteHeader() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <div className="border-b border-black/10 bg-white text-ink">
-        <div className="flex h-16 items-center justify-between px-5 sm:px-10 lg:px-16 xl:px-20">
-          <div className="flex items-center gap-6 md:gap-8">
-            <Link
-              href="/"
-              className="flex items-center"
-              onClick={(event) => {
-                if (window.location.pathname !== "/") return;
-                event.preventDefault();
-                window.scrollTo({ top: 0, behavior: "smooth" });
-                window.history.pushState(null, "", "/");
-                setOpen(false);
-              }}
-            >
-              <Logo tone="dark" />
-            </Link>
-            <span className="hidden h-4 w-px bg-black/15 md:block" aria-hidden />
-            <nav className="hidden items-center xl:flex" aria-label={t.nav.primary}>
-              {links.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={(event) => goToSection(event, item.href)}
-                  className="nav-link"
-                >
-                  {item.label}
-                </a>
-              ))}
-              <LanguageSwitch />
-            </nav>
-          </div>
-
-          <a
-            href={waitlistHref}
-            onClick={(event) => goToSection(event, waitlistHref)}
-            className="pill pill-ink hidden xl:inline-flex"
-          >
-            {t.nav.waitlist}
-          </a>
+      <div
+        className={`header-shell border-b ${
+          overHero
+            ? "border-transparent bg-transparent text-ivory"
+            : "border-ink/10 bg-ivory/90 text-ink backdrop-blur-xl"
+        }`}
+      >
+        <div className="mx-auto grid h-[72px] max-w-[1920px] grid-cols-[1fr_auto_1fr] items-center px-5 sm:px-10 lg:px-12 xl:px-16">
+          <nav className="hidden items-center gap-9 lg:flex" aria-label={t.nav.primary}>
+            {links.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(event) => goToSection(event, item.href)}
+                className="link-line text-[13px] font-normal tracking-[0.01em]"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
 
           <button
             type="button"
-            className="flex h-11 w-11 items-center justify-center text-ink xl:hidden"
+            className="-ml-2 flex h-11 items-center gap-3 px-2 text-[13px] lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((value) => !value)}
           >
+            <span className="relative block h-3 w-5" aria-hidden>
+              <span
+                className={`absolute left-0 h-px w-5 bg-current transition-transform duration-500 ${
+                  open ? "top-1.5 rotate-45" : "top-0"
+                }`}
+              />
+              <span
+                className={`absolute left-0 h-px w-5 bg-current transition-transform duration-500 ${
+                  open ? "top-1.5 -rotate-45" : "top-3"
+                }`}
+              />
+            </span>
             <span className="sr-only">{open ? t.nav.closeMenu : t.nav.openMenu}</span>
-            <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
-              {open ? (
-                <path
-                  d="M6 6l12 12M18 6L6 18"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                />
-              ) : (
-                <path
-                  d="M4 7h16M4 12h16M4 17h16"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                />
-              )}
-            </svg>
           </button>
+
+          <Link
+            href="/"
+            aria-label="MONEY"
+            className="justify-self-center"
+            onClick={(event) => {
+              setOpen(false);
+              if (window.location.pathname !== "/") return;
+              event.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+              window.history.pushState(null, "", "/");
+            }}
+          >
+            <Logo className="pl-[0.42em]" />
+          </Link>
+
+          <div className="flex items-center justify-end gap-6">
+            <div>
+              <LanguageSwitch />
+            </div>
+            <a
+              href={waitlistHref}
+              onClick={(event) => goToSection(event, waitlistHref)}
+              className={`btn hidden h-10 px-5 text-[13px] lg:inline-flex ${
+                overHero ? "btn-ghost-light" : "btn-solid"
+              }`}
+            >
+              {t.nav.waitlist}
+            </a>
+          </div>
         </div>
       </div>
 
-      <div className="xl:hidden">
-        {open ? (
-          <button
-            type="button"
-            className="fixed inset-0 z-40 bg-black/50"
-            aria-label={t.nav.closeMenu}
-            onClick={() => setOpen(false)}
-          />
-        ) : null}
-        <div
-          id="mobile-nav"
-          hidden={!open}
-          className="relative z-50 px-5 sm:px-10"
-        >
-          <nav
-            aria-label={t.nav.mobile}
-            className="border border-black/10 bg-white p-4 shadow-xl"
-          >
-            <ul className="flex flex-col">
-              {links.map((item) => (
-                <li key={item.href}>
-                  <a
-                    href={item.href}
-                    className="block px-3 py-3 text-ink"
-                    onClick={(event) => {
-                      goToSection(event, item.href);
-                      setOpen(false);
-                    }}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+      <div
+        id="mobile-nav"
+        className={`menu-panel fixed inset-x-0 top-[72px] bottom-0 bg-ivory text-ink lg:hidden ${
+          open ? "visible opacity-100" : "invisible opacity-0"
+        }`}
+        aria-hidden={!open}
+      >
+        <nav aria-label={t.nav.mobile} className="flex h-full flex-col px-5 pt-8 pb-10 sm:px-10">
+          <ul className="border-t border-ink/10">
+            {links.map((item) => (
+              <li key={item.href} className="border-b border-ink/10">
+                <a
+                  href={item.href}
+                  tabIndex={open ? 0 : -1}
+                  className="flex items-center justify-between py-5 text-[26px] font-light tracking-[-0.02em]"
+                  onClick={(event) => {
+                    goToSection(event, item.href);
+                    setOpen(false);
+                  }}
+                >
+                  {item.label}
+                  <span aria-hidden className="text-base text-mist">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-auto flex items-center justify-between gap-4">
             <LanguageSwitch />
-            <div className="my-2 h-px bg-black/10" />
             <a
               href={waitlistHref}
-              className="flex items-center gap-2 px-3 py-3 text-sm font-medium text-ink"
+              tabIndex={open ? 0 : -1}
+              className="btn btn-solid"
               onClick={(event) => {
                 goToSection(event, waitlistHref);
                 setOpen(false);
               }}
             >
-              {t.nav.waitlistShort}
-              <Arrow />
+              {t.nav.waitlist}
             </a>
-          </nav>
-        </div>
+          </div>
+        </nav>
       </div>
     </header>
   );

@@ -62,19 +62,17 @@ export function LanguageSwitch() {
   const { lang, setLang, t } = useCopy();
 
   return (
-    <div className="flex items-center gap-1.5 px-2 text-[15px]" role="group" aria-label={t.nav.language}>
-      {(["en", "fr"] as const).map((item, index) => (
-        <span key={item} className="inline-flex items-center gap-1.5">
+    <div className="flex items-center gap-2 text-[12px] tracking-[0.12em]" role="group" aria-label={t.nav.language}>
+      {(["fr", "en"] as const).map((item, index) => (
+        <span key={item} className="inline-flex items-center gap-2">
           {index === 1 ? (
-            <span className="text-mist" aria-hidden>
-              /
-            </span>
+            <span className="h-3 w-px bg-current opacity-30" aria-hidden />
           ) : null}
           <button
             type="button"
             aria-pressed={lang === item}
             onClick={() => setLang(item)}
-            className={lang === item ? "font-semibold text-ink" : "text-muted transition-colors hover:text-ink"}
+            className={`py-2 transition-opacity ${lang === item ? "opacity-100" : "opacity-45 hover:opacity-100"}`}
           >
             {item.toUpperCase()}
           </button>

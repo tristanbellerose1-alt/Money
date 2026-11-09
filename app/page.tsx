@@ -1,6 +1,16 @@
-import { Closing } from "@/components/home/closing";
+import { Disciplines } from "@/components/home/disciplines";
 import { Hero } from "@/components/home/hero";
-import { Showroom } from "@/components/home/showroom";
+import {
+  Closing,
+  Desk,
+  Figures,
+  Founders,
+  Founding,
+  Intro,
+  Membership,
+  Network,
+  Room,
+} from "@/components/home/sections";
 import { copy } from "@/lib/copy";
 import { brand } from "@/lib/site";
 
@@ -16,7 +26,15 @@ export default function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Hero />
-      <Showroom />
+      <Intro />
+      <Disciplines />
+      <Figures />
+      <Desk />
+      <Network />
+      <Room />
+      <Membership />
+      <Founding />
+      <Founders />
       <Closing />
     </>
   );

@@ -8,28 +8,29 @@ export function ContactView() {
   const { t } = useCopy();
 
   return (
-    <article className="bg-ivory pt-28 pb-24">
-      <div className={frame}>
-        <p className="font-serif text-lg italic text-blue">{t.contact.kicker}</p>
-        <h1 className="mt-5 max-w-3xl font-serif text-[2rem] leading-[1.15] font-normal tracking-[-0.02em] text-ink sm:text-[2.6rem]">
-          {t.contact.title}
-        </h1>
-        <p className="mt-6 max-w-xl text-[15px] leading-[1.75] text-muted">{t.contact.body}</p>
-        <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
-          {socialLinks.map((item) => (
-            <li key={item.label}>
-              <a
-                href={item.href}
-                target="_blank"
-                rel="noreferrer"
-                className="text-sm text-ink underline decoration-ink/30 underline-offset-4"
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-12">
+    <article className="bg-ivory pt-40 pb-28 sm:pt-48">
+      <div className={`${frame} grid gap-14 lg:grid-cols-12`}>
+        <div className="lg:col-span-5">
+          <p className="eyebrow hero-fade text-muted">{t.contact.eyebrow}</p>
+          <h1 className="headline hero-fade mt-6 max-w-[14ch]">{t.contact.title}</h1>
+          <p className="lede mt-8 max-w-md text-muted">{t.contact.body}</p>
+          <ul className="mt-10 border-t border-ink/15">
+            {socialLinks.map((item) => (
+              <li key={item.label} className="border-b border-ink/15">
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-between py-4 text-[15px] transition-colors hover:text-muted"
+                >
+                  {item.label}
+                  <span aria-hidden>↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="lg:col-span-6 lg:col-start-7 lg:pt-4">
           <WaitlistForm tone="light" />
         </div>
       </div>

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "MONEY — Where traders meet.";
+export const alt = "MONEY — Le club privé des traders et des bâtisseurs.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -14,15 +14,15 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#1A2332",
-          color: "#FFFFFF",
+          background: "#0d0d0d",
+          color: "#f4f2ee",
           padding: "72px",
         }}
       >
-        <div style={{ fontSize: 28, letterSpacing: 8 }}>MONEY</div>
+        <div style={{ fontSize: 28, letterSpacing: 12 }}>MONEY</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 22, letterSpacing: 1, color: "#C4A574" }}>
-            CLUB PRIVÉ · QUÉBEC
+          <div style={{ fontSize: 18, letterSpacing: 4, color: "#a88a5c" }}>
+            CLUB PRIVÉ — MONTRÉAL
           </div>
           <div
             style={{
