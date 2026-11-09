@@ -35,7 +35,7 @@ export function Membership() {
               key={item.title}
               className="grid grid-cols-[3rem_1fr] gap-x-4 border-b border-ink/10 py-7 sm:grid-cols-[5.5rem_minmax(0,14rem)_1fr] sm:gap-x-8 sm:py-8"
             >
-              <span className="font-mono text-[13px] tabular-nums text-muted">
+              <span className="font-mono text-[13px] tabular-nums text-orange">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <h3 className="text-lg font-semibold tracking-tight text-ink sm:text-xl">{item.title}</h3>

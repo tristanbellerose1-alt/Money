@@ -14,7 +14,7 @@ export function Founding() {
     <section id="founding" className="bg-charcoal py-20 text-ivory sm:py-28">
       <div className={`${frame} grid gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-end`}>
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-mist">
+          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-orange">
             Founding 100
           </p>
           <p className="mt-6 font-sans text-[5.5rem] font-semibold leading-none tracking-[-0.06em] text-ivory tabular-nums sm:text-[7.5rem]">

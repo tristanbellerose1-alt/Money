@@ -22,7 +22,7 @@ export function Hero() {
       <div className={`relative z-10 ${frame}`}>
         <div className="grid grid-cols-1 items-center gap-14 py-28 sm:gap-16 sm:py-32 lg:min-h-[min(88vh,48rem)] lg:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)] lg:gap-20 lg:py-36">
           <div className="max-w-xl lg:max-w-none">
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-mist">
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-orange">
               Private trading club
             </p>
             <h1 className="mt-6 max-w-xl font-serif text-[2.75rem] font-normal leading-[1.05] tracking-[-0.03em] text-ivory sm:text-[3.4rem] lg:text-[4rem]">
@@ -50,7 +50,7 @@ export function Hero() {
             </p>
           </div>
           <div className="flex min-w-0 items-center justify-center" aria-hidden>
-            <p className="select-none text-center font-serif text-[clamp(12rem,28vw,22rem)] font-medium leading-none tracking-[-0.06em] text-ivory/15">
+            <p className="select-none text-center font-serif text-[clamp(12rem,28vw,22rem)] font-medium leading-none tracking-[-0.06em] text-orange/25">
               M
             </p>
           </div>

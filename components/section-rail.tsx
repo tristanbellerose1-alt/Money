@@ -25,7 +25,7 @@ function SectionLinks({
               aria-current={isActive ? "location" : undefined}
               className={`${linkClassName} ${
                 isActive
-                  ? "border-ink font-semibold text-ink"
+                  ? "border-orange font-semibold text-ink"
                   : "border-transparent text-muted hover:text-ink"
               }`}
               onClick={() => onSelect(item.id)}

@@ -47,7 +47,7 @@ export function Network() {
               key={person.name}
               className="grid gap-4 border-b border-white/15 py-7 sm:grid-cols-[5.5rem_minmax(0,1fr)_auto] sm:items-center sm:gap-8"
             >
-              <span className="font-mono text-[13px] tabular-nums text-mist">
+              <span className="font-mono text-[13px] tabular-nums text-orange">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <div>

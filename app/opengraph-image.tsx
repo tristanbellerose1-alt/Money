@@ -14,14 +14,14 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#121418",
-          color: "#F4F1EA",
+          background: "#111111",
+          color: "#FFFFFF",
           padding: "72px",
         }}
       >
         <div style={{ fontSize: 28, letterSpacing: 8 }}>MONEY</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 22, letterSpacing: 4, color: "#B7B2A8" }}>
+          <div style={{ fontSize: 22, letterSpacing: 4, color: "#E85C0D" }}>
             PRIVATE TRADING CLUB
           </div>
           <div

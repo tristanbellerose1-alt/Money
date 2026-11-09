@@ -37,7 +37,7 @@ export function Club() {
             </article>
           ))}
         </div>
-        <p className="mt-14 max-w-2xl border-l-2 border-ink pl-5 text-[15px] leading-[1.75] text-ink sm:text-base">
+        <p className="mt-14 max-w-2xl border-l-2 border-orange pl-5 text-[15px] leading-[1.75] text-ink sm:text-base">
           You don&apos;t join for another Discord. You join for the people inside it.
         </p>
       </div>

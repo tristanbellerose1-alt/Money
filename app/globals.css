@@ -1,13 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #121418;
-  --charcoal: #1a1d24;
-  --ivory: #f4f1ea;
-  --paper: #ebe6dc;
-  --stone: #d9d3c8;
-  --mist: #b7b2a8;
-  --muted: #5e5a54;
+  --ink: #111111;
+  --charcoal: #171717;
+  --ivory: #ffffff;
+  --paper: #f3f3f3;
+  --stone: #e5e5e5;
+  --mist: #9a9a9a;
+  --muted: #5e5e5e;
+  --orange: #e85c0d;
 }
 
 @theme inline {
@@ -18,6 +19,7 @@
   --color-stone: var(--stone);
   --color-mist: var(--mist);
   --color-muted: var(--muted);
+  --color-orange: var(--orange);
   --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-cormorant), "Iowan Old Style", Georgia, serif;
 }
@@ -34,8 +36,8 @@ body {
 }
 
 ::selection {
-  background: var(--ink);
-  color: var(--ivory);
+  background: var(--orange);
+  color: var(--ink);
 }
 
 section[id] {
@@ -69,11 +71,11 @@ section[id] {
   align-items: center;
   gap: 0.5rem;
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--ivory) 75%, transparent);
+  border: 1px solid var(--orange);
   padding: 0.625rem 1.25rem;
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: var(--ivory);
+  color: var(--orange);
   transition:
     background-color 0.2s ease,
     color 0.2s ease,
@@ -81,20 +83,20 @@ section[id] {
 }
 
 .pill:hover {
-  border-color: var(--ivory);
-  background: var(--ivory);
+  border-color: var(--orange);
+  background: var(--orange);
   color: var(--ink);
 }
 
 .pill-ink {
-  border-color: color-mix(in srgb, var(--ink) 55%, transparent);
+  border-color: var(--orange);
   color: var(--ink);
 }
 
 .pill-ink:hover {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--ivory);
+  border-color: var(--orange);
+  background: var(--orange);
+  color: var(--ink);
 }
 }
 
@@ -130,7 +132,7 @@ section[id] {
   width: 0.4rem;
   height: 0.4rem;
   border-radius: 999px;
-  background: var(--mist);
+  background: var(--orange);
 }
 
 @keyframes hero-marquee {

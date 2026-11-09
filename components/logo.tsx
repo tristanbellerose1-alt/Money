@@ -7,7 +7,7 @@ export function Logo({
   tone?: "light" | "dark";
   word?: boolean;
 }) {
-  const color = tone === "light" ? "#F4F1EA" : "#121418";
+  const color = tone === "light" ? "#FFFFFF" : "#111111";
 
   return (
     <span className="inline-flex items-center gap-2.5">
@@ -24,11 +24,11 @@ export function Logo({
           width="20.5"
           height="20.5"
           fill="none"
-          stroke={color}
+          stroke="#E85C0D"
           strokeWidth="1"
         />
         <path
-          fill={color}
+          fill="#E85C0D"
           d="M5.4 16.2V5.8h1.85l3.75 7.15L14.75 5.8H16.6v10.4h-1.55V8.55l-3.35 6.15h-.9L7 8.55v7.65H5.4Z"
         />
       </svg>

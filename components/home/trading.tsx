@@ -49,7 +49,7 @@ export function Trading() {
                 <li
                   key={room}
                   className={`border-b border-ink/10 px-5 py-3 text-sm last:border-b-0 ${
-                    room === "Trade ideas" ? "bg-ink text-ivory" : "text-ink"
+                    room === "Trade ideas" ? "bg-orange text-ink" : "text-ink"
                   }`}
                 >
                   {room}
