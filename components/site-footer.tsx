@@ -1,39 +1,46 @@
-import { footerLinks, instagramUrl } from "@/lib/site";
 import Link from "next/link";
+import { Logo } from "@/components/logo";
+import { footerLinks } from "@/lib/site";
 
 export function SiteFooter() {
   return (
     <footer className="bg-ink text-ivory">
-      <div className="shell flex flex-col gap-12 py-14 sm:py-16 lg:flex-row lg:items-end lg:justify-between">
-        <Link
-          href="/"
-          className="font-serif text-xl tracking-[0.32em] text-ivory"
-        >
-          MONEY
-        </Link>
-        <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-4">
-          {footerLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="link-line text-sm text-mist transition-colors duration-300 hover:text-ivory"
-            >
-              {link.label}
-            </Link>
-          ))}
-          <a
-            href={instagramUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Instagram (opens in a new tab)"
-            className="link-line text-sm text-mist transition-colors duration-300 hover:text-ivory"
-          >
-            Instagram
-          </a>
-        </nav>
-      </div>
-      <div className="shell border-t border-ivory/10 py-6">
-        <p className="text-xs tracking-[0.08em] text-mist">© 2026 MONEY</p>
+      <div className="mx-auto flex max-w-[1920px] flex-col gap-10 px-5 py-14 sm:px-10 lg:px-16 xl:px-20">
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <div>
+            <Logo />
+            <p className="mt-6 max-w-md text-[15px] leading-7 text-mist">
+              The markets are the common language. The people are the product.
+            </p>
+          </div>
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-3">
+            {footerLinks.map((item) =>
+              item.href.startsWith("/") ? (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className="text-sm text-mist transition-colors hover:text-ivory"
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-sm text-mist transition-colors hover:text-ivory"
+                >
+                  {item.label}
+                </a>
+              ),
+            )}
+          </nav>
+        </div>
+        <div className="flex flex-col gap-2 border-t border-white/10 pt-6 text-sm text-mist sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 MONEY</p>
+          <p>Private trading club</p>
+        </div>
       </div>
     </footer>
   );

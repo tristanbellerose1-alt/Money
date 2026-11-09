@@ -1,47 +1,44 @@
 import type { Metadata } from "next";
-import { EnvelopeStudy, StudyFigure } from "@/components/studies";
-import { instagramUrl } from "@/lib/site";
+import { WaitlistForm } from "@/components/waitlist-form";
+import { frame, socialLinks } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description:
-    "Follow MONEY on Instagram for the opening of the experience.",
+  description: "Join the MONEY founding list. Applications are not open in this preview.",
 };
 
 export default function ContactPage() {
   return (
-    <article className="bg-ivory py-28 sm:py-36">
-      <div className="shell grid items-center gap-14 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <p className="kicker text-muted">Contact</p>
-          <h1 className="display mt-6 max-w-3xl text-ink">
-            Follow the opening.
-          </h1>
-          <div className="measure mt-8 space-y-5 text-base leading-[1.75] text-muted">
-            <p>
-              MONEY is preparing its first experience for couples. Instagram is
-              where the opening will be shared.
-            </p>
-            <p>
+    <article className="bg-ivory pt-28 pb-24">
+      <div className={frame}>
+        <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-muted">
+          Contact
+        </p>
+        <h1 className="mt-5 max-w-3xl text-[1.85rem] font-semibold leading-[1.15] tracking-tight text-ink sm:text-[2.55rem]">
+          Join the founding list.
+        </h1>
+        <p className="mt-6 max-w-xl text-[15px] leading-[1.75] text-muted">
+          Instagram, X, YouTube and Discord are named here as the club&apos;s
+          future channels. The links go to those platforms. They are not active
+          MONEY profiles yet.
+        </p>
+        <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+          {socialLinks.map((item) => (
+            <li key={item.label}>
               <a
-                href={instagramUrl}
+                href={item.href}
                 target="_blank"
                 rel="noreferrer"
-                className="link-line text-ink"
-                aria-label="Instagram (opens in a new tab)"
+                className="text-sm text-ink underline decoration-ink/30 underline-offset-4"
               >
-                Instagram
+                {item.label}
               </a>
-            </p>
-          </div>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-12">
+          <WaitlistForm tone="light" />
         </div>
-        <StudyFigure
-          label="Sealed envelopes"
-          className="lg:col-span-4 lg:col-start-9"
-          mediaClassName="aspect-[5/4]"
-        >
-          <EnvelopeStudy />
-        </StudyFigure>
       </div>
     </article>
   );

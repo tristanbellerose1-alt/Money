@@ -1,129 +1,173 @@
 "use client";
 
+import { useEffect, useState, type MouseEvent } from "react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { CtaLink } from "@/components/cta-link";
-import { experienceHref, navLinks } from "@/lib/site";
+import { Logo } from "@/components/logo";
+import { navLinks, waitlistHref } from "@/lib/site";
+
+function Arrow() {
+  return (
+    <svg viewBox="0 0 16 16" className="h-4 w-4" aria-hidden="true" fill="none">
+      <path
+        d="M3 8h10M9 4l4 4-4 4"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function goToSection(event: MouseEvent<HTMLAnchorElement>, href: string) {
+  if (typeof window === "undefined" || !href.startsWith("/#")) return;
+  if (window.location.pathname !== "/") return;
+  const id = decodeURIComponent(href.slice(2));
+  const target = document.getElementById(id);
+  if (!target) return;
+  event.preventDefault();
+  target.scrollIntoView({ behavior: "smooth", block: "start" });
+  window.history.pushState(null, "", href);
+}
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    document.body.classList.toggle("overflow-hidden", open);
-    return () => document.body.classList.remove("overflow-hidden");
-  }, [open]);
 
   useEffect(() => {
     if (!open) return;
-
-    const panel = panelRef.current;
-    panel?.querySelector<HTMLElement>("a")?.focus();
-
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-        buttonRef.current?.focus();
-      }
+      if (event.key === "Escape") setOpen(false);
     };
-
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [open]);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 bg-ink text-ivory transition-colors duration-300 ${
-        scrolled ? "border-b border-ivory/15" : "border-b border-transparent"
-      }`}
-    >
-      <div className="shell flex h-[4.5rem] items-center justify-between gap-6">
-        <Link
-          href="/"
-          className="font-serif text-[1.05rem] tracking-[0.32em] text-ivory"
-        >
-          MONEY
-        </Link>
-
-        <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="link-line py-3 text-[0.78rem] tracking-[0.08em] text-mist transition-colors duration-300 hover:text-ivory"
+    <header className="fixed inset-x-0 top-0 z-50">
+      <div className="border-b border-white/10 bg-ink/95 backdrop-blur-md">
+        <div className="flex h-16 items-center justify-between px-5 sm:px-10 lg:px-16 xl:px-20">
+          <div className="flex items-center gap-6 md:gap-8">
+            <Link
+              href="/"
+              className="flex items-center"
+              onClick={(event) => {
+                if (window.location.pathname !== "/") return;
+                event.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+                window.history.pushState(null, "", "/");
+                setOpen(false);
+              }}
             >
-              {link.label}
-            </a>
-          ))}
-          <CtaLink href={experienceHref}>Discover the experience</CtaLink>
-        </nav>
-
-        <div className="flex items-center gap-3 lg:hidden">
-          <div className="hidden sm:contents">
-            <CtaLink href={experienceHref}>Discover the experience</CtaLink>
+              <Logo />
+            </Link>
+            <span className="hidden h-5 w-px bg-ivory/25 md:block" aria-hidden />
+            <nav className="hidden items-center md:flex" aria-label="Primary">
+              {navLinks.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={(event) => goToSection(event, item.href)}
+                  className="px-2.5 py-2 text-[15px] text-mist transition-colors hover:text-ivory xl:px-3"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
           </div>
+
+          <a
+            href={waitlistHref}
+            onClick={(event) => goToSection(event, waitlistHref)}
+            className="pill group hidden md:inline-flex"
+          >
+            <Arrow />
+            Join the waitlist
+          </a>
+
           <button
-            ref={buttonRef}
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center"
+            className="flex h-11 w-11 items-center justify-center text-ivory md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
-            aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((value) => !value)}
           >
-            <span className="relative block h-3 w-6" aria-hidden="true">
-              <span
-                className={`absolute left-0 h-px w-6 bg-ivory transition duration-300 ${
-                  open ? "top-1.5 rotate-45" : "top-0"
-                }`}
-              />
-              <span
-                className={`absolute left-0 h-px w-6 bg-ivory transition duration-300 ${
-                  open ? "top-1.5 -rotate-45" : "top-3"
-                }`}
-              />
-            </span>
+            <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+            <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
+              {open ? (
+                <path
+                  d="M6 6l12 12M18 6L6 18"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                />
+              ) : (
+                <path
+                  d="M4 7h16M4 12h16M4 17h16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                />
+              )}
+            </svg>
           </button>
         </div>
       </div>
 
-      <div
-        ref={panelRef}
-        id="mobile-nav"
-        inert={!open}
-        aria-hidden={!open}
-        className={`fixed inset-x-0 bottom-0 top-[4.5rem] z-40 bg-ink transition duration-300 lg:hidden ${
-          open ? "visible opacity-100" : "invisible opacity-0"
-        }`}
-      >
-        <nav aria-label="Mobile" className="shell flex flex-col gap-2 pt-8">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="font-serif text-[2.6rem] leading-tight text-ivory"
-              onClick={() => setOpen(false)}
-            >
-              {link.label}
-            </a>
-          ))}
-          <CtaLink
-            href={experienceHref}
-            className="mt-8 w-fit"
+      <div className="md:hidden">
+        {open ? (
+          <button
+            type="button"
+            className="fixed inset-0 z-40 bg-black/50"
+            aria-label="Close menu"
             onClick={() => setOpen(false)}
+          />
+        ) : null}
+        <div
+          id="mobile-nav"
+          hidden={!open}
+          className="relative z-50 px-5 sm:px-10"
+        >
+          <nav
+            aria-label="Mobile"
+            className="border border-white/10 bg-charcoal/95 p-4 shadow-xl backdrop-blur-md"
           >
-            Discover the experience
-          </CtaLink>
-        </nav>
+            <ul className="flex flex-col">
+              {navLinks.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    className="block px-3 py-3 text-mist hover:text-ivory"
+                    onClick={(event) => {
+                      goToSection(event, item.href);
+                      setOpen(false);
+                    }}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className="my-2 h-px bg-white/10" />
+            <a
+              href={waitlistHref}
+              className="flex items-center gap-2 px-3 py-3 text-sm font-medium tracking-wide text-ivory"
+              onClick={(event) => {
+                goToSection(event, waitlistHref);
+                setOpen(false);
+              }}
+            >
+              JOIN THE WAITLIST
+              <Arrow />
+            </a>
+          </nav>
+        </div>
       </div>
     </header>
   );

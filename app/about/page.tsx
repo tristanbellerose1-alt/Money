@@ -1,48 +1,40 @@
 import type { Metadata } from "next";
-import { CtaLink } from "@/components/cta-link";
-import { LetterStudy, StudyFigure } from "@/components/studies";
-import { experienceHref } from "@/lib/site";
+import Link from "next/link";
+import { frame } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "Founders",
   description:
-    "MONEY creates beautifully designed physical experiences that help couples explore their relationship with money, understand each other and build a future together.",
+    "MONEY was founded by two traders who wanted a serious place to exchange ideas, build relationships and create opportunities beyond the chart.",
 };
 
 export default function AboutPage() {
   return (
-    <article className="bg-ivory py-28 sm:py-36">
-      <div className="shell grid items-center gap-14 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <p className="kicker text-muted">About</p>
-          <h1 className="display mt-6 max-w-3xl text-ink">
-            A place for the conversations couples often leave unfinished.
-          </h1>
-          <div className="measure mt-8 space-y-5 text-base leading-[1.75] text-muted">
-            <p>
-              MONEY creates beautifully designed physical experiences that help
-              couples explore their relationship with money, discuss their
-              ambitions, understand each other and build a future together.
-            </p>
-            <p>
-              The first flagship is a premium experience box. It is not a
-              financial education course, a budgeting tool, or a traditional
-              card game. It is an immersive, thoughtfully designed experience
-              that combines conversation, discovery, reflection and interactive
-              activities.
-            </p>
-          </div>
-          <CtaLink href={experienceHref} tone="on-light" className="mt-10">
-            Discover the experience
-          </CtaLink>
+    <article className="bg-ivory pt-28 pb-24">
+      <div className={frame}>
+        <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-muted">
+          Founders
+        </p>
+        <h1 className="mt-5 max-w-3xl text-[1.85rem] font-semibold leading-[1.15] tracking-tight text-ink sm:text-[2.55rem]">
+          Built by traders. Built for traders.
+        </h1>
+        <div className="mt-8 max-w-2xl space-y-4 text-[15px] leading-[1.75] text-muted sm:text-base">
+          <p>
+            Founded by two traders with different paths but the same obsession: the markets.
+          </p>
+          <p>
+            One is building toward becoming a consistently profitable trader. The
+            other is already trading with a funded account.
+          </p>
+          <p>
+            We built MONEY because we wanted something we couldn&apos;t find: a
+            serious place where traders could exchange ideas, build relationships
+            and create opportunities beyond the chart.
+          </p>
         </div>
-        <StudyFigure
-          label="A letter, unsealed"
-          className="lg:col-span-4 lg:col-start-9"
-          mediaClassName="aspect-[3/4]"
-        >
-          <LetterStudy />
-        </StudyFigure>
+        <Link href="/#founders" className="pill pill-ink mt-10">
+          Back to the club
+        </Link>
       </div>
     </article>
   );

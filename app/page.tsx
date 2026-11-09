@@ -1,19 +1,24 @@
+import { Club } from "@/components/home/club";
 import { Closing } from "@/components/home/closing";
-import { Experience } from "@/components/home/experience";
+import { Events } from "@/components/home/events";
+import { Founders } from "@/components/home/founders";
+import { Founding } from "@/components/home/founding";
 import { Hero } from "@/components/home/hero";
-import { HowItWorks } from "@/components/home/how-it-works";
-import { Philosophy } from "@/components/home/philosophy";
-import { Physical } from "@/components/home/physical";
-import { Product } from "@/components/home/product";
-import { Statement } from "@/components/home/statement";
+import { Business } from "@/components/home/business";
+import { HeroMarquee } from "@/components/home/marquee";
+import { Manifesto } from "@/components/home/manifesto";
+import { Membership } from "@/components/home/membership";
+import { Network } from "@/components/home/network";
+import { Trader } from "@/components/home/trader";
+import { Trading } from "@/components/home/trading";
+import { SectionRail } from "@/components/section-rail";
+import { brand, description } from "@/lib/site";
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Brand",
-  name: "MONEY",
-  slogan: "Money is more than money.",
-  description:
-    "A thoughtfully curated physical experience for couples who want to understand each other better, have meaningful conversations about money and build a future together.",
+  "@type": "Organization",
+  name: brand,
+  description,
 };
 
 export default function HomePage() {
@@ -24,12 +29,19 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Hero />
-      <Statement />
-      <Philosophy />
-      <Experience />
-      <Physical />
-      <HowItWorks />
-      <Product />
+      <HeroMarquee />
+      <SectionRail>
+        <Manifesto />
+        <Club />
+        <Trader />
+        <Trading />
+        <Network />
+        <Business />
+        <Events />
+        <Membership />
+        <Founding />
+        <Founders />
+      </SectionRail>
       <Closing />
     </>
   );

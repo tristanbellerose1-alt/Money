@@ -1,29 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #12100e;
-  --ivory: #f4efe6;
-  --stone: #e7dfd2;
-  --paper: #f7f3ec;
-  --mist: #d5cbc0;
-  --muted: #5e564e;
-  --burgundy: #7a3140;
-  --wine: #4a2230;
-  --rose: #e4c5cc;
-  --charcoal: #1c1916;
+  --ink: #121418;
+  --charcoal: #1a1d24;
+  --ivory: #f4f1ea;
+  --paper: #ebe6dc;
+  --stone: #d9d3c8;
+  --mist: #b7b2a8;
+  --muted: #5e5a54;
 }
 
 @theme inline {
   --color-ink: var(--ink);
+  --color-charcoal: var(--charcoal);
   --color-ivory: var(--ivory);
-  --color-stone: var(--stone);
   --color-paper: var(--paper);
+  --color-stone: var(--stone);
   --color-mist: var(--mist);
   --color-muted: var(--muted);
-  --color-burgundy: var(--burgundy);
-  --color-wine: var(--wine);
-  --color-rose: var(--rose);
-  --color-charcoal: var(--charcoal);
   --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-cormorant), "Iowan Old Style", Georgia, serif;
 }
@@ -40,53 +34,25 @@ body {
 }
 
 ::selection {
-  background: var(--burgundy);
+  background: var(--ink);
   color: var(--ivory);
-}
-
-.shell {
-  width: 100%;
-  max-width: 120rem;
-  margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 5rem);
-}
-
-.kicker {
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-}
-
-.display {
-  font-family: var(--font-cormorant), Georgia, serif;
-  font-weight: 400;
-  font-size: clamp(2.8rem, 5.6vw, 5.4rem);
-  letter-spacing: -0.03em;
-  line-height: 0.92;
-}
-
-.display-xl {
-  font-family: var(--font-cormorant), Georgia, serif;
-  font-weight: 400;
-  font-size: clamp(3.35rem, 7.2vw, 7.15rem);
-  letter-spacing: -0.035em;
-  line-height: 0.88;
-}
-
-.measure {
-  max-width: 38rem;
 }
 
 section[id] {
   scroll-margin-top: 5.25rem;
 }
 
+@media (max-width: 1023px) {
+  section[id] {
+    scroll-margin-top: 8.75rem;
+  }
+}
+
 .skip-link {
   position: absolute;
   left: 1rem;
   top: 1rem;
-  z-index: 70;
+  z-index: 80;
   transform: translateY(-160%);
   background: var(--ivory);
   color: var(--ink);
@@ -97,64 +63,82 @@ section[id] {
   transform: none;
 }
 
-.link-line {
-  box-shadow: inset 0 -1px 0 transparent;
+@layer components {
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--ivory) 75%, transparent);
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ivory);
   transition:
-    box-shadow 0.35s ease,
-    color 0.3s ease;
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
-.link-line:hover {
-  box-shadow: inset 0 -1px 0 currentColor;
+.pill:hover {
+  border-color: var(--ivory);
+  background: var(--ivory);
+  color: var(--ink);
 }
 
-.js .reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 0.9s ease,
-    transform 0.9s ease;
+.pill-ink {
+  border-color: color-mix(in srgb, var(--ink) 55%, transparent);
+  color: var(--ink);
 }
 
-.js .reveal.is-visible {
-  opacity: 1;
-  transform: none;
+.pill-ink:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--ivory);
+}
 }
 
-.js .reveal .study-media {
-  clip-path: inset(12% 0 0 0);
-  transition: clip-path 1.05s ease;
+.hero-marquee-mask {
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
 }
 
-.js .reveal.is-visible .study-media {
-  clip-path: inset(0 0 0 0);
+.hero-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: hero-marquee 90s linear infinite;
 }
 
-.study-frame svg {
-  transition: transform 0.8s ease;
+.hero-marquee-row {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.25rem 2rem;
 }
 
-.study-frame:hover svg {
-  transform: scale(1.02);
+.hero-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  white-space: nowrap;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--ivory) 88%, transparent);
 }
 
-.hero-rise {
-  animation: hero-rise 1s ease both;
+.hero-marquee-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--mist);
 }
 
-.hero-rise-late {
-  animation-delay: 0.12s;
-}
-
-@keyframes hero-rise {
+@keyframes hero-marquee {
   from {
-    opacity: 0;
-    transform: translateY(14px);
+    transform: translateX(0);
   }
-
   to {
-    opacity: 1;
-    transform: none;
+    transform: translateX(-50%);
   }
 }
 
@@ -168,20 +152,7 @@ section[id] {
     scroll-behavior: auto;
   }
 
-  .js .reveal,
-  .js .reveal.is-visible,
-  .js .reveal .study-media,
-  .js .reveal.is-visible .study-media,
-  .hero-rise,
-  .hero-rise-late {
-    opacity: 1;
-    transform: none;
-    clip-path: none;
-    transition: none;
+  .hero-marquee-track {
     animation: none;
-  }
-
-  .study-frame svg {
-    transition: none;
   }
 }

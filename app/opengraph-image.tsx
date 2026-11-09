@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "MONEY — Money is more than money.";
+export const alt = "MONEY — Where traders meet.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -14,32 +14,25 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#12100E",
-          color: "#F4EFE6",
+          background: "#121418",
+          color: "#F4F1EA",
           padding: "72px",
         }}
       >
-        <div style={{ fontSize: 28, letterSpacing: 10 }}>MONEY</div>
+        <div style={{ fontSize: 28, letterSpacing: 8 }}>MONEY</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div
-            style={{
-              fontSize: 76,
-              lineHeight: 0.95,
-              letterSpacing: -1.5,
-              maxWidth: 900,
-            }}
-          >
-            Money is more than money.
+          <div style={{ fontSize: 22, letterSpacing: 4, color: "#B7B2A8" }}>
+            PRIVATE TRADING CLUB
           </div>
           <div
             style={{
-              marginTop: 28,
-              fontSize: 24,
-              color: "#D5CBC0",
-              maxWidth: 720,
+              marginTop: 18,
+              fontSize: 76,
+              lineHeight: 1,
+              letterSpacing: -1.5,
             }}
           >
-            A physical experience for couples.
+            Where traders meet.
           </div>
         </div>
       </div>

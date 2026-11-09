@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Outfit } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { description } from "@/lib/site";
 import "./globals.css";
 
 const serif = Cormorant_Garamond({
@@ -14,30 +15,27 @@ const serif = Cormorant_Garamond({
 
 const sans = Outfit({
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
+  weight: ["400", "500", "600"],
   variable: "--font-outfit",
   display: "swap",
 });
 
-const description =
-  "Discover a different way to talk about money, understand each other and build a future together. A premium physical experience for couples.";
-
 export const metadata: Metadata = {
   title: {
-    default: "MONEY — Money is more than money.",
+    default: "MONEY — Where traders meet.",
     template: "%s — MONEY",
   },
   description,
   applicationName: "MONEY",
   keywords: [
     "MONEY",
-    "couples",
-    "relationship",
-    "conversation",
-    "premium experience",
+    "private trading club",
+    "traders",
+    "markets",
+    "network",
   ],
   openGraph: {
-    title: "MONEY — Money is more than money.",
+    title: "MONEY — Where traders meet.",
     description,
     type: "website",
     locale: "en_US",
@@ -45,7 +43,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "MONEY — Money is more than money.",
+    title: "MONEY — Where traders meet.",
     description,
   },
   robots: {
@@ -55,7 +53,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#12100e",
+  themeColor: "#121418",
   colorScheme: "light",
 };
 
@@ -67,14 +65,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${serif.variable} ${sans.variable} js h-full antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${serif.variable} ${sans.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-ivory text-ink">
-        <noscript>
-          <style>
-            {`.js .reveal, .js .reveal .study-media { opacity: 1 !important; transform: none !important; clip-path: none !important; }`}
-          </style>
-        </noscript>
         <a className="skip-link" href="#content">
           Skip to content
         </a>
