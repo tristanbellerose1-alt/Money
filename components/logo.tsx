@@ -4,7 +4,7 @@ export function Mark({ className = "h-7 w-7" }: { className?: string }) {
       <path
         d="M30.5 8.2a14 14 0 1 0 .2 23.4"
         fill="none"
-        stroke="#2F6BFF"
+        stroke="#C4A574"
         strokeWidth="1.6"
         strokeLinecap="square"
       />
@@ -15,7 +15,7 @@ export function Mark({ className = "h-7 w-7" }: { className?: string }) {
         strokeWidth="1.6"
         strokeLinejoin="miter"
       />
-      <circle cx="33.2" cy="20" r="1.35" fill="#2F6BFF" className="door-light" />
+      <circle cx="33.2" cy="20" r="1.35" fill="#C4A574" className="door-light" />
     </svg>
   );
 }
@@ -27,7 +27,7 @@ export function Logo({
   tone?: "light" | "dark";
   word?: boolean;
 }) {
-  const color = tone === "light" ? "#F4F4F1" : "#070707";
+  const color = tone === "light" ? "#F6F1E7" : "#1A2332";
 
   return (
     <span className="inline-flex items-center gap-2.5" style={{ color }}>
@@ -35,7 +35,7 @@ export function Logo({
       {word ? (
         <span className="flex items-baseline gap-2">
           <span className="font-serif text-[15px] leading-none font-normal tracking-[0.14em]">MONEY</span>
-          <span className="font-mono text-[9px] leading-none tracking-[0.24em] text-blue">CLUB</span>
+          <span className="text-[13px] leading-none font-medium text-brass">Club</span>
         </span>
       ) : null}
     </span>

@@ -39,7 +39,7 @@ export function Stage() {
   return (
     <aside className="relative hidden bg-ink text-ivory lg:block">
       <div className="sticky top-0 flex h-svh flex-col justify-between px-10 py-28 xl:px-14">
-        <p className="font-mono text-[11px] tracking-[0.28em] text-blue">
+        <p className="font-serif text-lg italic text-brass">
           {current.index}
           <span className="mx-3 text-white/30">/</span>
           <span className="text-mist">{current.label}</span>
@@ -54,7 +54,7 @@ export function Stage() {
                 href={`#${item.id}`}
                 aria-current={item.id === current.id ? "location" : undefined}
                 className={`block h-1 w-7 transition-colors duration-500 ${
-                  item.id === current.id ? "bg-blue" : "bg-white/20 hover:bg-white/50"
+                  item.id === current.id ? "bg-brass" : "bg-white/25 hover:bg-white/50"
                 }`}
               >
                 <span className="sr-only">{item.label}</span>

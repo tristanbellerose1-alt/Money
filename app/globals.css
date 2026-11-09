@@ -1,14 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #070707;
-  --charcoal: #121212;
-  --ivory: #f4f4f1;
-  --paper: #f6f6f4;
-  --stone: #e4e4e0;
-  --mist: #9a9a9a;
-  --muted: #5c5c5c;
-  --blue: #2f6bff;
+  --ink: #1a2332;
+  --charcoal: #243044;
+  --ivory: #f6f1e7;
+  --paper: #e8dfd0;
+  --slate: #e3eaf2;
+  --sage: #e3e6da;
+  --stone: #d9d1c3;
+  --mist: #c9c2b6;
+  --muted: #5c564c;
+  --blue: #7a5424;
+  --brass: #e4d2b0;
 }
 
 @theme inline {
@@ -17,12 +20,14 @@
   --color-ivory: var(--ivory);
   --color-paper: var(--paper);
   --color-stone: var(--stone);
+  --color-slate: var(--slate);
+  --color-sage: var(--sage);
   --color-mist: var(--mist);
   --color-muted: var(--muted);
   --color-blue: var(--blue);
+  --color-brass: var(--brass);
   --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-source-serif), "Iowan Old Style", Georgia, serif;
-  --font-mono: var(--font-plex), ui-monospace, monospace;
 }
 
 html {
@@ -77,15 +82,15 @@ section[id] {
   display: inline-flex;
   align-items: center;
   overflow: hidden;
-  border: 1px solid var(--blue);
+  border: 1px solid var(--brass);
   border-radius: 0;
-  padding: 0.85rem 1.2rem;
-  font-family: var(--font-plex), ui-monospace, monospace;
-  font-size: 0.68rem;
-  line-height: 1;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--blue);
+  padding: 0.7rem 1.15rem;
+  font-family: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: var(--brass);
 }
 
 .pill::before {
@@ -93,14 +98,14 @@ section[id] {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--blue);
+  background: var(--brass);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .pill:hover {
-  color: #fff;
+  color: var(--ink);
 }
 
 .pill:hover::before {
@@ -112,6 +117,10 @@ section[id] {
   color: var(--ink);
 }
 
+.pill-ink::before {
+  background: var(--blue);
+}
+
 .pill-ink:hover {
   color: #fff;
 }
@@ -119,12 +128,12 @@ section[id] {
 
 .nav-link {
   position: relative;
-  padding: 0.55rem 0.45rem;
-  font-family: var(--font-plex), ui-monospace, monospace;
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--mist);
+  padding: 0.5rem 0.55rem;
+  font-family: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #d9d3c8;
   transition: color 0.25s ease;
 }
 
@@ -135,14 +144,14 @@ section[id] {
   bottom: 0.2rem;
   left: 0.45rem;
   height: 1px;
-  background: var(--blue);
+  background: var(--brass);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .nav-link:hover {
-  color: #fff;
+  color: var(--brass);
 }
 
 .nav-link:hover::after {
@@ -150,16 +159,15 @@ section[id] {
 }
 
 .link-quiet {
-  font-family: var(--font-plex), ui-monospace, monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-family: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
   color: var(--mist);
   transition: color 0.3s ease;
 }
 
 .link-quiet:hover {
-  color: #fff;
+  color: var(--brass);
 }
 
 .line-row {
@@ -202,7 +210,7 @@ section[id] {
   left: 0;
   z-index: 60;
   width: 2px;
-  background: rgb(47 107 255 / 18%);
+  background: rgb(228 210 176 / 22%);
   pointer-events: none;
 }
 
@@ -210,7 +218,7 @@ section[id] {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--blue);
+  background: var(--brass);
   transform: scaleY(var(--p, 0));
   transform-origin: top;
 }
@@ -227,7 +235,7 @@ section[id] {
   left: 0;
   right: 0;
   height: 50.2%;
-  background: #070707;
+  background: #1a2332;
 }
 
 .door-panel-top {
@@ -262,7 +270,7 @@ section[id] {
   bottom: 0;
   left: 0;
   width: 1px;
-  background: var(--blue);
+  background: var(--brass);
   transform-origin: top;
   animation: scan 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.9s both;
 }

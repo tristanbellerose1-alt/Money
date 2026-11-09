@@ -8,17 +8,17 @@ export function Network() {
   const { t } = useCopy();
 
   return (
-    <section id="reseau" className="border-t border-ink/10 bg-[#f6f6f4] py-16 text-ink sm:py-24 lg:min-h-[88svh] lg:py-28">
+    <section id="reseau" className="border-t border-ink/10 bg-sage py-16 text-ink sm:py-24 lg:min-h-[88svh] lg:py-28">
       <div className={frame}>
         <ChapterHead index={t.network.index} kicker={t.network.kicker} title={t.network.title} />
         <p className="max-w-xl text-[15px] leading-7 text-muted">{t.network.body}</p>
-        <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">{t.network.peopleNote}</p>
+        <p className="mt-8 font-serif text-base italic text-muted">{t.network.peopleNote}</p>
         <ul className="mt-4 border-t border-ink/10">
           {t.network.people.map((person, index) => (
             <li key={person.name} className="line-row border-b border-ink/10 py-5 transition-colors duration-300 hover:bg-ivory">
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="font-serif text-[1.7rem] leading-tight font-normal tracking-[-0.02em] sm:text-[2rem]">{person.name}</h3>
-                <span className="font-mono text-[11px] text-blue">{String(index + 1).padStart(2, "0")}</span>
+                <span className="text-sm font-medium tabular-nums text-blue">{String(index + 1).padStart(2, "0")}</span>
               </div>
               <p className="mt-2 text-[15px] text-muted">
                 {person.role}
@@ -27,7 +27,7 @@ export function Network() {
               </p>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {person.tags.map((tag) => (
-                  <li key={tag} className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                  <li key={tag} className="text-sm text-muted">
                     {tag}
                   </li>
                 ))}

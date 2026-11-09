@@ -30,7 +30,7 @@ export function Position() {
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
-        <p className="mt-14 font-mono text-[11px] uppercase tracking-[0.22em] text-muted">{t.position.notTitle}</p>
+        <p className="mt-14 font-serif text-lg italic text-muted">{t.position.notTitle}</p>
         <ul ref={listRef} className={`mt-4 border-t border-ink/10 ${seen ? "is-in" : ""}`}>
           {t.position.not.map((item, index) => (
             <li key={item} className="line-row border-b border-ink/10 py-4 text-[15px]">

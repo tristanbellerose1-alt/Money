@@ -10,7 +10,7 @@ export function AboutView() {
   return (
     <article className="bg-ivory pt-28 pb-24">
       <div className={frame}>
-        <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-muted">{t.founders.kicker}</p>
+        <p className="font-serif text-lg italic text-blue">{t.founders.kicker}</p>
         <h1 className="mt-5 max-w-3xl font-serif text-[2rem] leading-[1.15] font-normal tracking-[-0.02em] text-ink sm:text-[2.6rem]">
           {t.founders.title}
         </h1>

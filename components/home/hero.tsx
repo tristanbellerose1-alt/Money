@@ -27,7 +27,7 @@ function Clock() {
     };
   }, []);
 
-  return <span className="font-mono tabular-nums tracking-[0.14em]">{time || "——:——:——"}</span>;
+  return <span className="tabular-nums">{time || "——:——:——"}</span>;
 }
 
 export function Hero() {
@@ -42,8 +42,8 @@ export function Hero() {
       </p>
       <div className={`${frame} relative flex min-h-[100svh] flex-col justify-between pb-8 pt-28`}>
         <div className="hero-rise flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-mono text-[11px] tracking-[0.28em] text-blue">{t.hero.kicker}</p>
-          <p className="font-mono text-[11px] tracking-[0.18em] text-mist">
+          <p className="font-serif text-lg italic text-brass">{t.hero.kicker}</p>
+          <p className="text-sm text-mist">
             {city}
             <span className="mx-3 text-white/25">/</span>
             <Clock />
@@ -70,8 +70,8 @@ export function Hero() {
             {t.hero.index.map((item) => (
               <li key={item.href} className="border-b border-white/15 sm:border-b-0 sm:border-r sm:last:border-r-0">
                 <a href={item.href} className="group flex items-baseline justify-between gap-4 py-4 sm:px-4 sm:first:pl-0">
-                  <span className="font-mono text-[11px] text-blue">{item.index}</span>
-                  <span className="text-sm tracking-wide text-ivory transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:text-blue">
+                  <span className="text-sm font-medium tabular-nums text-brass">{item.index}</span>
+                  <span className="text-[15px] text-ivory transition-colors duration-300 group-hover:text-brass">
                     {item.label}
                   </span>
                 </a>

@@ -62,7 +62,7 @@ export function LanguageSwitch() {
   const { lang, setLang, t } = useCopy();
 
   return (
-    <div className="flex items-center gap-1.5 px-2 font-mono text-[11px] tracking-[0.16em]" role="group" aria-label={t.nav.language}>
+    <div className="flex items-center gap-1.5 px-2 text-[15px]" role="group" aria-label={t.nav.language}>
       {(["en", "fr"] as const).map((item, index) => (
         <span key={item} className="inline-flex items-center gap-1.5">
           {index === 1 ? (
@@ -74,7 +74,7 @@ export function LanguageSwitch() {
             type="button"
             aria-pressed={lang === item}
             onClick={() => setLang(item)}
-            className={lang === item ? "text-blue" : "text-mist transition-colors hover:text-ivory"}
+            className={lang === item ? "font-semibold text-brass" : "text-mist transition-colors hover:text-ivory"}
           >
             {item.toUpperCase()}
           </button>

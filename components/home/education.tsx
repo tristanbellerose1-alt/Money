@@ -8,7 +8,7 @@ export function Education() {
   const { t } = useCopy();
 
   return (
-    <section id="education" className="border-t border-ink/10 bg-ivory py-16 text-ink sm:py-24 lg:min-h-[88svh] lg:py-28">
+    <section id="education" className="border-t border-ink/10 bg-paper py-16 text-ink sm:py-24 lg:min-h-[88svh] lg:py-28">
       <div className={frame}>
         <ChapterHead index={t.education.index} kicker={t.education.kicker} title={t.education.title} />
         <p className="max-w-xl text-[15px] leading-7 text-muted">{t.education.body}</p>

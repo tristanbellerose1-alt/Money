@@ -39,7 +39,7 @@ function Count() {
   }, []);
 
   return (
-    <span ref={ref} className="block font-serif text-[clamp(4.25rem,12vw,7rem)] leading-none font-normal tracking-[-0.03em] text-ink tabular-nums">
+    <span ref={ref} className="block font-serif text-[clamp(4.25rem,12vw,7rem)] leading-none font-normal tracking-[-0.03em] text-brass tabular-nums">
       {String(value).padStart(3, "0")}
     </span>
   );
@@ -49,19 +49,19 @@ export function Founding() {
   const { t } = useCopy();
 
   return (
-    <section id="founding" className="border-t border-ink/10 bg-ivory py-16 text-ink sm:py-24 lg:py-28">
+    <section id="founding" className="border-t border-white/10 bg-charcoal py-16 text-ivory sm:py-24 lg:py-28">
       <div className={frame}>
-        <ChapterHead kicker={t.founding.kicker} title={t.founding.title} />
+        <ChapterHead kicker={t.founding.kicker} title={t.founding.title} tone="dark" />
         <Count />
-        <p className="mt-6 max-w-md text-[15px] leading-7 text-muted">{t.founding.body}</p>
-        <ul className="mt-8 border-t border-ink/10">
+        <p className="mt-6 max-w-md text-[15px] leading-7 text-mist">{t.founding.body}</p>
+        <ul className="mt-8 border-t border-white/15">
           {t.founding.benefits.map((item) => (
-            <li key={item} className="line-row border-b border-ink/10 py-3 text-[15px]">
+            <li key={item} className="line-row border-b border-white/15 py-3 text-[15px]">
               {item}
             </li>
           ))}
         </ul>
-        <a href={waitlistHref} className="pill pill-ink mt-8">
+        <a href={waitlistHref} className="pill mt-8">
           {t.founding.cta}
         </a>
       </div>

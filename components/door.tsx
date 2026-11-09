@@ -20,7 +20,7 @@ export function Door() {
       <div className="door-mark">
         <Mark className="h-14 w-14 text-ivory" />
         <span className="mt-5 font-serif text-[15px] tracking-[0.22em] text-ivory">MONEY</span>
-        <span className="mt-2 font-mono text-[10px] tracking-[0.32em] text-blue">CLUB</span>
+        <span className="mt-2 text-sm font-medium text-brass">Club</span>
       </div>
     </div>
   );

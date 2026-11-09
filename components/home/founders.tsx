@@ -8,7 +8,7 @@ export function Founders() {
   const { t } = useCopy();
 
   return (
-    <section id="founders" className="border-t border-ink/10 bg-[#f6f6f4] py-16 text-ink sm:py-24 lg:min-h-[70svh] lg:py-28">
+    <section id="founders" className="border-t border-ink/10 bg-slate py-16 text-ink sm:py-24 lg:min-h-[70svh] lg:py-28">
       <div className={frame}>
         <ChapterHead kicker={t.founders.kicker} title={t.founders.title} />
         <div className="max-w-xl space-y-4 text-[15px] leading-7 text-muted">
