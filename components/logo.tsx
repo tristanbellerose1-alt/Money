@@ -1,4 +1,24 @@
-import { brand } from "@/lib/site";
+export function Mark({ className = "h-7 w-7" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 40 40" className={className} aria-hidden="true">
+      <path
+        d="M30.5 8.2a14 14 0 1 0 .2 23.4"
+        fill="none"
+        stroke="#2F6BFF"
+        strokeWidth="1.6"
+        strokeLinecap="square"
+      />
+      <path
+        d="M13 28V14.2L20 21.4 27 14.2V28"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="miter"
+      />
+      <circle cx="33.2" cy="20" r="1.35" fill="#2F6BFF" className="door-light" />
+    </svg>
+  );
+}
 
 export function Logo({
   tone = "light",
@@ -7,37 +27,15 @@ export function Logo({
   tone?: "light" | "dark";
   word?: boolean;
 }) {
-  const color = tone === "light" ? "#FFFFFF" : "#111111";
+  const color = tone === "light" ? "#F4F4F1" : "#070707";
 
   return (
-    <span className="inline-flex items-center gap-2.5">
-      <svg
-        width="22"
-        height="22"
-        viewBox="0 0 22 22"
-        aria-hidden="true"
-        className="shrink-0"
-      >
-        <rect
-          x="0.75"
-          y="0.75"
-          width="20.5"
-          height="20.5"
-          fill="none"
-          stroke="#2F6BFF"
-          strokeWidth="1"
-        />
-        <path
-          fill="#2F6BFF"
-          d="M5.4 16.2V5.8h1.85l3.75 7.15L14.75 5.8H16.6v10.4h-1.55V8.55l-3.35 6.15h-.9L7 8.55v7.65H5.4Z"
-        />
-      </svg>
+    <span className="inline-flex items-center gap-2.5" style={{ color }}>
+      <Mark />
       {word ? (
-        <span
-          className="text-lg font-semibold tracking-tight md:text-xl"
-          style={{ color }}
-        >
-          {brand}
+        <span className="flex items-baseline gap-2">
+          <span className="font-serif text-[13px] font-medium leading-none tracking-[0.22em]">MONEY</span>
+          <span className="font-mono text-[9px] leading-none tracking-[0.24em] text-blue">CLUB</span>
         </span>
       ) : null}
     </span>

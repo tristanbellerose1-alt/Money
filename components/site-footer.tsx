@@ -42,7 +42,7 @@ export function SiteFooter() {
           </nav>
         </div>
         <div className="flex flex-col gap-2 border-t border-white/10 pt-6 text-sm text-mist sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 MONEY</p>
+          <p>© 2026 MONEY CLUB</p>
           <p>{t.footer.club}</p>
         </div>
       </div>

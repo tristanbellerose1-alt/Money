@@ -1,16 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Outfit } from "next/font/google";
+import { IBM_Plex_Mono, Outfit, Unbounded } from "next/font/google";
 import { LanguageProvider, SkipLink } from "@/components/language";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { copy } from "@/lib/copy";
 import "./globals.css";
 
-const serif = Cormorant_Garamond({
+const display = Unbounded({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  weight: ["400", "500", "700"],
+  variable: "--font-unbounded",
   display: "swap",
 });
 
@@ -18,6 +17,13 @@ const sans = Outfit({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   variable: "--font-outfit",
+  display: "swap",
+});
+
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-plex",
   display: "swap",
 });
 
@@ -56,7 +62,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#111111",
+  themeColor: "#070707",
   colorScheme: "light",
 };
 
@@ -69,7 +75,7 @@ export default function RootLayout({
     <html
       lang="fr"
       data-scroll-behavior="smooth"
-      className={`${serif.variable} ${sans.variable} h-full antialiased`}
+      className={`${display.variable} ${sans.variable} ${mono.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-ivory text-ink">
         <LanguageProvider>

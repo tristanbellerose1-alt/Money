@@ -1,7 +1,6 @@
 "use client";
 
 import { useCopy } from "@/components/language";
-import { Logo } from "@/components/logo";
 import { WaitlistForm } from "@/components/waitlist-form";
 import { frame } from "@/lib/site";
 
@@ -9,14 +8,16 @@ export function Closing() {
   const { t } = useCopy();
 
   return (
-    <section id="waitlist" className="bg-ink py-20 text-ivory sm:py-28">
-      <div className={frame}>
-        <Logo />
-        <h2 className="mt-10 max-w-3xl font-serif text-[2.4rem] font-normal leading-[1.08] tracking-[-0.03em] sm:text-[3.1rem]">
+    <section id="waitlist" className="relative overflow-hidden bg-ink py-24 text-ivory sm:py-32">
+      <p aria-hidden="true" className="pointer-events-none absolute -bottom-6 left-0 select-none font-serif text-[28vw] leading-[0.75] font-medium tracking-[-0.07em] text-white/[0.05]">
+        MONEY
+      </p>
+      <div className={`${frame} relative`}>
+        <h2 className="max-w-4xl font-serif text-[clamp(2.4rem,6vw,5rem)] leading-[0.95] font-medium tracking-[-0.045em]">
           {t.closing.title}
         </h2>
-        <p className="mt-6 text-[15px] text-mist sm:text-base">{t.closing.body}</p>
-        <div className="mt-10">
+        <p className="mt-6 text-[15px] text-mist">{t.closing.body}</p>
+        <div className="mt-12">
           <WaitlistForm />
         </div>
       </div>

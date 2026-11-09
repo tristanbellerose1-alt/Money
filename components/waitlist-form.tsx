@@ -52,10 +52,10 @@ export function WaitlistForm({ tone = "dark" }: { tone?: "dark" | "light" }) {
     );
   }
 
-  const field = `w-full border bg-transparent px-3 py-3 text-sm outline-none ${
+  const field = `w-full border-0 border-b bg-transparent px-0 py-3 text-sm outline-none transition-colors ${
     dark
-      ? "border-white/20 text-ivory placeholder:text-mist/70"
-      : "border-ink/20 text-ink placeholder:text-muted"
+      ? "border-white/25 text-ivory placeholder:text-mist/70 focus:border-blue"
+      : "border-ink/20 text-ink placeholder:text-muted focus:border-blue"
   }`;
 
   return (

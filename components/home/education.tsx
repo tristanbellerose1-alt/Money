@@ -1,5 +1,6 @@
 "use client";
 
+import { ChapterHead } from "@/components/home/chapter";
 import { useCopy } from "@/components/language";
 import { frame } from "@/lib/site";
 
@@ -7,30 +8,26 @@ export function Education() {
   const { t } = useCopy();
 
   return (
-    <section id="education" className="bg-ink py-20 text-ivory sm:py-28">
+    <section id="education" className="border-t border-ink/10 bg-ivory py-16 text-ink sm:py-24 lg:min-h-[88svh] lg:py-28">
       <div className={frame}>
-        <p className="font-mono text-[13px] tabular-nums text-blue">{t.education.index}</p>
-        <p className="mt-4 text-[11px] font-medium uppercase tracking-[0.22em] text-mist">{t.education.kicker}</p>
-        <h2 className="mt-4 max-w-3xl font-serif text-[2.3rem] leading-[1.08] tracking-[-0.03em] sm:text-[3rem]">
-          {t.education.title}
-        </h2>
-        <p className="mt-6 max-w-2xl text-[15px] leading-[1.75] text-mist sm:text-base">{t.education.body}</p>
-        <div className="mt-14 grid gap-12 border-t border-white/15 pt-10 md:grid-cols-2 md:gap-20">
+        <ChapterHead index={t.education.index} kicker={t.education.kicker} title={t.education.title} />
+        <p className="max-w-xl text-[15px] leading-7 text-muted">{t.education.body}</p>
+        <div className="mt-12 grid gap-12 md:grid-cols-2">
           <div>
-            <h3 className="text-lg font-semibold tracking-tight">{t.education.personalTitle}</h3>
-            <ul className="mt-5 border-t border-white/15">
+            <h3 className="font-serif text-2xl tracking-[-0.03em]">{t.education.personalTitle}</h3>
+            <ul className="mt-5 border-t border-ink/10">
               {t.education.personal.map((item) => (
-                <li key={item} className="border-b border-white/15 py-3 text-[15px]">
+                <li key={item} className="line-row border-b border-ink/10 py-3 text-[15px]">
                   {item}
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <h3 className="text-lg font-semibold tracking-tight">{t.education.buildTitle}</h3>
-            <ul className="mt-5 border-t border-white/15">
+            <h3 className="font-serif text-2xl tracking-[-0.03em]">{t.education.buildTitle}</h3>
+            <ul className="mt-5 border-t border-ink/10">
               {t.education.build.map((item) => (
-                <li key={item} className="border-b border-white/15 py-3 text-[15px]">
+                <li key={item} className="line-row border-b border-ink/10 py-3 text-[15px]">
                   {item}
                 </li>
               ))}

@@ -82,7 +82,7 @@ export function SiteHeader() {
                   key={item.href}
                   href={item.href}
                   onClick={(event) => goToSection(event, item.href)}
-                  className="px-2.5 py-2 text-[15px] text-mist transition-colors hover:text-ivory xl:px-3"
+                  className="nav-link"
                 >
                   {item.label}
                 </a>
@@ -94,9 +94,8 @@ export function SiteHeader() {
           <a
             href={waitlistHref}
             onClick={(event) => goToSection(event, waitlistHref)}
-            className="pill group hidden xl:inline-flex"
+            className="pill hidden xl:inline-flex"
           >
-            <Arrow />
             {t.nav.waitlist}
           </a>
 

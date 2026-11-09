@@ -1,46 +1,84 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useCopy } from "@/components/language";
 import { frame, waitlistHref } from "@/lib/site";
 
-function Arrow() {
-  return (
-    <svg viewBox="0 0 16 16" className="h-4 w-4" aria-hidden="true" fill="none">
-      <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
+function Clock() {
+  const [time, setTime] = useState("");
+
+  useEffect(() => {
+    const format = () => {
+      const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "America/Toronto",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23",
+      }).formatToParts(new Date());
+      const pick = (type: Intl.DateTimeFormatPartTypes) => parts.find((part) => part.type === type)?.value ?? "00";
+      return `${pick("hour")}:${pick("minute")}:${pick("second")}`;
+    };
+    const kick = window.setTimeout(() => setTime(format()), 0);
+    const timer = window.setInterval(() => setTime(format()), 1000);
+    return () => {
+      window.clearTimeout(kick);
+      window.clearInterval(timer);
+    };
+  }, []);
+
+  return <span className="font-mono tabular-nums tracking-[0.14em]">{time || "——:——:——"}</span>;
 }
 
 export function Hero() {
-  const { t } = useCopy();
+  const { t, lang } = useCopy();
+  const city = lang === "fr" ? "Montréal" : "Montreal";
 
   return (
-    <section id="hero" className="relative bg-ink text-ivory">
-      <div className={`${frame} flex min-h-[100svh] flex-col justify-end pb-10 pt-32 sm:pb-14 sm:pt-36`}>
-        <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-blue">{t.hero.kicker}</p>
-        <h1 className="mt-6 max-w-5xl font-serif text-[2.8rem] font-normal leading-[1.02] tracking-[-0.03em] sm:text-[4rem] lg:text-[5.2rem]">
-          {t.hero.title}
-        </h1>
-        <p className="mt-8 max-w-xl text-[15px] leading-relaxed text-mist sm:text-base">{t.hero.body}</p>
-        <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-          <a href={waitlistHref} className="pill">
-            <Arrow />
-            {t.hero.waitlist}
-          </a>
-          <a href="#club" className="px-1 py-2 text-sm text-mist transition-colors hover:text-ivory">
-            {t.hero.explore}
-          </a>
+    <section id="hero" className="relative overflow-hidden bg-ink text-ivory">
+      <div className="hero-scan" aria-hidden="true" />
+      <p className="pointer-events-none absolute -right-6 top-16 hidden select-none font-serif text-[18vh] leading-none font-medium tracking-[-0.08em] text-white/[0.045] [writing-mode:vertical-rl] lg:block">
+        MONEY
+      </p>
+      <div className={`${frame} relative flex min-h-[100svh] flex-col justify-between pb-8 pt-28`}>
+        <div className="hero-rise flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="font-mono text-[11px] tracking-[0.28em] text-blue">{t.hero.kicker}</p>
+          <p className="font-mono text-[11px] tracking-[0.18em] text-mist">
+            {city}
+            <span className="mx-3 text-white/25">/</span>
+            <Clock />
+          </p>
         </div>
-        <ol className="mt-16 grid border-t border-white/15 sm:mt-24 sm:grid-cols-4">
-          {t.hero.index.map((item) => (
-            <li key={item.href} className="border-b border-white/15 sm:border-b-0 sm:border-r sm:last:border-r-0">
-              <a href={item.href} className="group flex items-baseline gap-4 px-0 py-4 sm:px-5 sm:first:pl-0">
-                <span className="font-mono text-[12px] tabular-nums text-blue">{item.index}</span>
-                <span className="text-sm text-ivory transition-colors group-hover:text-blue">{item.label}</span>
+        <div className="hero-rise hero-rise-late max-w-6xl">
+          <h1 className="font-serif text-[clamp(2.7rem,7.4vw,6.4rem)] leading-[0.92] font-medium tracking-[-0.05em]">
+            {t.hero.title}
+          </h1>
+        </div>
+        <div className="hero-rise hero-rise-later grid gap-10 lg:grid-cols-[minmax(0,28rem)_1fr] lg:items-end">
+          <div>
+            <p className="max-w-md text-[15px] leading-7 text-mist">{t.hero.body}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-6">
+              <a href={waitlistHref} className="pill">
+                {t.hero.waitlist}
               </a>
-            </li>
-          ))}
-        </ol>
+              <a href="#club" className="link-quiet">
+                {t.hero.explore}
+              </a>
+            </div>
+          </div>
+          <ol className="grid border-t border-white/15 sm:grid-cols-4">
+            {t.hero.index.map((item) => (
+              <li key={item.href} className="border-b border-white/15 sm:border-b-0 sm:border-r sm:last:border-r-0">
+                <a href={item.href} className="group flex items-baseline justify-between gap-4 py-4 sm:px-4 sm:first:pl-0">
+                  <span className="font-mono text-[11px] text-blue">{item.index}</span>
+                  <span className="text-sm tracking-wide text-ivory transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:text-blue">
+                    {item.label}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );

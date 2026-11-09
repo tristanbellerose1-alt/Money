@@ -1,36 +1,69 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+import { ChapterHead } from "@/components/home/chapter";
 import { useCopy } from "@/components/language";
 import { frame, waitlistHref } from "@/lib/site";
+
+function Count() {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [value, setValue] = useState(0);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    let frame = 0;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) {
+        setValue(100);
+        observer.disconnect();
+        return;
+      }
+      const start = performance.now();
+      const tick = (now: number) => {
+        const progress = Math.min(1, (now - start) / 1100);
+        const eased = 1 - (1 - progress) ** 3;
+        setValue(Math.round(eased * 100));
+        if (progress < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+      observer.disconnect();
+    }, { threshold: 0.5 });
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return (
+    <span ref={ref} className="block font-serif text-[clamp(4.5rem,16vw,8.5rem)] leading-[0.85] font-medium tracking-[-0.07em] text-ink">
+      {String(value).padStart(3, "0")}
+    </span>
+  );
+}
 
 export function Founding() {
   const { t } = useCopy();
 
   return (
-    <section id="founding" className="bg-charcoal py-20 text-ivory sm:py-28">
-      <div className={`${frame} grid gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-end`}>
-        <div>
-          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-blue">{t.founding.kicker}</p>
-          <p className="mt-6 font-sans text-[5.5rem] font-semibold leading-none tracking-[-0.06em] text-ivory tabular-nums sm:text-[7.5rem]">
-            100
-          </p>
-          <h2 className="mt-4 max-w-md text-[1.85rem] font-semibold leading-[1.15] tracking-tight sm:text-[2.15rem]">
-            {t.founding.title}
-          </h2>
-          <p className="mt-5 max-w-md text-[15px] leading-[1.75] text-mist">{t.founding.body}</p>
-        </div>
-        <div>
-          <ul className="border-t border-white/15">
-            {t.founding.benefits.map((item) => (
-              <li key={item} className="border-b border-white/15 py-4 text-[15px] text-ivory">
-                {item}
-              </li>
-            ))}
-          </ul>
-          <a href={waitlistHref} className="pill mt-8">
-            {t.founding.cta}
-          </a>
-        </div>
+    <section id="founding" className="border-t border-ink/10 bg-ivory py-16 text-ink sm:py-24 lg:py-28">
+      <div className={frame}>
+        <ChapterHead kicker={t.founding.kicker} title={t.founding.title} />
+        <Count />
+        <p className="mt-6 max-w-md text-[15px] leading-7 text-muted">{t.founding.body}</p>
+        <ul className="mt-8 border-t border-ink/10">
+          {t.founding.benefits.map((item) => (
+            <li key={item} className="line-row border-b border-ink/10 py-3 text-[15px]">
+              {item}
+            </li>
+          ))}
+        </ul>
+        <a href={waitlistHref} className="pill pill-ink mt-8">
+          {t.founding.cta}
+        </a>
       </div>
     </section>
   );
