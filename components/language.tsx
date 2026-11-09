@@ -74,7 +74,7 @@ export function LanguageSwitch() {
             type="button"
             aria-pressed={lang === item}
             onClick={() => setLang(item)}
-            className={lang === item ? "font-semibold text-brass" : "text-mist transition-colors hover:text-ivory"}
+            className={lang === item ? "font-semibold text-ink" : "text-muted transition-colors hover:text-ink"}
           >
             {item.toUpperCase()}
           </button>

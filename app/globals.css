@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #101614;
-  --charcoal: #1a2420;
-  --ivory: #f6f1e7;
-  --paper: #e8dfd0;
-  --slate: #e3eaf2;
-  --sage: #e3e6da;
-  --stone: #d9d1c3;
-  --mist: #c9c2b6;
-  --muted: #5c564c;
-  --blue: #e39a2d;
-  --brass: #ffe3b0;
+  --ink: #0b0b0b;
+  --charcoal: #161616;
+  --ivory: #ffffff;
+  --paper: #f5f5f5;
+  --slate: #f5f5f5;
+  --sage: #f5f5f5;
+  --stone: #e6e6e6;
+  --mist: #8a8a8a;
+  --muted: #5c5c5c;
+  --blue: #0b0b0b;
+  --brass: #0b0b0b;
 }
 
 @theme inline {
@@ -77,51 +77,35 @@ section[id] {
 
 @layer components {
 .pill {
-  position: relative;
-  isolation: isolate;
   display: inline-flex;
   align-items: center;
-  overflow: hidden;
-  border: 1px solid var(--brass);
+  border: 1px solid #fff;
   border-radius: 0;
-  padding: 0.7rem 1.15rem;
+  background: transparent;
+  padding: 0.75rem 1.35rem;
   font-family: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.95rem;
-  font-weight: 600;
+  font-size: 0.9rem;
+  font-weight: 500;
   line-height: 1.2;
   letter-spacing: 0;
-  color: var(--brass);
-}
-
-.pill::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--brass);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #fff;
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
 }
 
 .pill:hover {
-  color: var(--ink);
-}
-
-.pill:hover::before {
-  transform: scaleX(1);
+  background: #fff;
+  color: #0b0b0b;
 }
 
 .pill-ink {
-  border-color: var(--blue);
-  color: var(--ink);
-}
-
-.pill-ink::before {
-  background: var(--blue);
+  border-color: #0b0b0b;
+  color: #0b0b0b;
 }
 
 .pill-ink:hover {
+  background: #0b0b0b;
   color: #fff;
 }
 }
@@ -133,7 +117,7 @@ section[id] {
   font-size: 15px;
   font-weight: 500;
   letter-spacing: 0;
-  color: #d9d3c8;
+  color: #3a3a3a;
   transition: color 0.25s ease;
 }
 
@@ -144,14 +128,35 @@ section[id] {
   bottom: 0.2rem;
   left: 0.45rem;
   height: 1px;
-  background: var(--brass);
+  background: #0b0b0b;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .nav-link:hover {
-  color: var(--brass);
+  color: #0b0b0b;
+}
+
+.showroom-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.5rem;
+  border-right: 1px solid rgb(255 255 255 / 30%);
+  padding: 1rem 1.25rem;
+  font-size: 15px;
+  font-weight: 400;
+  color: #fff;
+  transition: background-color 0.35s ease;
+}
+
+.showroom-link:last-child {
+  border-right: 0;
+}
+
+.showroom-link:hover {
+  background: rgb(255 255 255 / 10%);
 }
 
 .nav-link:hover::after {

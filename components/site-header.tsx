@@ -59,7 +59,7 @@ export function SiteHeader() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <div className="border-b border-white/10 bg-ink/95 backdrop-blur-md">
+      <div className="border-b border-black/10 bg-white text-ink">
         <div className="flex h-16 items-center justify-between px-5 sm:px-10 lg:px-16 xl:px-20">
           <div className="flex items-center gap-6 md:gap-8">
             <Link
@@ -73,9 +73,9 @@ export function SiteHeader() {
                 setOpen(false);
               }}
             >
-              <Logo />
+              <Logo tone="dark" />
             </Link>
-            <span className="hidden h-5 w-px bg-ivory/25 md:block" aria-hidden />
+            <span className="hidden h-4 w-px bg-black/15 md:block" aria-hidden />
             <nav className="hidden items-center xl:flex" aria-label={t.nav.primary}>
               {links.map((item) => (
                 <a
@@ -94,14 +94,14 @@ export function SiteHeader() {
           <a
             href={waitlistHref}
             onClick={(event) => goToSection(event, waitlistHref)}
-            className="pill hidden xl:inline-flex"
+            className="pill pill-ink hidden xl:inline-flex"
           >
             {t.nav.waitlist}
           </a>
 
           <button
             type="button"
-            className="flex h-11 w-11 items-center justify-center text-ivory xl:hidden"
+            className="flex h-11 w-11 items-center justify-center text-ink xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((value) => !value)}
@@ -146,14 +146,14 @@ export function SiteHeader() {
         >
           <nav
             aria-label={t.nav.mobile}
-            className="border border-white/10 bg-charcoal/95 p-4 shadow-xl backdrop-blur-md"
+            className="border border-black/10 bg-white p-4 shadow-xl"
           >
             <ul className="flex flex-col">
               {links.map((item) => (
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="block px-3 py-3 text-mist hover:text-ivory"
+                    className="block px-3 py-3 text-ink"
                     onClick={(event) => {
                       goToSection(event, item.href);
                       setOpen(false);
@@ -165,10 +165,10 @@ export function SiteHeader() {
               ))}
             </ul>
             <LanguageSwitch />
-            <div className="my-2 h-px bg-white/10" />
+            <div className="my-2 h-px bg-black/10" />
             <a
               href={waitlistHref}
-              className="flex items-center gap-2 px-3 py-3 text-sm font-medium tracking-wide text-ivory"
+              className="flex items-center gap-2 px-3 py-3 text-sm font-medium text-ink"
               onClick={(event) => {
                 goToSection(event, waitlistHref);
                 setOpen(false);
