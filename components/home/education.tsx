@@ -14,7 +14,7 @@ export function Education() {
         <p className="max-w-xl text-[15px] leading-7 text-muted">{t.education.body}</p>
         <div className="mt-12 grid gap-12 md:grid-cols-2">
           <div>
-            <h3 className="font-serif text-2xl tracking-[-0.03em]">{t.education.personalTitle}</h3>
+            <h3 className="font-serif text-[1.65rem] leading-snug font-normal tracking-[-0.015em]">{t.education.personalTitle}</h3>
             <ul className="mt-5 border-t border-ink/10">
               {t.education.personal.map((item) => (
                 <li key={item} className="line-row border-b border-ink/10 py-3 text-[15px]">
@@ -24,7 +24,7 @@ export function Education() {
             </ul>
           </div>
           <div>
-            <h3 className="font-serif text-2xl tracking-[-0.03em]">{t.education.buildTitle}</h3>
+            <h3 className="font-serif text-[1.65rem] leading-snug font-normal tracking-[-0.015em]">{t.education.buildTitle}</h3>
             <ul className="mt-5 border-t border-ink/10">
               {t.education.build.map((item) => (
                 <li key={item} className="line-row border-b border-ink/10 py-3 text-[15px]">

@@ -39,7 +39,7 @@ function Count() {
   }, []);
 
   return (
-    <span ref={ref} className="block font-serif text-[clamp(4.5rem,16vw,8.5rem)] leading-[0.85] font-medium tracking-[-0.07em] text-ink">
+    <span ref={ref} className="block font-serif text-[clamp(4.25rem,12vw,7rem)] leading-none font-normal tracking-[-0.03em] text-ink tabular-nums">
       {String(value).padStart(3, "0")}
     </span>
   );

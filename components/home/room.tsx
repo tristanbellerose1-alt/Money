@@ -17,7 +17,7 @@ export function Room() {
             <li key={item.title} className="line-row grid gap-2 border-b border-ink/10 py-6 sm:grid-cols-[3rem_minmax(0,1fr)]">
               <span className="font-mono text-[12px] text-blue">{String(index + 1).padStart(2, "0")}</span>
               <div>
-                <h3 className="font-serif text-2xl tracking-[-0.03em]">{item.title}</h3>
+                <h3 className="font-serif text-[1.65rem] leading-snug font-normal tracking-[-0.015em]">{item.title}</h3>
                 <p className="mt-2 text-[15px] leading-7 text-muted">{item.body}</p>
               </div>
             </li>

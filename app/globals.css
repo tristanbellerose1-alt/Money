@@ -20,8 +20,8 @@
   --color-mist: var(--mist);
   --color-muted: var(--muted);
   --color-blue: var(--blue);
-  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), "Iowan Old Style", Georgia, serif;
   --font-mono: var(--font-plex), ui-monospace, monospace;
 }
 
@@ -32,8 +32,12 @@ html {
 body {
   background: var(--ivory);
   color: var(--ink);
-  font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
   text-rendering: optimizeLegibility;
+}
+
+.font-serif {
+  font-variant-numeric: lining-nums;
 }
 
 ::selection {

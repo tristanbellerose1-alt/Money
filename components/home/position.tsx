@@ -24,7 +24,7 @@ export function Position() {
     <section id="club" className="bg-ivory py-16 text-ink sm:py-24 lg:min-h-[88svh] lg:py-28">
       <div className={frame}>
         <ChapterHead kicker={t.position.kicker} title={t.position.title} />
-        <p className="max-w-xl font-serif text-[1.7rem] leading-[1.15] tracking-[-0.03em] lg:text-[2rem]">{t.position.lead}</p>
+        <p className="max-w-xl font-serif text-[1.65rem] leading-[1.25] font-normal tracking-[-0.015em] lg:text-[1.9rem]">{t.position.lead}</p>
         <div className="mt-6 max-w-xl space-y-4 text-[15px] leading-7 text-muted">
           {t.position.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>

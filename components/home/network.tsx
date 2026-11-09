@@ -17,7 +17,7 @@ export function Network() {
           {t.network.people.map((person, index) => (
             <li key={person.name} className="line-row border-b border-ink/10 py-5 transition-colors duration-300 hover:bg-ivory">
               <div className="flex items-baseline justify-between gap-4">
-                <h3 className="font-serif text-3xl tracking-[-0.04em] sm:text-4xl">{person.name}</h3>
+                <h3 className="font-serif text-[1.7rem] leading-tight font-normal tracking-[-0.02em] sm:text-[2rem]">{person.name}</h3>
                 <span className="font-mono text-[11px] text-blue">{String(index + 1).padStart(2, "0")}</span>
               </div>
               <p className="mt-2 text-[15px] text-muted">
@@ -35,7 +35,7 @@ export function Network() {
             </li>
           ))}
         </ul>
-        <h3 className="mt-14 font-serif text-2xl tracking-[-0.03em]">{t.network.businessTitle}</h3>
+        <h3 className="mt-14 font-serif text-[1.65rem] leading-snug font-normal tracking-[-0.015em]">{t.network.businessTitle}</h3>
         <p className="mt-4 max-w-xl text-[15px] leading-7 text-muted">{t.network.business}</p>
       </div>
     </section>

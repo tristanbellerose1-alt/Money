@@ -1,22 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Outfit, Unbounded } from "next/font/google";
+import { IBM_Plex_Mono, Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import { LanguageProvider, SkipLink } from "@/components/language";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { copy } from "@/lib/copy";
 import "./globals.css";
 
-const display = Unbounded({
+const serif = Source_Serif_4({
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-unbounded",
+  weight: ["400", "600"],
+  variable: "--font-source-serif",
   display: "swap",
 });
 
-const sans = Outfit({
+const sans = Source_Sans_3({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  variable: "--font-outfit",
+  variable: "--font-source-sans",
   display: "swap",
 });
 
@@ -75,7 +75,7 @@ export default function RootLayout({
     <html
       lang="fr"
       data-scroll-behavior="smooth"
-      className={`${display.variable} ${sans.variable} ${mono.variable} h-full antialiased`}
+      className={`${serif.variable} ${sans.variable} ${mono.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-ivory text-ink">
         <LanguageProvider>

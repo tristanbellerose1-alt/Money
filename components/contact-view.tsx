@@ -11,7 +11,7 @@ export function ContactView() {
     <article className="bg-ivory pt-28 pb-24">
       <div className={frame}>
         <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-muted">{t.contact.kicker}</p>
-        <h1 className="mt-5 max-w-3xl font-serif text-[2rem] leading-[1.05] font-medium tracking-[-0.04em] text-ink sm:text-[2.8rem]">
+        <h1 className="mt-5 max-w-3xl font-serif text-[2rem] leading-[1.15] font-normal tracking-[-0.02em] text-ink sm:text-[2.6rem]">
           {t.contact.title}
         </h1>
         <p className="mt-6 max-w-xl text-[15px] leading-[1.75] text-muted">{t.contact.body}</p>

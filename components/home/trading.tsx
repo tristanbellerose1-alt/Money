@@ -38,7 +38,7 @@ export function Trading() {
           </div>
           <div className="px-5 py-6">
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">{t.trading.desk}</p>
-            <p className="mt-3 font-serif text-5xl tracking-[-0.05em]">{t.trading.symbol}</p>
+            <p className="mt-3 font-serif text-4xl leading-none font-normal tracking-[-0.02em]">{t.trading.symbol}</p>
             <p className="mt-3 max-w-md text-sm leading-6 text-muted">{t.trading.disclaimer}</p>
             <dl className="mt-6 border-t border-ink/10">
               {t.trading.fields.map((field) => (

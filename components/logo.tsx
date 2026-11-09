@@ -34,7 +34,7 @@ export function Logo({
       <Mark />
       {word ? (
         <span className="flex items-baseline gap-2">
-          <span className="font-serif text-[13px] font-medium leading-none tracking-[0.22em]">MONEY</span>
+          <span className="font-serif text-[15px] leading-none font-normal tracking-[0.14em]">MONEY</span>
           <span className="font-mono text-[9px] leading-none tracking-[0.24em] text-blue">CLUB</span>
         </span>
       ) : null}

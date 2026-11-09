@@ -44,7 +44,7 @@ export function Stage() {
           <span className="mx-3 text-white/30">/</span>
           <span className="text-mist">{current.label}</span>
         </p>
-        <h2 key={current.id} className="chapter-title max-w-md font-serif text-[2.7rem] leading-[1.02] font-medium tracking-[-0.045em] xl:text-[3.3rem]">
+        <h2 key={current.id} className="chapter-title max-w-lg font-serif text-[2.35rem] leading-[1.12] font-normal tracking-[-0.02em] xl:text-[2.85rem]">
           {current.title}
         </h2>
         <ol className="flex gap-2">

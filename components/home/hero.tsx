@@ -37,7 +37,7 @@ export function Hero() {
   return (
     <section id="hero" className="relative overflow-hidden bg-ink text-ivory">
       <div className="hero-scan" aria-hidden="true" />
-      <p className="pointer-events-none absolute -right-6 top-16 hidden select-none font-serif text-[18vh] leading-none font-medium tracking-[-0.08em] text-white/[0.045] [writing-mode:vertical-rl] lg:block">
+      <p className="pointer-events-none absolute -right-6 top-16 hidden select-none font-serif text-[16vh] leading-none font-normal tracking-[0.08em] text-white/[0.05] [writing-mode:vertical-rl] lg:block">
         MONEY
       </p>
       <div className={`${frame} relative flex min-h-[100svh] flex-col justify-between pb-8 pt-28`}>
@@ -50,7 +50,7 @@ export function Hero() {
           </p>
         </div>
         <div className="hero-rise hero-rise-late max-w-6xl">
-          <h1 className="font-serif text-[clamp(2.7rem,7.4vw,6.4rem)] leading-[0.92] font-medium tracking-[-0.05em]">
+          <h1 className="font-serif text-[clamp(2.45rem,5.5vw,4.7rem)] leading-[1.08] font-normal tracking-[-0.02em]">
             {t.hero.title}
           </h1>
         </div>
