@@ -11,6 +11,7 @@ export function Room() {
     <section id="salle" className="border-t border-white/10 bg-ink py-16 text-ivory sm:py-24 lg:min-h-[88svh] lg:py-28">
       <div className={frame}>
         <ChapterHead index={t.room.index} kicker={t.room.kicker} title={t.room.title} tone="dark" />
+        <img src="/floor/floor-table.jpg" alt={t.photos.table} className="mb-10 h-72 w-full object-cover sm:h-96" />
         <p className="max-w-xl text-[15px] leading-7 text-mist">{t.room.body}</p>
         <ol className="mt-10 border-t border-white/15">
           {t.room.gatherings.map((item, index) => (

@@ -1,6 +1,6 @@
 import { Door } from "@/components/door";
+import { Ascent } from "@/components/home/ascent";
 import { Closing } from "@/components/home/closing";
-import { Education } from "@/components/home/education";
 import { Founders } from "@/components/home/founders";
 import { Founding } from "@/components/home/founding";
 import { Hero } from "@/components/home/hero";
@@ -9,7 +9,7 @@ import { Membership } from "@/components/home/membership";
 import { Network } from "@/components/home/network";
 import { Position } from "@/components/home/position";
 import { Room } from "@/components/home/room";
-import { Stage } from "@/components/home/stage";
+import { Study } from "@/components/home/study";
 import { Trading } from "@/components/home/trading";
 import { ScrollLine } from "@/components/scroll-line";
 import { copy } from "@/lib/copy";
@@ -29,20 +29,16 @@ export default function HomePage() {
       <Door />
       <ScrollLine />
       <Hero />
-      <div className="lg:grid lg:grid-cols-[minmax(20rem,0.82fr)_minmax(0,1.18fr)]">
-        <Stage />
-        <div>
-          <Position />
-          <Trading />
-          <Education />
-          <Network />
-          <Room />
-          <Members />
-          <Membership />
-          <Founding />
-          <Founders />
-        </div>
-      </div>
+      <Position />
+      <Ascent />
+      <Trading />
+      <Study />
+      <Network />
+      <Room />
+      <Members />
+      <Membership />
+      <Founding />
+      <Founders />
       <Closing />
     </>
   );

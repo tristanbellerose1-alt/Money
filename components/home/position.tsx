@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ChapterHead } from "@/components/home/chapter";
+import { Parallax } from "@/components/home/parallax";
 import { useCopy } from "@/components/language";
 import { frame } from "@/lib/site";
 
@@ -41,6 +42,9 @@ export function Position() {
           ))}
         </ul>
         <p className="mt-8 max-w-md border-l-2 border-blue pl-5 text-[15px] leading-7">{t.position.is}</p>
+      </div>
+      <div className="mt-16">
+        <Parallax src="/floor/floor-city.jpg" alt={t.photos.city} />
       </div>
     </section>
   );

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useCopy } from "@/components/language";
+import { Tape } from "@/components/home/tape";
 import { frame, waitlistHref } from "@/lib/site";
 
 function Clock() {
@@ -35,12 +36,15 @@ export function Hero() {
   const city = lang === "fr" ? "Montréal" : "Montreal";
 
   return (
-    <section id="hero" className="relative overflow-hidden bg-ink text-ivory">
+    <section id="hero" className="relative flex min-h-svh flex-col overflow-hidden bg-ink text-ivory">
+      <img
+        src="/floor/floor-desk.jpg"
+        alt={t.photos.desk}
+        className="absolute inset-0 h-full w-full object-cover opacity-50"
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/25" />
       <div className="hero-scan" aria-hidden="true" />
-      <p className="pointer-events-none absolute -right-6 top-16 hidden select-none font-serif text-[16vh] leading-none font-normal tracking-[0.08em] text-white/[0.05] [writing-mode:vertical-rl] lg:block">
-        MONEY
-      </p>
-      <div className={`${frame} relative flex min-h-[100svh] flex-col justify-between pb-8 pt-28`}>
+      <div className={`${frame} relative flex flex-1 flex-col justify-between pb-8 pt-28`}>
         <div className="hero-rise flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-serif text-lg italic text-brass">{t.hero.kicker}</p>
           <p className="text-sm text-mist">
@@ -61,7 +65,7 @@ export function Hero() {
               <a href={waitlistHref} className="pill">
                 {t.hero.waitlist}
               </a>
-              <a href="#club" className="link-quiet">
+              <a href="#monter" className="link-quiet">
                 {t.hero.explore}
               </a>
             </div>
@@ -80,6 +84,7 @@ export function Hero() {
           </ol>
         </div>
       </div>
+      <Tape />
     </section>
   );
 }

@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #1a2332;
-  --charcoal: #243044;
+  --ink: #101614;
+  --charcoal: #1a2420;
   --ivory: #f6f1e7;
   --paper: #e8dfd0;
   --slate: #e3eaf2;
@@ -10,8 +10,8 @@
   --stone: #d9d1c3;
   --mist: #c9c2b6;
   --muted: #5c564c;
-  --blue: #7a5424;
-  --brass: #e4d2b0;
+  --blue: #e39a2d;
+  --brass: #ffe3b0;
 }
 
 @theme inline {
@@ -235,7 +235,7 @@ section[id] {
   left: 0;
   right: 0;
   height: 50.2%;
-  background: #1a2332;
+  background: #101614;
 }
 
 .door-panel-top {
@@ -359,6 +359,61 @@ section[id] {
   background: var(--blue);
 }
 
+.tape {
+  display: flex;
+  width: max-content;
+  animation: hero-marquee 42s linear infinite;
+}
+
+.tape:hover {
+  animation-play-state: paused;
+}
+
+.parallax {
+  height: 62vh;
+  overflow: hidden;
+}
+
+.parallax img {
+  width: 100%;
+  height: 140%;
+  object-fit: cover;
+  transform: translate3d(0, var(--y, 0px), 0);
+}
+
+.study-row {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 1rem;
+}
+
+.study-card {
+  scroll-snap-align: start;
+  flex: 0 0 min(78vw, 22rem);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.floor-row {
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease,
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 @keyframes hero-marquee {
   from {
     transform: translateX(0);
@@ -379,6 +434,7 @@ section[id] {
   }
 
   .hero-marquee-track,
+  .tape,
   .door-panel-top,
   .door-panel-bottom,
   .door-mark,
@@ -390,7 +446,8 @@ section[id] {
   }
 
   .hero-rise,
-  .chapter-title {
+  .chapter-title,
+  .reveal {
     opacity: 1;
     transform: none;
   }

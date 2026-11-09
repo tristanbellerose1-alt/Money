@@ -36,6 +36,20 @@ export type Copy = {
     explore: string;
     index: { href: string; index: string; label: string }[];
   };
+  tape: { label: string; items: string[] };
+  ascent: {
+    kicker: string;
+    title: string;
+    note: string;
+    floors: { index: string; title: string; body: string }[];
+  };
+  study: {
+    kicker: string;
+    title: string;
+    hint: string;
+    items: { title: string; body: string }[];
+  };
+  photos: { desk: string; city: string; table: string };
   position: {
     kicker: string;
     title: string;
@@ -128,7 +142,7 @@ export const copy: Record<Lang, Copy> = {
       mobile: "Mobile",
       club: "Le club",
       trading: "Trading",
-      education: "Éducation",
+      education: "Savoir",
       network: "Réseau",
       room: "La salle",
       membership: "Adhésion",
@@ -139,17 +153,52 @@ export const copy: Record<Lang, Copy> = {
       language: "Langue",
     },
     hero: {
-      kicker: "Club privé · Québec",
-      title: "Le club privé des traders et des bâtisseurs.",
-      body: "MONEY commence au Québec. Il réunit des traders, des professionnels de la finance, des entrepreneurs et des personnes ambitieuses. Les marchés sont la langue commune. Le club sert à progresser, à apprendre, à se connaître et, parfois, à bâtir ensemble.",
+      kicker: "Salle des marchés · Québec",
+      title: "Entre. Monte.",
+      body: "MONEY est le club privé des traders ambitieux. La passion des marchés est la porte. Ensuite, on approfondit la finance personnelle, la fiscalité, la finance corporative et l’immobilier, avec des gens qui veulent réussir.",
       waitlist: "Rejoindre la liste",
-      explore: "Entrer dans le club",
+      explore: "Monter dans le club",
       index: [
-        { href: "#trading", index: "01", label: "Trading" },
-        { href: "#education", index: "02", label: "Éducation" },
-        { href: "#reseau", index: "03", label: "Réseau" },
-        { href: "#salle", index: "04", label: "La salle" },
+        { href: "#monter", index: "01", label: "Monter" },
+        { href: "#trading", index: "02", label: "Trading" },
+        { href: "#education", index: "03", label: "Savoir" },
+        { href: "#reseau", index: "04", label: "Réseau" },
       ],
+    },
+    tape: {
+      label: "Le langage de la salle. Exemples, pas des cours.",
+      items: ["Futures", "Actions", "Forex", "Finance personnelle", "Fiscalité", "Finance corporative", "Immobilier", "Réseau", "Québec"],
+    },
+    ascent: {
+      kicker: "L’ascension",
+      title: "Six étages. Une ambition.",
+      note: "On monte ensemble. Rien ici n’est un rendement promis.",
+      floors: [
+        { index: "01", title: "Trading", body: "Futures, actions, forex. Le processus, les journaux, les revues. Pas les signaux." },
+        { index: "02", title: "Finance personnelle", body: "Budget, crédit, patrimoine. La base, tenue avec sérieux." },
+        { index: "03", title: "Fiscalité", body: "L’impôt personnel, compris avant la décision." },
+        { index: "04", title: "Finance corporative", body: "Lire une entreprise, sa structure, son capital." },
+        { index: "05", title: "Immobilier", body: "L’actif, le financement, le risque. Sans formule magique." },
+        { index: "06", title: "Le réseau", body: "Des personnes qui tirent vers le haut. Aucune affaire n’est garantie." },
+      ],
+    },
+    study: {
+      kicker: "Approfondir",
+      title: "Ce que les membres vont chercher plus loin.",
+      hint: "Défile sur le côté.",
+      items: [
+        { title: "Trading", body: "Une culture de processus. Les idées s’écrivent, se critiquent, se revoient." },
+        { title: "Finance personnelle", body: "Tenir son budget, son crédit, et la direction de son patrimoine." },
+        { title: "Fiscalité", body: "Comprendre l’impôt des personnes avant de parler de gain." },
+        { title: "Finance corporative", body: "Lire un bilan, une structure, une décision de capital." },
+        { title: "Immobilier", body: "Regarder un actif comme un risque, pas comme une affiche." },
+        { title: "Bâtir", body: "Parfois, créer avec d’autres membres. Seulement si les personnes sont les bonnes." },
+      ],
+    },
+    photos: {
+      desk: "Un bureau de marché, la nuit. Image d’ambiance, pas une salle du club.",
+      city: "Des tours vues d’en bas.",
+      table: "Une table privée. Image d’ambiance, pas un dîner déjà tenu.",
     },
     position: {
       kicker: "Le club",
@@ -345,7 +394,7 @@ export const copy: Record<Lang, Copy> = {
       mobile: "Mobile",
       club: "The club",
       trading: "Trading",
-      education: "Education",
+      education: "Study",
       network: "Network",
       room: "The room",
       membership: "Membership",
@@ -356,17 +405,52 @@ export const copy: Record<Lang, Copy> = {
       language: "Language",
     },
     hero: {
-      kicker: "Private club · Quebec",
-      title: "The private club for traders and builders.",
-      body: "MONEY starts in Quebec. It brings together traders, finance professionals, entrepreneurs and ambitious people. Markets are the common language. The club is for getting better, learning, knowing each other and, sometimes, building together.",
+      kicker: "Trading floor · Quebec",
+      title: "Enter. Rise.",
+      body: "MONEY is the private club for ambitious traders. A passion for markets is the door. Then members go deeper on personal finance, tax, corporate finance and real estate, with people who want to succeed.",
       waitlist: "Join the list",
-      explore: "Enter the club",
+      explore: "Rise into the club",
       index: [
-        { href: "#trading", index: "01", label: "Trading" },
-        { href: "#education", index: "02", label: "Education" },
-        { href: "#reseau", index: "03", label: "Network" },
-        { href: "#salle", index: "04", label: "The room" },
+        { href: "#monter", index: "01", label: "Rise" },
+        { href: "#trading", index: "02", label: "Trading" },
+        { href: "#education", index: "03", label: "Study" },
+        { href: "#reseau", index: "04", label: "Network" },
       ],
+    },
+    tape: {
+      label: "The language of the floor. Examples, not prices.",
+      items: ["Futures", "Equities", "Forex", "Personal finance", "Tax", "Corporate finance", "Real estate", "Network", "Quebec"],
+    },
+    ascent: {
+      kicker: "The ascent",
+      title: "Six floors. One ambition.",
+      note: "You climb with other people. Nothing here is a promised return.",
+      floors: [
+        { index: "01", title: "Trading", body: "Futures, equities, forex. Process, journals, reviews. Not signals." },
+        { index: "02", title: "Personal finance", body: "Budget, credit, wealth. The base, kept seriously." },
+        { index: "03", title: "Tax", body: "Personal tax, understood before the decision." },
+        { index: "04", title: "Corporate finance", body: "Reading a company, its structure, its capital." },
+        { index: "05", title: "Real estate", body: "The asset, the financing, the risk. No magic formula." },
+        { index: "06", title: "The network", body: "People who pull upward. No deal is guaranteed." },
+      ],
+    },
+    study: {
+      kicker: "Go deeper",
+      title: "What members push further.",
+      hint: "Scroll sideways.",
+      items: [
+        { title: "Trading", body: "A culture of process. Ideas are written, challenged and reviewed." },
+        { title: "Personal finance", body: "Holding a budget, credit, and the direction of your wealth." },
+        { title: "Tax", body: "Understanding personal tax before talking about a gain." },
+        { title: "Corporate finance", body: "Reading a balance sheet, a structure, a capital decision." },
+        { title: "Real estate", body: "Looking at an asset as a risk, not as a poster." },
+        { title: "Building", body: "Sometimes creating with other members. Only when the people are right." },
+      ],
+    },
+    photos: {
+      desk: "A market desk at night. Atmosphere, not a room the club owns.",
+      city: "Towers, seen from below.",
+      table: "A private table. Atmosphere, not a dinner already held.",
     },
     position: {
       kicker: "The club",

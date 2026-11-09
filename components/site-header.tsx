@@ -35,7 +35,7 @@ export function SiteHeader() {
   const { t } = useCopy();
   const [open, setOpen] = useState(false);
   const links = [
-    { label: t.nav.club, href: "/#club" },
+    { label: t.hero.index[0].label, href: "/#monter" },
     { label: t.nav.trading, href: "/#trading" },
     { label: t.nav.education, href: "/#education" },
     { label: t.nav.network, href: "/#reseau" },

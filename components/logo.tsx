@@ -4,7 +4,7 @@ export function Mark({ className = "h-7 w-7" }: { className?: string }) {
       <path
         d="M30.5 8.2a14 14 0 1 0 .2 23.4"
         fill="none"
-        stroke="#C4A574"
+        stroke="#E39A2D"
         strokeWidth="1.6"
         strokeLinecap="square"
       />
@@ -15,7 +15,7 @@ export function Mark({ className = "h-7 w-7" }: { className?: string }) {
         strokeWidth="1.6"
         strokeLinejoin="miter"
       />
-      <circle cx="33.2" cy="20" r="1.35" fill="#C4A574" className="door-light" />
+      <circle cx="33.2" cy="20" r="1.35" fill="#E39A2D" className="door-light" />
     </svg>
   );
 }

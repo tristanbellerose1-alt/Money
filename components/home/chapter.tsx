@@ -14,7 +14,7 @@ export function ChapterHead({
   const heading = tone === "dark" ? "text-ivory" : "text-ink";
 
   return (
-    <div className="lg:hidden">
+    <div className="mb-8">
       {index ? <p className={`text-sm font-medium tabular-nums ${accent}`}>{index}</p> : null}
       <p className={`mt-3 font-serif text-lg italic ${quiet}`}>{kicker}</p>
       <h2 className={`mt-2 font-serif text-[1.85rem] leading-[1.15] font-normal tracking-[-0.02em] ${heading}`}>{title}</h2>
