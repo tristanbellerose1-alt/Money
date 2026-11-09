@@ -8,7 +8,7 @@
   --stone: #e5e5e5;
   --mist: #9a9a9a;
   --muted: #5e5e5e;
-  --orange: #e85c0d;
+  --blue: #2f6bff;
 }
 
 @theme inline {
@@ -19,7 +19,7 @@
   --color-stone: var(--stone);
   --color-mist: var(--mist);
   --color-muted: var(--muted);
-  --color-orange: var(--orange);
+  --color-blue: var(--blue);
   --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-cormorant), "Iowan Old Style", Georgia, serif;
 }
@@ -36,8 +36,8 @@ body {
 }
 
 ::selection {
-  background: var(--orange);
-  color: var(--ink);
+  background: var(--blue);
+  color: #fff;
 }
 
 section[id] {
@@ -71,11 +71,11 @@ section[id] {
   align-items: center;
   gap: 0.5rem;
   border-radius: 999px;
-  border: 1px solid var(--orange);
+  border: 1px solid var(--blue);
   padding: 0.625rem 1.25rem;
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: var(--orange);
+  color: var(--blue);
   transition:
     background-color 0.2s ease,
     color 0.2s ease,
@@ -83,20 +83,20 @@ section[id] {
 }
 
 .pill:hover {
-  border-color: var(--orange);
-  background: var(--orange);
-  color: var(--ink);
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #fff;
 }
 
 .pill-ink {
-  border-color: var(--orange);
+  border-color: var(--blue);
   color: var(--ink);
 }
 
 .pill-ink:hover {
-  border-color: var(--orange);
-  background: var(--orange);
-  color: var(--ink);
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #fff;
 }
 }
 
@@ -132,7 +132,7 @@ section[id] {
   width: 0.4rem;
   height: 0.4rem;
   border-radius: 999px;
-  background: var(--orange);
+  background: var(--blue);
 }
 
 @keyframes hero-marquee {

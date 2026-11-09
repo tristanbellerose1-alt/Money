@@ -21,18 +21,18 @@ export default function OpenGraphImage() {
       >
         <div style={{ fontSize: 28, letterSpacing: 8 }}>MONEY</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 22, letterSpacing: 4, color: "#E85C0D" }}>
-            PRIVATE TRADING CLUB
+          <div style={{ fontSize: 22, letterSpacing: 4, color: "#2F6BFF" }}>
+            CLUB DE TRADING PRIVÉ
           </div>
           <div
             style={{
               marginTop: 18,
-              fontSize: 76,
-              lineHeight: 1,
+              fontSize: 64,
+              lineHeight: 1.05,
               letterSpacing: -1.5,
             }}
           >
-            Where traders meet.
+            Là où les traders se rencontrent.
           </div>
         </div>
       </div>

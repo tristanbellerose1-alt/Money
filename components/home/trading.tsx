@@ -1,78 +1,60 @@
+"use client";
+
+import { useCopy } from "@/components/language";
 import { frame } from "@/lib/site";
 
-const rooms = [
-  "Market rooms",
-  "Trade ideas",
-  "Charts",
-  "Journals",
-  "Post-trade reviews",
-  "Macro discussions",
-  "Watchlists",
-  "Voice rooms",
-] as const;
-
-const fields = [
-  { label: "Thesis", body: "Why the idea exists, in the trader’s own words." },
-  { label: "Entry", body: "The condition that would open the trade. Not a tip." },
-  { label: "Invalidation", body: "The point where the idea is wrong." },
-  { label: "Risk", body: "Size and loss, defined before the order." },
-  { label: "Management", body: "How the trade is handled if it moves." },
-  { label: "Post-trade review", body: "What was planned, what was done, what changes." },
-] as const;
-
 export function Trading() {
+  const { t } = useCopy();
+
   return (
     <section id="trading" className="bg-paper py-20 sm:py-28">
       <div className={frame}>
         <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-muted">
-          Trading
+          {t.trading.kicker}
         </p>
         <h2 className="mt-5 max-w-3xl text-[1.85rem] font-semibold leading-[1.15] tracking-tight text-ink sm:text-[2.35rem] xl:text-[2.55rem]">
-          Trade together. Think independently.
+          {t.trading.title}
         </h2>
         <p className="mt-6 max-w-2xl text-[15px] leading-[1.75] text-muted sm:text-base">
-          Share your process, not just your prediction. MONEY is not a signal service.
+          {t.trading.body}
         </p>
 
         <div className="mt-14 border border-ink/15 bg-ivory">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/10 px-5 py-3">
             <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-muted">
-              A member note — example format
+              {t.trading.noteLabel}
             </p>
             <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-ink">
-              Not a recommendation
+              {t.trading.notRecommendation}
             </p>
           </div>
           <div className="grid lg:grid-cols-[16rem_minmax(0,1fr)]">
             <ul className="border-b border-ink/10 lg:border-b-0 lg:border-r">
-              {rooms.map((room) => (
+              {t.trading.rooms.map((room) => (
                 <li
-                  key={room}
+                  key={room.id}
                   className={`border-b border-ink/10 px-5 py-3 text-sm last:border-b-0 ${
-                    room === "Trade ideas" ? "bg-orange text-ink" : "text-ink"
+                    room.id === t.trading.activeRoom ? "bg-blue text-ivory" : "text-ink"
                   }`}
                 >
-                  {room}
+                  {room.label}
                 </li>
               ))}
             </ul>
             <div className="px-5 py-6 sm:px-8 sm:py-8">
               <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-muted">
-                Futures desk
+                {t.trading.desk}
               </p>
-              <p className="mt-3 font-serif text-4xl tracking-[-0.03em] text-ink">ES — SHORT</p>
-              <p className="mt-3 max-w-lg text-sm leading-6 text-muted">
-                An illustration of how a member might write a trade. It is not a
-                live idea, not a signal, and not an invitation to take a position.
-              </p>
+              <p className="mt-3 font-serif text-4xl tracking-[-0.03em] text-ink">{t.trading.symbol}</p>
+              <p className="mt-3 max-w-lg text-sm leading-6 text-muted">{t.trading.disclaimer}</p>
               <dl className="mt-8 border-t border-ink/10">
-                {fields.map((field) => (
+                {t.trading.fields.map((field) => (
                   <div
-                    key={field.label}
+                    key={field.title}
                     className="grid gap-1 border-b border-ink/10 py-4 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-6"
                   >
                     <dt className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
-                      {field.label}
+                      {field.title}
                     </dt>
                     <dd className="text-[15px] leading-7 text-ink">{field.body}</dd>
                   </div>

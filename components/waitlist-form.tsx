@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useCopy } from "@/components/language";
 
 const storageKey = "money-founding-note";
 
@@ -12,6 +13,7 @@ type Note = {
 };
 
 export function WaitlistForm({ tone = "dark" }: { tone?: "dark" | "light" }) {
+  const { t } = useCopy();
   const dark = tone === "dark";
   const [note, setNote] = useState<Note | null>(null);
   const [error, setError] = useState("");
@@ -26,7 +28,7 @@ export function WaitlistForm({ tone = "dark" }: { tone?: "dark" | "light" }) {
       focus: String(data.get("focus") ?? "").trim(),
     };
     if (!next.name || !next.email.includes("@")) {
-      setError("A name and a valid email are required.");
+      setError(t.form.error);
       return;
     }
     window.sessionStorage.setItem(storageKey, JSON.stringify(next));
@@ -43,11 +45,9 @@ export function WaitlistForm({ tone = "dark" }: { tone?: "dark" | "light" }) {
         }`}
       >
         <p className={dark ? "text-ivory" : "text-ink"}>
-          Kept on this device. Nothing was sent.
+          {t.form.kept}
         </p>
-        <p className="mt-3">
-          {note.name}, the founding list is not open yet. This does not confirm a place.
-        </p>
+        <p className="mt-3">{t.form.notOpen.replace("{name}", note.name)}</p>
       </div>
     );
   }
@@ -62,11 +62,11 @@ export function WaitlistForm({ tone = "dark" }: { tone?: "dark" | "light" }) {
     <form onSubmit={onSubmit} className="max-w-xl" noValidate>
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="block text-sm">
-          <span className={dark ? "text-mist" : "text-muted"}>Name</span>
+          <span className={dark ? "text-mist" : "text-muted"}>{t.form.name}</span>
           <input name="name" autoComplete="name" required className={`${field} mt-2`} />
         </label>
         <label className="block text-sm">
-          <span className={dark ? "text-mist" : "text-muted"}>Email</span>
+          <span className={dark ? "text-mist" : "text-muted"}>{t.form.email}</span>
           <input
             name="email"
             type="email"
@@ -76,16 +76,16 @@ export function WaitlistForm({ tone = "dark" }: { tone?: "dark" | "light" }) {
           />
         </label>
         <label className="block text-sm">
-          <span className={dark ? "text-mist" : "text-muted"}>City</span>
+          <span className={dark ? "text-mist" : "text-muted"}>{t.form.city}</span>
           <input name="city" autoComplete="address-level2" className={`${field} mt-2`} />
         </label>
         <label className="block text-sm">
-          <span className={dark ? "text-mist" : "text-muted"}>What you trade</span>
+          <span className={dark ? "text-mist" : "text-muted"}>{t.form.focus}</span>
           <input name="focus" className={`${field} mt-2`} />
         </label>
       </div>
       <button type="submit" className={`mt-5 ${dark ? "pill" : "pill pill-ink"}`}>
-        Join the waitlist
+        {t.form.submit}
       </button>
       {error ? (
         <p className={`mt-3 text-sm ${dark ? "text-ivory" : "text-ink"}`} role="alert">
@@ -93,8 +93,7 @@ export function WaitlistForm({ tone = "dark" }: { tone?: "dark" | "light" }) {
         </p>
       ) : (
         <p className={`mt-4 text-sm leading-6 ${dark ? "text-mist" : "text-muted"}`}>
-          Nothing is sent. The founding list is not open yet, so this does not
-          confirm a place.
+          {t.form.note}
         </p>
       )}
     </form>

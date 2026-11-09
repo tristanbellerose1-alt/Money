@@ -1,14 +1,16 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { railSections } from "@/lib/site";
+import { useCopy } from "@/components/language";
 
 function SectionLinks({
+  sections,
   active,
   onSelect,
   className,
   linkClassName,
 }: {
+  sections: { id: string; label: string }[];
   active: string;
   onSelect: (id: string) => void;
   className: string;
@@ -16,7 +18,7 @@ function SectionLinks({
 }) {
   return (
     <ul className={className}>
-      {railSections.map((item) => {
+      {sections.map((item) => {
         const isActive = item.id === active;
         return (
           <li key={item.id}>
@@ -25,7 +27,7 @@ function SectionLinks({
               aria-current={isActive ? "location" : undefined}
               className={`${linkClassName} ${
                 isActive
-                  ? "border-orange font-semibold text-ink"
+                  ? "border-blue font-semibold text-ink"
                   : "border-transparent text-muted hover:text-ink"
               }`}
               onClick={() => onSelect(item.id)}
@@ -40,6 +42,8 @@ function SectionLinks({
 }
 
 export function SectionRail({ children }: { children: ReactNode }) {
+  const { t } = useCopy();
+  const railSections = t.rail.items;
   const [active, setActive] = useState<string>(railSections[0].id);
 
   useEffect(() => {
@@ -59,7 +63,7 @@ export function SectionRail({ children }: { children: ReactNode }) {
 
     nodes.forEach((node) => observer.observe(node));
     return () => observer.disconnect();
-  }, []);
+  }, [railSections]);
 
   useEffect(() => {
     const nav = document.querySelector("[data-rail='mobile']");
@@ -72,11 +76,12 @@ export function SectionRail({ children }: { children: ReactNode }) {
   return (
     <>
       <nav
-        aria-label="Page sections"
+        aria-label={t.rail.label}
         data-rail="mobile"
         className="sticky top-16 z-30 border-b border-ink/10 bg-ivory/95 backdrop-blur lg:hidden"
       >
         <SectionLinks
+          sections={railSections}
           active={active}
           onSelect={setActive}
           className="flex gap-1 overflow-x-auto px-3 py-2"
@@ -85,8 +90,9 @@ export function SectionRail({ children }: { children: ReactNode }) {
       </nav>
       <div className="lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] xl:grid-cols-[15rem_minmax(0,1fr)]">
         <div className="hidden bg-ivory lg:block">
-          <nav aria-label="Page sections" className="sticky top-24 h-fit px-6 py-16 xl:px-8">
+          <nav aria-label={t.rail.label} className="sticky top-24 h-fit px-6 py-16 xl:px-8">
             <SectionLinks
+              sections={railSections}
               active={active}
               onSelect={setActive}
               className="space-y-0.5"

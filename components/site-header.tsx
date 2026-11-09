@@ -2,8 +2,9 @@
 
 import { useEffect, useState, type MouseEvent } from "react";
 import Link from "next/link";
+import { LanguageSwitch, useCopy } from "@/components/language";
 import { Logo } from "@/components/logo";
-import { navLinks, waitlistHref } from "@/lib/site";
+import { clubHref, waitlistHref } from "@/lib/site";
 
 function Arrow() {
   return (
@@ -31,7 +32,15 @@ function goToSection(event: MouseEvent<HTMLAnchorElement>, href: string) {
 }
 
 export function SiteHeader() {
+  const { t } = useCopy();
   const [open, setOpen] = useState(false);
+  const links = [
+    { label: t.nav.club, href: clubHref },
+    { label: t.nav.trading, href: "/#trading" },
+    { label: t.nav.network, href: "/#network" },
+    { label: t.nav.events, href: "/#events" },
+    { label: t.nav.membership, href: "/#membership" },
+  ];
 
   useEffect(() => {
     if (!open) return;
@@ -66,8 +75,8 @@ export function SiteHeader() {
               <Logo />
             </Link>
             <span className="hidden h-5 w-px bg-ivory/25 md:block" aria-hidden />
-            <nav className="hidden items-center md:flex" aria-label="Primary">
-              {navLinks.map((item) => (
+            <nav className="hidden items-center md:flex" aria-label={t.nav.primary}>
+              {links.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
@@ -77,6 +86,7 @@ export function SiteHeader() {
                   {item.label}
                 </a>
               ))}
+              <LanguageSwitch />
             </nav>
           </div>
 
@@ -86,7 +96,7 @@ export function SiteHeader() {
             className="pill group hidden md:inline-flex"
           >
             <Arrow />
-            Join the waitlist
+            {t.nav.waitlist}
           </a>
 
           <button
@@ -96,7 +106,7 @@ export function SiteHeader() {
             aria-controls="mobile-nav"
             onClick={() => setOpen((value) => !value)}
           >
-            <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+            <span className="sr-only">{open ? t.nav.closeMenu : t.nav.openMenu}</span>
             <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
               {open ? (
                 <path
@@ -125,7 +135,7 @@ export function SiteHeader() {
           <button
             type="button"
             className="fixed inset-0 z-40 bg-black/50"
-            aria-label="Close menu"
+            aria-label={t.nav.closeMenu}
             onClick={() => setOpen(false)}
           />
         ) : null}
@@ -135,11 +145,11 @@ export function SiteHeader() {
           className="relative z-50 px-5 sm:px-10"
         >
           <nav
-            aria-label="Mobile"
+            aria-label={t.nav.mobile}
             className="border border-white/10 bg-charcoal/95 p-4 shadow-xl backdrop-blur-md"
           >
             <ul className="flex flex-col">
-              {navLinks.map((item) => (
+              {links.map((item) => (
                 <li key={item.href}>
                   <a
                     href={item.href}
@@ -154,6 +164,7 @@ export function SiteHeader() {
                 </li>
               ))}
             </ul>
+            <LanguageSwitch />
             <div className="my-2 h-px bg-white/10" />
             <a
               href={waitlistHref}
@@ -163,7 +174,7 @@ export function SiteHeader() {
                 setOpen(false);
               }}
             >
-              JOIN THE WAITLIST
+              {t.nav.waitlistShort}
               <Arrow />
             </a>
           </nav>

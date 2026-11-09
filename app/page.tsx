@@ -12,13 +12,14 @@ import { Network } from "@/components/home/network";
 import { Trader } from "@/components/home/trader";
 import { Trading } from "@/components/home/trading";
 import { SectionRail } from "@/components/section-rail";
-import { brand, description } from "@/lib/site";
+import { copy } from "@/lib/copy";
+import { brand } from "@/lib/site";
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: brand,
-  description,
+  description: copy.fr.meta.description,
 };
 
 export default function HomePage() {
