@@ -92,7 +92,7 @@ export const copy: Record<Lang, Copy> = {
   fr: {
     skip: "Aller au contenu",
     meta: {
-      homeTitle: "The Orchestra — Beyond the markets. Beyond the ordinary.",
+      homeTitle: "The Orchestra — Au-delà des marchés. Au-delà de l’ordinaire.",
       description:
         "The Orchestra est un club privé né à Montréal. Le trading réunit ses membres. La finance personnelle, la fiscalité, la finance corporative, l’immobilier et le réseau les font avancer.",
       aboutTitle: "Fondateurs — The Orchestra",
@@ -114,7 +114,7 @@ export const copy: Record<Lang, Copy> = {
     },
     hero: {
       eyebrow: "Club privé",
-      title: ["Beyond the markets.", "Beyond the ordinary."],
+      title: ["Au-delà des marchés.", "Au-delà de l’ordinaire."],
       body: "Un club privé pour les traders, les investisseurs et les personnes portées à comprendre les marchés, bâtir un patrimoine et créer des liens qui comptent.",
       primary: "Rejoindre la liste",
       secondary: "Découvrir le club",
@@ -322,7 +322,7 @@ export const copy: Record<Lang, Copy> = {
       notOpen: "{name}, la liste des fondateurs n’est pas encore ouverte. Ceci ne confirme pas de place.",
     },
     footer: {
-      line: "Beyond the markets. Beyond the ordinary.",
+      line: "Au-delà des marchés. Au-delà de l’ordinaire.",
       contact: "Contact",
       founders: "Fondateurs",
       club: "Montréal, Québec",
