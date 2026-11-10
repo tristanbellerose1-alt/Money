@@ -92,7 +92,7 @@ export const copy: Record<Lang, Copy> = {
   fr: {
     skip: "Aller au contenu",
     meta: {
-      homeTitle: "The Orchestra — Au-delà des marchés. Au-delà de l’ordinaire.",
+      homeTitle: "The Orchestra — La force d’une ambition collective.",
       description:
         "The Orchestra est un club privé né à Montréal. Le trading réunit ses membres. La finance personnelle, la fiscalité, la finance corporative, l’immobilier et le réseau les font avancer.",
       aboutTitle: "Fondateurs — The Orchestra",
@@ -114,8 +114,8 @@ export const copy: Record<Lang, Copy> = {
     },
     hero: {
       eyebrow: "Club privé",
-      title: ["Au-delà des marchés.", "Au-delà de l’ordinaire."],
-      body: "Un club privé pour les traders, les investisseurs et les personnes portées à comprendre les marchés, bâtir un patrimoine et créer des liens qui comptent.",
+      title: ["La force d’une", "ambition collective."],
+      body: "",
       primary: "Rejoindre la liste",
       secondary: "Découvrir le club",
       scroll: "Défiler",
@@ -322,7 +322,7 @@ export const copy: Record<Lang, Copy> = {
       notOpen: "{name}, la liste des fondateurs n’est pas encore ouverte. Ceci ne confirme pas de place.",
     },
     footer: {
-      line: "Au-delà des marchés. Au-delà de l’ordinaire.",
+      line: "La force d’une ambition collective.",
       contact: "Contact",
       founders: "Fondateurs",
       club: "Montréal, Québec",
@@ -338,7 +338,7 @@ export const copy: Record<Lang, Copy> = {
   en: {
     skip: "Skip to content",
     meta: {
-      homeTitle: "The Orchestra — Beyond the markets. Beyond the ordinary.",
+      homeTitle: "The Orchestra — The strength of a collective ambition.",
       description:
         "The Orchestra is a private club born in Montreal. Trading brings its members together. Personal finance, tax, corporate finance, real estate and the network move them forward.",
       aboutTitle: "Founders — The Orchestra",
@@ -360,8 +360,8 @@ export const copy: Record<Lang, Copy> = {
     },
     hero: {
       eyebrow: "Private club",
-      title: ["Beyond the markets.", "Beyond the ordinary."],
-      body: "A private club for traders, investors and people driven to understand markets, build wealth and create meaningful connections.",
+      title: ["The strength of", "a collective ambition."],
+      body: "",
       primary: "Join the list",
       secondary: "Discover the club",
       scroll: "Scroll",
@@ -568,7 +568,7 @@ export const copy: Record<Lang, Copy> = {
       notOpen: "{name}, the founding list is not open yet. This does not confirm a place.",
     },
     footer: {
-      line: "Beyond the markets. Beyond the ordinary.",
+      line: "The strength of a collective ambition.",
       contact: "Contact",
       founders: "Founders",
       club: "Montreal, Quebec",
