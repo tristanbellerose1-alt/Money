@@ -119,7 +119,7 @@ export const copy: Record<Lang, Copy> = {
       primary: "Rejoindre la liste",
       secondary: "Découvrir le club",
       scroll: "Défiler",
-      alt: "Le centre-ville au crépuscule, dans le brouillard.",
+      alt: "Une pièce privée au crépuscule, face à la ville et au fleuve.",
     },
     intro: {
       eyebrow: "Le club",
@@ -365,7 +365,7 @@ export const copy: Record<Lang, Copy> = {
       primary: "Join the list",
       secondary: "Discover the club",
       scroll: "Scroll",
-      alt: "Downtown at dusk, in the fog.",
+      alt: "A private room at dusk, facing the city and the river.",
     },
     intro: {
       eyebrow: "The club",

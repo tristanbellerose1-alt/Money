@@ -13,9 +13,9 @@ export function Hero() {
       <div className="absolute inset-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/club/lp-city.jpg"
+          src="/club/lp-hero.jpg"
           alt={t.hero.alt}
-          className="hero-media h-full w-full object-cover object-center opacity-80"
+          className="hero-media h-full w-full object-cover object-[center_42%] opacity-90"
         />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(13,13,13,0.55)_0%,rgba(13,13,13,0.05)_32%,rgba(13,13,13,0.2)_58%,rgba(13,13,13,0.88)_100%)]" />
       </div>
