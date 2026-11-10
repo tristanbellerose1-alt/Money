@@ -24,7 +24,7 @@ export function Hero() {
         <p className="eyebrow hero-fade text-ivory/70" style={{ "--delay": "200ms" } as CSSProperties}>
           {t.hero.eyebrow}
         </p>
-        <h1 className="display mt-6 max-w-[15ch]">
+        <h1 className="display mt-6 max-w-[22ch]">
           {t.hero.title.map((line, index) => (
             <span key={line} className="hero-line pb-[0.06em]">
               <span style={{ "--delay": `${350 + index * 140}ms` } as CSSProperties}>{line}</span>

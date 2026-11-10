@@ -92,13 +92,13 @@ export const copy: Record<Lang, Copy> = {
   fr: {
     skip: "Aller au contenu",
     meta: {
-      homeTitle: "MONEY — Le club privé des traders et des bâtisseurs",
+      homeTitle: "The Orchestra — Beyond the markets. Beyond the ordinary.",
       description:
-        "MONEY est un club privé né à Montréal. Le trading réunit ses membres. La finance personnelle, la fiscalité, la finance corporative, l’immobilier et le réseau les font avancer.",
-      aboutTitle: "Fondateurs — MONEY",
-      aboutDescription: "MONEY a été fondé par deux traders qui cherchaient un club sérieux.",
-      contactTitle: "Contact — MONEY",
-      contactDescription: "Rejoindre la liste des membres fondateurs de MONEY.",
+        "The Orchestra est un club privé né à Montréal. Le trading réunit ses membres. La finance personnelle, la fiscalité, la finance corporative, l’immobilier et le réseau les font avancer.",
+      aboutTitle: "Fondateurs — The Orchestra",
+      aboutDescription: "The Orchestra a été fondé par deux traders qui cherchaient un club sérieux.",
+      contactTitle: "Contact — The Orchestra",
+      contactDescription: "Rejoindre la liste des membres fondateurs de The Orchestra.",
     },
     nav: {
       primary: "Navigation principale",
@@ -113,9 +113,9 @@ export const copy: Record<Lang, Copy> = {
       language: "Langue",
     },
     hero: {
-      eyebrow: "Club privé — Montréal",
-      title: ["Le club privé", "des traders", "et des bâtisseurs."],
-      body: "Pour les traders ambitieux qui veulent aller plus loin que le graphique : finance personnelle, fiscalité, finance corporative, immobilier, et un réseau qui tire vers le haut.",
+      eyebrow: "Club privé",
+      title: ["Beyond the markets.", "Beyond the ordinary."],
+      body: "Un club privé pour les traders, les investisseurs et les personnes portées à comprendre les marchés, bâtir un patrimoine et créer des liens qui comptent.",
       primary: "Rejoindre la liste",
       secondary: "Découvrir le club",
       scroll: "Défiler",
@@ -124,7 +124,7 @@ export const copy: Record<Lang, Copy> = {
     intro: {
       eyebrow: "Le club",
       statement: "Le trading nous réunit. L’ambition nous fait avancer.",
-      body: "MONEY rassemble des traders, des professionnels de la finance et des entrepreneurs qui prennent leur progression au sérieux. On y vient pour les marchés. On y reste pour les personnes, le savoir et ce qui peut se bâtir ensemble.",
+      body: "The Orchestra rassemble des traders, des professionnels de la finance et des entrepreneurs qui prennent leur progression au sérieux. On y vient pour les marchés. On y reste pour les personnes, le savoir et ce qui peut se bâtir ensemble.",
       not: ["Pas un groupe de signaux", "Pas un Discord de trading", "Pas une formation à vendre"],
     },
     disciplines: {
@@ -272,7 +272,7 @@ export const copy: Record<Lang, Copy> = {
     membership: {
       eyebrow: "Adhésion",
       title: "Une adhésion, pas un abonnement.",
-      body: "On entre dans MONEY sur candidature. Le nombre de places est limité pour garder la qualité des échanges.",
+      body: "On entre dans The Orchestra sur candidature. Le nombre de places est limité pour garder la qualité des échanges.",
       terms: [
         { title: "Le club", body: "Une communauté privée : discussions, salles, profils de membres." },
         { title: "Le trading", body: "Le processus, les journaux, les revues. Jamais de signaux." },
@@ -283,7 +283,7 @@ export const copy: Record<Lang, Copy> = {
     },
     founding: {
       eyebrow: "Membres fondateurs",
-      title: "La première génération de MONEY.",
+      title: "La première génération de The Orchestra.",
       body: "Cent places. Pour celles et ceux qui veulent être dans la première salle.",
       benefits: [
         "Statut de membre fondateur à vie",
@@ -299,7 +299,7 @@ export const copy: Record<Lang, Copy> = {
       eyebrow: "Fondateurs",
       title: "Bâti par des traders. Pensé comme un club.",
       paragraphs: [
-        "MONEY a été fondé par deux traders aux parcours différents et à la même obsession : les marchés.",
+        "The Orchestra a été fondé par deux traders aux parcours différents et à la même obsession : les marchés.",
         "L’un construit son chemin vers une rentabilité constante. L’autre trade déjà avec un compte financé.",
         "Nous ne trouvions pas d’endroit sérieux pour échanger sur le processus, apprendre au-delà du trading et rencontrer des gens qui visent haut. Nous l’avons donc créé.",
       ],
@@ -322,29 +322,29 @@ export const copy: Record<Lang, Copy> = {
       notOpen: "{name}, la liste des fondateurs n’est pas encore ouverte. Ceci ne confirme pas de place.",
     },
     footer: {
-      line: "Le club privé des traders et des bâtisseurs.",
+      line: "Beyond the markets. Beyond the ordinary.",
       contact: "Contact",
       founders: "Fondateurs",
       club: "Montréal, Québec",
       label: "Pied de page",
-      legal: "MONEY ne fournit aucun conseil financier, fiscal ou en placement, ni aucun signal de trading.",
+      legal: "The Orchestra ne fournit aucun conseil financier, fiscal ou en placement, ni aucun signal de trading.",
     },
     contact: {
       eyebrow: "Contact",
       title: "Rejoindre la liste des fondateurs.",
-      body: "Instagram, X, YouTube et Discord seront les canaux du club. Ces liens mènent aux plateformes ; les profils MONEY ne sont pas encore actifs.",
+      body: "Instagram, X, YouTube et Discord seront les canaux du club. Ces liens mènent aux plateformes ; les profils The Orchestra ne sont pas encore actifs.",
     },
   },
   en: {
     skip: "Skip to content",
     meta: {
-      homeTitle: "MONEY — The private club for traders and builders",
+      homeTitle: "The Orchestra — Beyond the markets. Beyond the ordinary.",
       description:
-        "MONEY is a private club born in Montreal. Trading brings its members together. Personal finance, tax, corporate finance, real estate and the network move them forward.",
-      aboutTitle: "Founders — MONEY",
-      aboutDescription: "MONEY was founded by two traders who were looking for a serious club.",
-      contactTitle: "Contact — MONEY",
-      contactDescription: "Join the MONEY founding member list.",
+        "The Orchestra is a private club born in Montreal. Trading brings its members together. Personal finance, tax, corporate finance, real estate and the network move them forward.",
+      aboutTitle: "Founders — The Orchestra",
+      aboutDescription: "The Orchestra was founded by two traders who were looking for a serious club.",
+      contactTitle: "Contact — The Orchestra",
+      contactDescription: "Join The Orchestra founding member list.",
     },
     nav: {
       primary: "Main navigation",
@@ -359,9 +359,9 @@ export const copy: Record<Lang, Copy> = {
       language: "Language",
     },
     hero: {
-      eyebrow: "Private club — Montreal",
-      title: ["The private club", "for traders", "and builders."],
-      body: "For ambitious traders who want to go further than the chart: personal finance, tax, corporate finance, real estate, and a network that pulls you upward.",
+      eyebrow: "Private club",
+      title: ["Beyond the markets.", "Beyond the ordinary."],
+      body: "A private club for traders, investors and people driven to understand markets, build wealth and create meaningful connections.",
       primary: "Join the list",
       secondary: "Discover the club",
       scroll: "Scroll",
@@ -370,7 +370,7 @@ export const copy: Record<Lang, Copy> = {
     intro: {
       eyebrow: "The club",
       statement: "Trading brings us together. Ambition moves us forward.",
-      body: "MONEY brings together traders, finance professionals and entrepreneurs who take their progress seriously. You come for the markets. You stay for the people, the knowledge, and what can be built together.",
+      body: "The Orchestra brings together traders, finance professionals and entrepreneurs who take their progress seriously. You come for the markets. You stay for the people, the knowledge, and what can be built together.",
       not: ["Not a signal group", "Not a trading Discord", "Not a course for sale"],
     },
     disciplines: {
@@ -518,7 +518,7 @@ export const copy: Record<Lang, Copy> = {
     membership: {
       eyebrow: "Membership",
       title: "A membership, not a subscription.",
-      body: "MONEY is joined by application. Places are limited to keep the quality of the conversation.",
+      body: "The Orchestra is joined by application. Places are limited to keep the quality of the conversation.",
       terms: [
         { title: "The club", body: "A private community: discussion, rooms, member profiles." },
         { title: "Trading", body: "Process, journals, reviews. Never signals." },
@@ -529,7 +529,7 @@ export const copy: Record<Lang, Copy> = {
     },
     founding: {
       eyebrow: "Founding members",
-      title: "The first generation of MONEY.",
+      title: "The first generation of The Orchestra.",
       body: "One hundred places. For those who want to be in the first room.",
       benefits: [
         "Lifetime founding member status",
@@ -545,7 +545,7 @@ export const copy: Record<Lang, Copy> = {
       eyebrow: "Founders",
       title: "Built by traders. Designed as a club.",
       paragraphs: [
-        "MONEY was founded by two traders with different paths and the same obsession: the markets.",
+        "The Orchestra was founded by two traders with different paths and the same obsession: the markets.",
         "One is building toward consistent profitability. The other already trades a funded account.",
         "We could not find a serious place to discuss process, learn beyond trading and meet people who aim high. So we built it.",
       ],
@@ -568,17 +568,17 @@ export const copy: Record<Lang, Copy> = {
       notOpen: "{name}, the founding list is not open yet. This does not confirm a place.",
     },
     footer: {
-      line: "The private club for traders and builders.",
+      line: "Beyond the markets. Beyond the ordinary.",
       contact: "Contact",
       founders: "Founders",
       club: "Montreal, Quebec",
       label: "Footer",
-      legal: "MONEY does not provide financial, tax or investment advice, nor trading signals.",
+      legal: "The Orchestra does not provide financial, tax or investment advice, nor trading signals.",
     },
     contact: {
       eyebrow: "Contact",
       title: "Join the founding list.",
-      body: "Instagram, X, YouTube and Discord will be the club’s channels. These links go to the platforms; MONEY profiles are not active yet.",
+      body: "Instagram, X, YouTube and Discord will be the club’s channels. These links go to the platforms; The Orchestra profiles are not active yet.",
     },
   },
 };

@@ -4,6 +4,7 @@ import { LanguageProvider, SkipLink } from "@/components/language";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { copy } from "@/lib/copy";
+import { brand } from "@/lib/site";
 import "./globals.css";
 
 const geist = Geist({
@@ -18,12 +19,12 @@ const french = copy.fr;
 export const metadata: Metadata = {
   title: {
     default: french.meta.homeTitle,
-    template: "%s — MONEY",
+    template: `%s — ${brand}`,
   },
   description: french.meta.description,
-  applicationName: "MONEY",
+  applicationName: brand,
   keywords: [
-    "MONEY",
+    brand,
     "club privé",
     "traders",
     "finance personnelle",
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     description: french.meta.description,
     type: "website",
     locale: "fr_CA",
-    siteName: "MONEY",
+    siteName: brand,
   },
   twitter: {
     card: "summary_large_image",

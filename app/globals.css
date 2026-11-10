@@ -69,7 +69,7 @@ section[id] {
   }
 
   .display {
-    font-size: clamp(2.75rem, 5.6vw, 5.25rem);
+    font-size: clamp(2.05rem, 8.2vw, 5.25rem);
     font-weight: 300;
     line-height: 1.02;
     letter-spacing: -0.035em;

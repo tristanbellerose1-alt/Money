@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCopy } from "@/components/language";
 import { Logo } from "@/components/logo";
-import { frame, socialLinks } from "@/lib/site";
+import { brand, frame, socialLinks } from "@/lib/site";
 
 export function SiteFooter() {
   const { t } = useCopy();
@@ -28,7 +28,7 @@ export function SiteFooter() {
             <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-ivory/55">{t.footer.line}</p>
           </div>
           <nav aria-label={t.footer.label} className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-7">
-            <FooterColumn title="MONEY" links={clubLinks} />
+            <FooterColumn title={brand} links={clubLinks} />
             <FooterColumn title={t.footer.club} links={houseLinks} />
             <div>
               <p className="eyebrow text-ivory/40">Social</p>
@@ -50,7 +50,7 @@ export function SiteFooter() {
           </nav>
         </div>
         <div className="flex flex-col gap-3 pt-8 text-[12px] text-ivory/40 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 MONEY</p>
+          <p>© 2026 {brand}</p>
           <p className="max-w-2xl sm:text-right">{t.footer.legal}</p>
         </div>
       </div>

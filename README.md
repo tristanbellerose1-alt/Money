@@ -1,6 +1,6 @@
-# MONEY
+# The Orchestra
 
-Marketing site for MONEY, a private trading club.
+Marketing site for The Orchestra, a private trading club.
 
 ```bash
 npm run dev

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LanguageSwitch, useCopy } from "@/components/language";
 import { Logo } from "@/components/logo";
-import { waitlistHref } from "@/lib/site";
+import { brand, waitlistHref } from "@/lib/site";
 
 export function goToSection(event: MouseEvent<HTMLAnchorElement>, href: string) {
   if (typeof window === "undefined" || !href.startsWith("/#")) return;
@@ -106,7 +106,7 @@ export function SiteHeader() {
 
           <Link
             href="/"
-            aria-label="MONEY"
+            aria-label={brand}
             className="justify-self-center"
             onClick={(event) => {
               setOpen(false);
@@ -116,7 +116,7 @@ export function SiteHeader() {
               window.history.pushState(null, "", "/");
             }}
           >
-            <Logo className="pl-[0.42em]" />
+            <Logo className="pl-[0.18em]" />
           </Link>
 
           <div className="flex items-center justify-end gap-6">
