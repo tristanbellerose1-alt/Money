@@ -3,10 +3,10 @@ import { AboutView } from "@/components/about-view";
 import { copy } from "@/lib/copy";
 
 export const metadata: Metadata = {
-  title: "Fondateurs",
+  title: "À propos",
   description: copy.fr.meta.aboutDescription,
 };
 
-export default function AboutPage() {
+export default function AProposPage() {
   return <AboutView />;
 }

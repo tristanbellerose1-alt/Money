@@ -8,13 +8,13 @@ import { brand, frame, socialLinks } from "@/lib/site";
 export function SiteFooter() {
   const { t } = useCopy();
   const clubLinks = [
-    { label: t.nav.club, href: "/#club" },
-    { label: t.nav.disciplines, href: "/#disciplines" },
-    { label: t.nav.network, href: "/#reseau" },
+    { label: t.nav.club, href: "/club" },
+    { label: t.nav.os, href: "/trader-os" },
+    { label: t.nav.experience, href: "/#experience" },
     { label: t.nav.membership, href: "/#adhesion" },
   ];
   const houseLinks = [
-    { label: t.footer.founders, href: "/about" },
+    { label: t.footer.founders, href: "/a-propos" },
     { label: t.footer.contact, href: "/contact" },
     { label: t.nav.waitlist, href: "/#waitlist" },
   ];
@@ -31,7 +31,7 @@ export function SiteFooter() {
             <FooterColumn title={brand} links={clubLinks} />
             <FooterColumn title={t.footer.club} links={houseLinks} />
             <div>
-              <p className="eyebrow text-ivory/40">Social</p>
+              <p className="eyebrow text-ivory/40">{t.footer.social}</p>
               <ul className="mt-5 space-y-3">
                 {socialLinks.map((item) => (
                   <li key={item.label}>

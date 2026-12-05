@@ -25,10 +25,12 @@ export function SiteHeader() {
   const overHero = pathname === "/" && !scrolled && !open;
 
   const links = [
-    { label: t.nav.club, href: "/#club" },
-    { label: t.nav.disciplines, href: "/#disciplines" },
-    { label: t.nav.network, href: "/#reseau" },
+    { label: t.nav.club, href: "/club" },
+    { label: t.nav.experience, href: "/#experience" },
+    { label: t.nav.os, href: "/trader-os" },
+    { label: t.nav.about, href: "/a-propos" },
     { label: t.nav.membership, href: "/#adhesion" },
+    { label: "Journal", href: "/portail" },
   ];
 
   useEffect(() => {
@@ -70,16 +72,26 @@ export function SiteHeader() {
       >
         <div className="mx-auto grid h-[72px] max-w-[1920px] grid-cols-[1fr_auto_1fr] items-center px-5 sm:px-10 lg:px-12 xl:px-16">
           <nav className="hidden items-center gap-9 lg:flex" aria-label={t.nav.primary}>
-            {links.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={(event) => goToSection(event, item.href)}
-                className="link-line text-[13px] font-normal tracking-[0.01em]"
-              >
-                {item.label}
-              </a>
-            ))}
+            {links.map((item) =>
+              item.href.startsWith("/#") ? (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={(event) => goToSection(event, item.href)}
+                  className="link-line text-[13px] font-normal tracking-[0.01em]"
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="link-line text-[13px] font-normal tracking-[0.01em]"
+                >
+                  {item.label}
+                </Link>
+              ),
+            )}
           </nav>
 
           <button
@@ -123,6 +135,14 @@ export function SiteHeader() {
             <div>
               <LanguageSwitch />
             </div>
+            <Link
+              href="/login"
+              className={`btn hidden h-10 px-5 text-[13px] sm:inline-flex ${
+                overHero ? "btn-ghost-light" : "btn-ghost"
+              }`}
+            >
+              Connexion
+            </Link>
             <a
               href={waitlistHref}
               onClick={(event) => goToSection(event, waitlistHref)}
@@ -147,23 +167,42 @@ export function SiteHeader() {
           <ul className="border-t border-ink/10">
             {links.map((item) => (
               <li key={item.href} className="border-b border-ink/10">
-                <a
-                  href={item.href}
-                  tabIndex={open ? 0 : -1}
-                  className="flex items-center justify-between py-5 text-[26px] font-light tracking-[-0.02em]"
-                  onClick={(event) => {
-                    goToSection(event, item.href);
-                    setOpen(false);
-                  }}
-                >
-                  {item.label}
-                  <span aria-hidden className="text-base text-mist">→</span>
-                </a>
+                {item.href.startsWith("/#") ? (
+                  <a
+                    href={item.href}
+                    tabIndex={open ? 0 : -1}
+                    className="flex items-center justify-between py-5 text-[26px] font-light tracking-[-0.02em]"
+                    onClick={(event) => {
+                      goToSection(event, item.href);
+                      setOpen(false);
+                    }}
+                  >
+                    {item.label}
+                    <span aria-hidden className="text-base text-mist">
+                      →
+                    </span>
+                  </a>
+                ) : (
+                  <Link
+                    href={item.href}
+                    tabIndex={open ? 0 : -1}
+                    className="flex items-center justify-between py-5 text-[26px] font-light tracking-[-0.02em]"
+                    onClick={() => setOpen(false)}
+                  >
+                    {item.label}
+                    <span aria-hidden className="text-base text-mist">
+                      →
+                    </span>
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
           <div className="mt-auto flex items-center justify-between gap-4">
             <LanguageSwitch />
+            <Link href="/login" tabIndex={open ? 0 : -1} className="btn btn-ghost" onClick={() => setOpen(false)}>
+              Connexion
+            </Link>
             <a
               href={waitlistHref}
               tabIndex={open ? 0 : -1}

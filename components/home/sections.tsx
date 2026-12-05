@@ -23,7 +23,13 @@ export function Intro() {
           </Reveal>
           <div className="mt-14 grid gap-10 md:grid-cols-2">
             <Reveal delay={120}>
-              <p className="lede text-muted">{t.intro.body}</p>
+              <div className="space-y-5">
+                {t.intro.paragraphs.map((paragraph) => (
+                  <p key={paragraph} className="lede text-muted">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
             </Reveal>
             <Reveal delay={220}>
               <ul className="border-t border-ink/15">
@@ -34,6 +40,7 @@ export function Intro() {
                   </li>
                 ))}
               </ul>
+              <p className="mt-8 text-[15px] leading-relaxed text-ink">{t.intro.positioning}</p>
             </Reveal>
           </div>
         </div>
@@ -42,79 +49,148 @@ export function Intro() {
   );
 }
 
-export function Figures() {
+export function Ambition() {
   const { t } = useCopy();
   return (
-    <section className="bg-ivory py-24 sm:py-28" aria-label={t.figures.eyebrow}>
+    <section id="ambition" className="bg-paper py-24 sm:py-32">
       <div className={frame}>
         <Reveal>
-          <p className="eyebrow text-muted">{t.figures.eyebrow}</p>
+          <p className="eyebrow text-muted">{t.ambition.eyebrow}</p>
+          <h2 className="headline mt-6 max-w-[22ch]">{t.ambition.title}</h2>
         </Reveal>
-        <dl className="mt-12 grid grid-cols-2 border-t border-ink/15 lg:grid-cols-4">
-          {t.figures.items.map((item, index) => (
+        <ul className="mt-16 grid border-t border-ink sm:grid-cols-2 lg:grid-cols-4">
+          {t.ambition.steps.map((step, index) => (
             <Reveal
-              key={item.label}
+              key={step.title}
+              as="li"
               delay={index * 90}
-              className={`border-b border-ink/15 py-8 pr-6 lg:border-b-0 lg:py-10 ${
-                index > 0 ? "lg:border-l lg:pl-8" : ""
-              } ${index % 2 === 1 ? "border-l pl-6 lg:pl-8" : ""}`}
+              className={`border-b border-ink/15 py-8 lg:border-b-0 lg:pr-8 ${index > 0 ? "lg:border-l lg:pl-8" : ""}`}
             >
-              <dt className="sr-only">{item.label}</dt>
-              <dd>
-                <CountUp
-                  value={item.value}
-                  className="block text-[clamp(3.5rem,7vw,6.5rem)] leading-none font-light tracking-[-0.05em]"
-                />
-                <span className="mt-5 block max-w-[16ch] text-[14px] leading-snug text-muted">{item.label}</span>
-              </dd>
+              <p className="eyebrow text-copper">{step.num}</p>
+              <h3 className="mt-4 text-[19px] font-normal tracking-[-0.01em]">{step.title}</h3>
+              <p className="mt-4 text-[15px] leading-relaxed text-muted">{step.body}</p>
             </Reveal>
           ))}
-        </dl>
-        <p className="mt-8 text-[13px] text-mist">{t.figures.note}</p>
+        </ul>
+        <Reveal delay={200}>
+          <p className="mt-12 max-w-2xl text-[clamp(1.25rem,2vw,1.75rem)] leading-[1.35] font-light tracking-[-0.02em]">
+            {t.ambition.signature}
+          </p>
+        </Reveal>
       </div>
     </section>
   );
 }
 
-export function Desk() {
+export function Experience() {
   const { t } = useCopy();
   return (
-    <section id="trading" className="bg-ink py-28 text-ivory sm:py-36">
-      <div className={`${frame} grid gap-16 lg:grid-cols-12`}>
-        <div className="lg:col-span-5">
-          <Reveal>
-            <p className="eyebrow text-ivory/55">{t.desk.eyebrow}</p>
-            <h2 className="headline mt-6 max-w-[14ch]">{t.desk.title}</h2>
-            <p className="lede mt-8 max-w-md text-ivory/65">{t.desk.body}</p>
+    <section id="experience" className="bg-ivory py-28 sm:py-36">
+      <div className={frame}>
+        <div className="grid gap-8 lg:grid-cols-12">
+          <Reveal className="lg:col-span-7">
+            <p className="eyebrow text-muted">{t.experience.eyebrow}</p>
+            <h2 className="headline mt-6 max-w-[18ch]">{t.experience.title}</h2>
+          </Reveal>
+          <Reveal delay={120} className="lg:col-span-4 lg:col-start-9 lg:self-end">
+            <p className="lede text-muted">{t.experience.body}</p>
           </Reveal>
         </div>
+        <ul className="mt-16 grid border-t border-ink sm:grid-cols-2 lg:grid-cols-4">
+          {t.experience.items.map((item, index) => (
+            <Reveal
+              key={item.title}
+              as="li"
+              delay={index * 90}
+              className={`border-b border-ink/15 py-8 lg:border-b-0 lg:pr-8 ${index > 0 ? "lg:border-l lg:pl-8" : ""}`}
+            >
+              <h3 className="text-[19px] font-normal tracking-[-0.01em]">{item.title}</h3>
+              <p className="mt-4 text-[15px] leading-relaxed text-muted">{item.body}</p>
+            </Reveal>
+          ))}
+        </ul>
+        <Reveal delay={200}>
+          <p className="lede mt-12 max-w-3xl text-muted">{t.experience.closing}</p>
+          <Link href="/club" className="link-line mt-8 inline-flex text-[14px]">
+            {t.experience.cta} →
+          </Link>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
 
-        <Reveal delay={150} className="lg:col-span-7">
-          <article className="border border-ivory/15 bg-graphite">
-            <header className="flex flex-wrap items-center justify-between gap-3 border-b border-ivory/15 px-6 py-4 sm:px-8">
-              <p className="eyebrow text-ivory/55">{t.desk.noteLabel}</p>
-              <p className="eyebrow border border-copper/60 px-2.5 py-1 text-copper">{t.desk.notRecommendation}</p>
+export function OsTeaser() {
+  const { t } = useCopy();
+  return (
+    <section id="trader-os" className="bg-ink py-28 text-ivory sm:py-36">
+      <div className={frame}>
+        <div className="grid gap-8 lg:grid-cols-12">
+          <Reveal className="lg:col-span-7">
+            <p className="eyebrow text-ivory/55">{t.osTeaser.eyebrow}</p>
+            <h2 className="headline mt-6 max-w-[16ch]">{t.osTeaser.title}</h2>
+            <p className="lede mt-8 max-w-xl text-ivory/65">{t.osTeaser.body}</p>
+          </Reveal>
+          <Reveal delay={120} className="lg:col-span-4 lg:col-start-9 lg:self-end">
+            <p className="lede text-ivory/65">{t.osTeaser.system}</p>
+          </Reveal>
+        </div>
+        <ul className="mt-16 grid border-t border-ivory/20 sm:grid-cols-2 lg:grid-cols-3">
+          {t.osTeaser.modules.map((module, index) => (
+            <Reveal
+              key={module.title}
+              as="li"
+              delay={index * 70}
+              className="border-b border-ivory/10 py-7 lg:pr-8"
+            >
+              <h3 className="text-[17px] font-normal tracking-[-0.01em]">{module.title}</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-ivory/55">{module.body}</p>
+            </Reveal>
+          ))}
+        </ul>
+        <Reveal delay={180}>
+          <Link href="/trader-os" className="btn btn-light mt-12">
+            {t.osTeaser.cta}
+            <span className="arrow" aria-hidden>
+              →
+            </span>
+          </Link>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+export function ProcessNote() {
+  const { t } = useCopy();
+  return (
+    <section id="format" className="bg-paper py-20 sm:py-24">
+      <div className={`${frame} grid gap-10 lg:grid-cols-12 lg:items-end`}>
+        <Reveal className="lg:col-span-5">
+          <p className="eyebrow text-muted">{t.process.eyebrow}</p>
+          <h2 className="headline mt-6 max-w-[14ch]">{t.process.title}</h2>
+          <p className="mt-6 text-[13px] text-mist">{t.process.disclaimer}</p>
+          <Link href="/club" className="link-line mt-8 inline-flex text-[14px]">
+            {t.process.cta} →
+          </Link>
+        </Reveal>
+        <Reveal delay={120} className="lg:col-span-6 lg:col-start-7">
+          <article className="border border-ink/15 bg-ivory">
+            <header className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/15 px-6 py-4">
+              <p className="text-[13px] text-muted">{t.process.market}</p>
+              <p className="text-[18px] font-normal tracking-[-0.02em]">{t.process.symbol}</p>
             </header>
-            <div className="flex items-end justify-between gap-6 px-6 pt-10 pb-8 sm:px-8">
-              <div>
-                <p className="text-[13px] text-ivory/55">{t.desk.market}</p>
-                <p className="mt-2 text-[clamp(2.25rem,4vw,3.5rem)] leading-none font-light tracking-[-0.03em]">
-                  {t.desk.symbol}
-                </p>
-              </div>
-            </div>
-            <dl className="border-t border-ivory/15">
-              {t.desk.fields.map((field) => (
+            <dl>
+              {t.process.fields.map((field) => (
                 <div
                   key={field.title}
-                  className="grid gap-1 border-b border-ivory/10 px-6 py-5 sm:grid-cols-[10rem_1fr] sm:gap-6 sm:px-8"
+                  className="grid gap-1 border-b border-ink/10 px-6 py-4 last:border-b-0 sm:grid-cols-[9rem_1fr] sm:gap-6"
                 >
                   <dt className="text-[14px]">{field.title}</dt>
-                  <dd className="text-[14px] leading-relaxed text-ivory/60">{field.body}</dd>
+                  <dd className="text-[14px] leading-relaxed text-muted">{field.body}</dd>
                 </div>
               ))}
             </dl>
-            <p className="px-6 py-5 text-[12px] leading-relaxed text-ivory/45 sm:px-8">{t.desk.disclaimer}</p>
           </article>
         </Reveal>
       </div>
@@ -127,7 +203,7 @@ export function Network() {
   return (
     <section id="reseau" className="bg-ivory">
       <div className="relative">
-        <Unveil src="/club/lp-dinner.jpg" alt={t.network.alt} className="h-[78svh] min-h-[520px] bg-ink" />
+        <Unveil src="/club/lp-dinner.jpg" alt={t.network.alt} className="h-[68svh] min-h-[440px] bg-ink" />
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(13,13,13,0)_40%,rgba(13,13,13,0.85)_100%)]" />
         <div className={`${frame} absolute inset-x-0 bottom-0 pb-12 text-ivory sm:pb-16`}>
           <Reveal>
@@ -137,12 +213,19 @@ export function Network() {
         </div>
       </div>
 
-      <div className={`${frame} grid gap-12 py-24 sm:py-28 lg:grid-cols-12`}>
-        <Reveal className="lg:col-span-4">
-          <p className="lede text-muted">{t.network.body}</p>
+      <div className={`${frame} grid gap-12 py-20 sm:py-24 lg:grid-cols-12`}>
+        <Reveal className="lg:col-span-5">
+          <ul className="space-y-3">
+            {t.network.lines.map((line) => (
+              <li key={line} className="text-[15px] leading-relaxed text-muted">
+                {line}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 text-[15px] font-normal text-ink">{t.network.principle}</p>
           <p className="mt-6 text-[13px] text-mist">{t.network.note}</p>
         </Reveal>
-        <div className="lg:col-span-7 lg:col-start-6">
+        <div className="lg:col-span-6 lg:col-start-7">
           <Reveal>
             <p className="eyebrow text-muted">{t.network.profilesTitle}</p>
           </Reveal>
@@ -152,10 +235,10 @@ export function Network() {
                 key={profile.title}
                 as="li"
                 delay={index * 80}
-                className={`border-b border-ink/15 py-7 ${index % 2 === 1 ? "sm:border-l sm:pl-8" : "sm:pr-8"}`}
+                className={`border-b border-ink/15 py-6 ${index % 2 === 1 ? "sm:border-l sm:pl-8" : "sm:pr-8"}`}
               >
-                <h3 className="text-[19px] font-normal tracking-[-0.01em]">{profile.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-muted">{profile.body}</p>
+                <h3 className="text-[17px] font-normal tracking-[-0.01em]">{profile.title}</h3>
+                <p className="mt-3 text-[14px] leading-relaxed text-muted">{profile.body}</p>
               </Reveal>
             ))}
           </ul>
@@ -168,25 +251,18 @@ export function Network() {
 export function Room() {
   const { t } = useCopy();
   return (
-    <section id="salle" className="bg-paper py-24 sm:py-32">
-      <div className={`${frame} grid gap-14 lg:grid-cols-12`}>
+    <section id="salle" className="bg-paper py-20 sm:py-28">
+      <div className={`${frame} grid gap-12 lg:grid-cols-12`}>
         <div className="lg:col-span-5">
           <Reveal>
             <p className="eyebrow text-muted">{t.room.eyebrow}</p>
             <h2 className="headline mt-6 max-w-[14ch]">{t.room.title}</h2>
             <p className="lede mt-8 max-w-md text-muted">{t.room.body}</p>
-          </Reveal>
-          <Reveal delay={150}>
-            <div className="mt-14 flex items-baseline gap-4 border-t border-ink/15 pt-6">
-              <span className="h-px w-6 translate-y-[-0.35em] bg-copper" aria-hidden />
-              <span className="text-[clamp(2.25rem,3.6vw,3.25rem)] leading-none font-light tracking-[-0.03em]">
-                {t.room.city}
-              </span>
-            </div>
+            <p className="mt-10 text-[14px] text-mist">{t.room.cities}</p>
           </Reveal>
         </div>
         <div className="lg:col-span-6 lg:col-start-7">
-          <Unveil src="/club/lp-library.jpg" alt={t.room.alt} className="aspect-[16/10] bg-ink" />
+          <Unveil src="/club/lp-gathering.jpg" alt={t.room.alt} className="aspect-[16/10] bg-ink" />
           <ul className="mt-2 border-t border-ink/15">
             {t.room.gatherings.map((item, index) => (
               <Reveal
@@ -206,34 +282,116 @@ export function Room() {
   );
 }
 
-export function Membership() {
+export function Beyond() {
   const { t } = useCopy();
   return (
-    <section id="adhesion" className="bg-ivory py-28 sm:py-36">
+    <section id="beyond" className="bg-ink py-24 text-ivory sm:py-32">
       <div className={frame}>
         <div className="grid gap-8 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
-            <p className="eyebrow text-muted">{t.membership.eyebrow}</p>
-            <h2 className="headline mt-6 max-w-[16ch]">{t.membership.title}</h2>
+            <p className="eyebrow text-ivory/55">{t.beyond.eyebrow}</p>
+            <h2 className="headline mt-6 max-w-[16ch]">{t.beyond.title}</h2>
           </Reveal>
           <Reveal delay={120} className="lg:col-span-4 lg:col-start-9 lg:self-end">
-            <p className="lede text-muted">{t.membership.body}</p>
+            <p className="lede text-ivory/65">{t.beyond.body}</p>
+          </Reveal>
+        </div>
+        <ul className="mt-16 grid border-t border-ivory/20 sm:grid-cols-3">
+          {t.beyond.universes.map((universe, index) => (
+            <Reveal
+              key={universe.title}
+              as="li"
+              delay={index * 90}
+              className={`border-b border-ivory/10 py-8 sm:border-b-0 sm:pr-8 ${index > 0 ? "sm:border-l sm:border-ivory/15 sm:pl-8" : ""}`}
+            >
+              <h3 className="text-[19px] font-normal">{universe.title}</h3>
+              <p className="mt-5 text-[14px] leading-relaxed text-ivory/55">{universe.items.join(" · ")}</p>
+            </Reveal>
+          ))}
+        </ul>
+        <Reveal delay={200}>
+          <p className="lede mt-12 max-w-3xl text-ivory/65">{t.beyond.closing}</p>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+export function Culture() {
+  const { t } = useCopy();
+  return (
+    <section id="culture" className="bg-ivory py-28 sm:py-36">
+      <div className={frame}>
+        <div className="grid gap-8 lg:grid-cols-12">
+          <Reveal className="lg:col-span-7">
+            <p className="eyebrow text-muted">{t.culture.eyebrow}</p>
+            <h2 className="headline mt-6 max-w-[16ch]">{t.culture.title}</h2>
+          </Reveal>
+          <Reveal delay={120} className="lg:col-span-4 lg:col-start-9 lg:self-end">
+            <p className="lede text-muted">{t.culture.body}</p>
           </Reveal>
         </div>
         <ul className="mt-16 grid border-t border-ink sm:grid-cols-2 lg:grid-cols-4">
-          {t.membership.terms.map((term, index) => (
+          {t.culture.principles.map((principle, index) => (
             <Reveal
-              key={term.title}
+              key={principle.title}
               as="li"
               delay={index * 90}
               className={`border-b border-ink/15 py-8 lg:border-b-0 lg:pr-8 ${index > 0 ? "lg:border-l lg:pl-8" : ""}`}
             >
-              <h3 className="text-[19px] font-normal">{term.title}</h3>
-              <p className="mt-4 text-[15px] leading-relaxed text-muted">{term.body}</p>
+              <h3 className="text-[19px] font-normal">{principle.title}</h3>
+              <p className="mt-4 text-[15px] leading-relaxed text-muted">{principle.body}</p>
             </Reveal>
           ))}
         </ul>
-        <p className="mt-10 text-[13px] text-mist">{t.membership.note}</p>
+      </div>
+    </section>
+  );
+}
+
+export function Membership() {
+  const { t } = useCopy();
+  return (
+    <section id="adhesion" className="bg-ink py-28 text-ivory sm:py-36">
+      <div className={`${frame} grid gap-14 lg:grid-cols-12`}>
+        <div className="lg:col-span-5">
+          <Reveal>
+            <p className="eyebrow text-ivory/55">{t.membership.eyebrow}</p>
+            <h2 className="headline mt-6 max-w-[14ch]">{t.membership.title}</h2>
+            <p className="lede mt-8 max-w-md text-ivory/65">{t.membership.body}</p>
+          </Reveal>
+          <Reveal delay={150}>
+            <a
+              href={waitlistHref}
+              onClick={(event) => goToSection(event, waitlistHref)}
+              className="btn btn-light mt-10"
+            >
+              {t.founding.cta}
+              <span className="arrow" aria-hidden>
+                →
+              </span>
+            </a>
+            <p className="mt-8 max-w-md text-[13px] text-ivory/45">{t.membership.note}</p>
+          </Reveal>
+        </div>
+
+        <Reveal delay={120} className="lg:col-span-6 lg:col-start-7">
+          <p className="eyebrow text-ivory/55">{t.membership.includes}</p>
+          <ul className="mt-6 border border-ivory/15 bg-graphite">
+            {t.membership.terms.map((term) => (
+              <li
+                key={term.title}
+                className="grid gap-2 border-b border-ivory/10 px-6 py-6 last:border-b-0 sm:grid-cols-[11rem_1fr] sm:gap-6 sm:px-8"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="h-px w-4 shrink-0 bg-copper" aria-hidden />
+                  <h3 className="text-[15px] font-normal">{term.title}</h3>
+                </div>
+                <p className="text-[15px] leading-relaxed text-ivory/60">{term.body}</p>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
     </section>
   );
@@ -253,7 +411,7 @@ export function Founding() {
         <Reveal>
           <p className="eyebrow text-ivory/55">{t.founding.eyebrow}</p>
           <p className="mt-10 text-[clamp(5rem,11vw,9.5rem)] leading-[0.85] font-light tracking-[-0.06em]">
-            <CountUp value={100} />
+            <CountUp value={10} />
           </p>
           <h2 className="mt-8 text-[clamp(1.75rem,2.6vw,2.5rem)] leading-[1.1] font-light tracking-[-0.025em]">
             {t.founding.title}
@@ -285,31 +443,30 @@ export function Founding() {
   );
 }
 
-export function Founders() {
+export function Faq() {
   const { t } = useCopy();
   return (
-    <section id="founders" className="bg-ivory py-28 sm:py-36">
-      <div className={`${frame} grid gap-10 lg:grid-cols-12`}>
-        <Reveal className="lg:col-span-3">
-          <p className="eyebrow text-muted">{t.founders.eyebrow}</p>
-        </Reveal>
-        <div className="lg:col-span-8">
+    <section id="faq" className="bg-paper py-24 sm:py-32">
+      <div className={`${frame} grid gap-14 lg:grid-cols-12`}>
+        <div className="lg:col-span-4">
           <Reveal>
-            <h2 className="headline max-w-[18ch]">{t.founders.title}</h2>
-          </Reveal>
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
-            {t.founders.paragraphs.map((paragraph, index) => (
-              <Reveal key={paragraph} delay={index * 100}>
-                <p className="border-t border-ink/15 pt-6 text-[15px] leading-relaxed text-muted">{paragraph}</p>
-              </Reveal>
-            ))}
-          </div>
-          <Reveal delay={300}>
-            <Link href="/about" className="link-line mt-12 text-[14px]">
-              {t.footer.founders} →
-            </Link>
+            <p className="eyebrow text-muted">{t.faq.eyebrow}</p>
+            <h2 className="headline mt-6 max-w-[14ch]">{t.faq.title}</h2>
           </Reveal>
         </div>
+        <ul className="lg:col-span-7 lg:col-start-6">
+          {t.faq.items.map((item, index) => (
+            <Reveal
+              key={item.title}
+              as="li"
+              delay={index * 60}
+              className="grid gap-2 border-t border-ink/15 py-6 last:border-b sm:grid-cols-[1fr] sm:gap-3"
+            >
+              <h3 className="text-[17px] font-normal tracking-[-0.01em]">{item.title}</h3>
+              <p className="text-[15px] leading-relaxed text-muted">{item.body}</p>
+            </Reveal>
+          ))}
+        </ul>
       </div>
     </section>
   );

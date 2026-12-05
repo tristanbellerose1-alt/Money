@@ -33,14 +33,22 @@ export function Hero() {
         </h1>
 
         <div className="mt-10 flex flex-wrap items-end justify-between gap-10 border-t border-ivory/20 pt-8">
-          {t.hero.body ? (
+          <div className="max-w-xl">
+            {t.hero.body ? (
+              <p
+                className="hero-fade text-[16px] leading-[1.7] text-ivory/75"
+                style={{ "--delay": "800ms" } as CSSProperties}
+              >
+                {t.hero.body}
+              </p>
+            ) : null}
             <p
-              className="hero-fade max-w-xl text-[16px] leading-[1.7] text-ivory/75"
-              style={{ "--delay": "800ms" } as CSSProperties}
+              className="hero-fade mt-5 text-[12px] tracking-[0.08em] text-ivory/50 uppercase"
+              style={{ "--delay": "900ms" } as CSSProperties}
             >
-              {t.hero.body}
+              {t.hero.meta}
             </p>
-          ) : null}
+          </div>
           <div
             className="hero-fade flex flex-wrap items-center gap-3"
             style={{ "--delay": "950ms" } as CSSProperties}

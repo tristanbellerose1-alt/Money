@@ -1,15 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
-import { LanguageProvider, SkipLink } from "@/components/language";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
 import { copy } from "@/lib/copy";
 import { brand } from "@/lib/site";
 import "./globals.css";
 
 const geist = Geist({
   subsets: ["latin", "latin-ext"],
-  weight: ["300", "400", "500"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-geist",
   display: "swap",
 });
@@ -63,14 +60,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" data-scroll-behavior="smooth" className={`${geist.variable} h-full antialiased`}>
-      <body className="min-h-full bg-ivory text-ink">
-        <LanguageProvider>
-          <SkipLink />
-          <SiteHeader />
-          <main id="content">{children}</main>
-          <SiteFooter />
-        </LanguageProvider>
-      </body>
+      <body className="min-h-full bg-ivory text-ink">{children}</body>
     </html>
   );
 }

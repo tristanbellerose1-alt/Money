@@ -6,7 +6,7 @@ import { Reveal } from "@/components/home/motion";
 import { frame } from "@/lib/site";
 
 const focus: Record<string, string> = {
-  build: "18% 50%",
+  markets: "50% 50%",
   corporate: "50% 50%",
 };
 
@@ -96,14 +96,15 @@ export function Disciplines() {
               </h3>
               <p className="lede mt-6 text-muted">{current.body}</p>
 
-              <dl className="mt-10 border-t border-ink/15">
-                {current.specs.map((spec) => (
-                  <div key={spec.label} className="grid grid-cols-[8.5rem_1fr] gap-4 border-b border-ink/15 py-4 text-[14px]">
-                    <dt className="text-muted">{spec.label}</dt>
-                    <dd>{spec.value}</dd>
-                  </div>
+              <ul className="mt-10 border-t border-ink/15">
+                {current.tags.map((tag) => (
+                  <li key={tag} className="flex items-center gap-4 border-b border-ink/15 py-3.5 text-[14px]">
+                    <span className="h-px w-4 shrink-0 bg-copper" aria-hidden />
+                    {tag}
+                  </li>
                 ))}
-              </dl>
+              </ul>
+              <p className="lede mt-8 text-muted">{t.disciplines.closing}</p>
             </div>
 
             <div className="mt-10 flex items-center gap-3 lg:mt-auto lg:pt-10">

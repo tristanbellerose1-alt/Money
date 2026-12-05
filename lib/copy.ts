@@ -1,7 +1,8 @@
 export type Lang = "fr" | "en";
 
 type Line = { title: string; body: string };
-type Spec = { label: string; value: string };
+type Step = { num: string; title: string; body: string };
+type Universe = { title: string; items: string[] };
 
 export type Discipline = {
   id: string;
@@ -10,7 +11,7 @@ export type Discipline = {
   body: string;
   image: string;
   alt: string;
-  specs: Spec[];
+  tags: string[];
 };
 
 export type Copy = {
@@ -20,6 +21,10 @@ export type Copy = {
     description: string;
     aboutTitle: string;
     aboutDescription: string;
+    clubTitle: string;
+    clubDescription: string;
+    osTitle: string;
+    osDescription: string;
     contactTitle: string;
     contactDescription: string;
   };
@@ -27,8 +32,9 @@ export type Copy = {
     primary: string;
     mobile: string;
     club: string;
-    disciplines: string;
-    network: string;
+    experience: string;
+    os: string;
+    about: string;
     membership: string;
     waitlist: string;
     openMenu: string;
@@ -39,40 +45,85 @@ export type Copy = {
     eyebrow: string;
     title: string[];
     body: string;
+    meta: string;
     primary: string;
     secondary: string;
     scroll: string;
     alt: string;
   };
-  intro: { eyebrow: string; statement: string; body: string; not: string[] };
-  disciplines: { eyebrow: string; title: string; body: string; choose: string; items: Discipline[] };
-  figures: { eyebrow: string; items: { value: number; label: string }[]; note: string };
-  desk: {
+  intro: { eyebrow: string; statement: string; paragraphs: string[]; positioning: string; not: string[] };
+  ambition: { eyebrow: string; title: string; signature: string; steps: Step[] };
+  experience: {
     eyebrow: string;
     title: string;
     body: string;
-    noteLabel: string;
-    notRecommendation: string;
-    market: string;
-    symbol: string;
-    disclaimer: string;
-    fields: Line[];
-    image: string;
+    closing: string;
+    cta: string;
+    items: Line[];
   };
+  osTeaser: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    system: string;
+    modules: Line[];
+    cta: string;
+  };
+  disciplines: { eyebrow: string; title: string; body: string; closing: string; choose: string; items: Discipline[] };
+  process: {
+    eyebrow: string;
+    title: string;
+    symbol: string;
+    market: string;
+    fields: Line[];
+    disclaimer: string;
+    cta: string;
+  };
+  beyond: { eyebrow: string; title: string; body: string; universes: Universe[]; closing: string };
   network: {
     eyebrow: string;
     title: string;
-    body: string;
+    lines: string[];
+    principle: string;
     alt: string;
     profilesTitle: string;
     profiles: Line[];
     note: string;
   };
-  room: { eyebrow: string; title: string; body: string; gatherings: Line[]; city: string; alt: string };
-  membership: { eyebrow: string; title: string; body: string; terms: Line[]; note: string };
+  room: { eyebrow: string; title: string; body: string; gatherings: Line[]; cities: string; alt: string };
+  culture: { eyebrow: string; title: string; body: string; principles: Line[] };
+  membership: { eyebrow: string; title: string; body: string; includes: string; terms: Line[]; note: string };
   founding: { eyebrow: string; title: string; body: string; benefits: string[]; cta: string; alt: string };
-  founders: { eyebrow: string; title: string; paragraphs: string[]; back: string };
+  faq: { eyebrow: string; title: string; items: Line[] };
   closing: { eyebrow: string; title: string; body: string };
+  clubPage: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    weekEyebrow: string;
+    weekTitle: string;
+    week: Line[];
+    cta: string;
+  };
+  osPage: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    body: string;
+    modules: Step[];
+    closingTitle: string;
+    closingBody: string;
+    cta: string;
+  };
+  aboutPage: {
+    eyebrow: string;
+    title: string;
+    why: string[];
+    foundersEyebrow: string;
+    foundersTitle: string;
+    foundersBody: string[];
+    back: string;
+  };
   form: {
     name: string;
     email: string;
@@ -84,7 +135,15 @@ export type Copy = {
     kept: string;
     notOpen: string;
   };
-  footer: { line: string; contact: string; founders: string; club: string; label: string; legal: string };
+  footer: {
+    line: string;
+    contact: string;
+    founders: string;
+    club: string;
+    label: string;
+    legal: string;
+    social: string;
+  };
   contact: { eyebrow: string; title: string; body: string };
 };
 
@@ -94,9 +153,13 @@ export const copy: Record<Lang, Copy> = {
     meta: {
       homeTitle: "The Orchestra — La force d’une ambition collective.",
       description:
-        "The Orchestra est un club privé né à Montréal. Le trading réunit ses membres. La finance personnelle, la fiscalité, la finance corporative, l’immobilier et le réseau les font avancer.",
-      aboutTitle: "Fondateurs — The Orchestra",
-      aboutDescription: "The Orchestra a été fondé par deux traders qui cherchaient un club sérieux.",
+        "The Orchestra est un club privé pour développer son rapport au capital : marchés, communauté, progression et horizons plus larges.",
+      aboutTitle: "À propos — The Orchestra",
+      aboutDescription: "Pourquoi The Orchestra existe, sa philosophie et ses fondateurs.",
+      clubTitle: "Le club — The Orchestra",
+      clubDescription: "Ce que vous vivez concrètement une fois membre de The Orchestra.",
+      osTitle: "Trader OS — The Orchestra",
+      osDescription: "Le système qui structure la progression du trader au sein de The Orchestra.",
       contactTitle: "Contact — The Orchestra",
       contactDescription: "Rejoindre la liste des membres fondateurs de The Orchestra.",
     },
@@ -104,8 +167,9 @@ export const copy: Record<Lang, Copy> = {
       primary: "Navigation principale",
       mobile: "Navigation mobile",
       club: "Le club",
-      disciplines: "Disciplines",
-      network: "Réseau",
+      experience: "Expérience",
+      os: "Trader OS",
+      about: "À propos",
       membership: "Adhésion",
       waitlist: "Rejoindre la liste",
       openMenu: "Ouvrir le menu",
@@ -115,7 +179,8 @@ export const copy: Record<Lang, Copy> = {
     hero: {
       eyebrow: "Club privé",
       title: ["La force d’une", "ambition collective."],
-      body: "",
+      body: "Un club privé pour les traders, les investisseurs et les personnes qui veulent mieux comprendre les marchés, développer leur capital et créer des relations qui comptent.",
+      meta: "Québec · Lancement privé",
       primary: "Rejoindre la liste",
       secondary: "Découvrir le club",
       scroll: "Défiler",
@@ -124,210 +189,312 @@ export const copy: Record<Lang, Copy> = {
     intro: {
       eyebrow: "Le club",
       statement: "Le trading nous réunit. L’ambition nous fait avancer.",
-      body: "The Orchestra rassemble des traders, des professionnels de la finance et des entrepreneurs qui prennent leur progression au sérieux. On y vient pour les marchés. On y reste pour les personnes, le savoir et ce qui peut se bâtir ensemble.",
-      not: ["Pas un groupe de signaux", "Pas un Discord de trading", "Pas une formation à vendre"],
+      paragraphs: [
+        "The Orchestra rassemble des traders, des professionnels de la finance, des investisseurs et des entrepreneurs qui souhaitent progresser, partager leur expérience et développer leur réseau.",
+        "On y vient pour les marchés. On y reste pour les personnes, les possibilités et ce qui peut se bâtir ensemble.",
+      ],
+      positioning: "Une communauté conçue autour du processus, de la progression et des relations.",
+      not: ["Pas un groupe de signaux.", "Pas une formation à vendre.", "Pas un simple serveur Discord."],
     },
-    disciplines: {
-      eyebrow: "Disciplines",
-      title: "Six disciplines. Un même niveau d’exigence.",
-      body: "Le trading est la porte d’entrée. Le club couvre tout ce qui construit une trajectoire financière solide.",
-      choose: "Choisir une discipline",
+    ambition: {
+      eyebrow: "Le concept",
+      title: "Trade. Connect. Invest. Build.",
+      signature: "Le trading est le point de départ. Il n’est pas la destination.",
+      steps: [
+        {
+          num: "01",
+          title: "Trade",
+          body: "Développer sa compréhension des marchés, partager ses analyses et améliorer son processus de trading.",
+        },
+        {
+          num: "02",
+          title: "Connect",
+          body: "Rencontrer des traders, professionnels de la finance, entrepreneurs et investisseurs qui partagent une ambition similaire.",
+        },
+        {
+          num: "03",
+          title: "Invest",
+          body: "Élargir sa réflexion au-delà du trading : immobilier, entreprises, allocation du capital et autres opportunités.",
+        },
+        {
+          num: "04",
+          title: "Build",
+          body: "Transformer certaines relations en collaborations, projets et éventuellement investissements.",
+        },
+      ],
+    },
+    experience: {
+      eyebrow: "L’expérience",
+      title: "Qu’est-ce que je fais réellement dans The Orchestra ?",
+      body: "Une adhésion n’est pas un accès à du contenu. C’est un environnement dans lequel vous travaillez, échangez et progressez.",
+      closing:
+        "The Orchestra n’est pas simplement un endroit où l’on discute de trading. C’est un environnement dans lequel les membres peuvent progresser, développer leur réseau et élargir progressivement leur vision du capital.",
+      cta: "Voir la vie du club",
       items: [
         {
-          id: "trading",
-          name: "Trading",
-          line: "Le point de rassemblement.",
-          body: "Futures, actions, forex. Les membres partagent leur processus, écrivent leurs idées et revoient leurs trades. La culture du club est celle du processus, jamais celle du signal.",
-          image: "/club/lp-desk.jpg",
-          alt: "Un membre écrit dans un carnet devant son poste.",
-          specs: [
-            { label: "Marchés", value: "Futures, actions, forex" },
-            { label: "Format", value: "Salles, journaux, revues post-trade" },
-            { label: "Principe", value: "Le processus avant le résultat" },
-          ],
+          title: "Trader",
+          body: "Partager. Analyser. Progresser. Discuter des marchés, présenter ses scénarios, revoir ses trades et confronter ses idées.",
         },
         {
-          id: "personal",
-          name: "Finance personnelle",
-          line: "La base, tenue avec sérieux.",
-          body: "Budget, crédit, endettement, épargne. Avant de chercher le prochain trade, les membres tiennent leurs propres finances avec la même rigueur.",
-          image: "/club/lp-library.jpg",
-          alt: "Une salle de lecture en béton et en chêne.",
-          specs: [
-            { label: "Sujets", value: "Budget, crédit, endettement" },
-            { label: "Horizon", value: "Patrimoine à long terme" },
-            { label: "Principe", value: "Comprendre avant d’investir" },
-          ],
+          title: "Review",
+          body: "Mesurer. Corriger. Recommencer. Utiliser un cadre commun pour suivre ses performances, son risque et son processus.",
         },
         {
-          id: "tax",
-          name: "Fiscalité",
-          line: "L’impôt, compris avant la décision.",
-          body: "Fiscalité personnelle, revenus de placement, gains et pertes. Les membres en parlent pour comprendre. Ce ne sont pas des avis fiscaux.",
-          image: "/club/lp-papers.jpg",
-          alt: "Des documents et une plume sur une table de pierre.",
-          specs: [
-            { label: "Sujets", value: "Impôt personnel, revenus de placement" },
-            { label: "Contexte", value: "Québec et Canada" },
-            { label: "Principe", value: "Des échanges, pas un avis professionnel" },
-          ],
+          title: "Connect",
+          body: "Rencontrer les bonnes personnes. Échanger avec des profils issus des marchés, de la finance, de l’entrepreneuriat et de l’investissement.",
+        },
+        {
+          title: "Gather",
+          body: "Se rencontrer hors écran. Soupers privés, tables de discussion, sessions de marché et événements à travers le Québec.",
+        },
+      ],
+    },
+    osTeaser: {
+      eyebrow: "The Orchestra Trader OS",
+      title: "Trader avec un système. Pas seulement avec une stratégie.",
+      body: "Les bons résultats ne viennent pas uniquement d’une bonne entrée. Ils viennent aussi de la gestion du risque, de la discipline, de la répétition et de la capacité à comprendre ce qui fonctionne réellement.",
+      system: "Un système commun pour aider les membres à structurer leur trading.",
+      modules: [
+        { title: "Accounts", body: "Gérer ses comptes et leurs règles." },
+        { title: "Risk", body: "Définir son risque et ses limites." },
+        { title: "Trading", body: "Documenter ses trades et ses setups." },
+        { title: "Performance", body: "Mesurer ses résultats." },
+        { title: "Payouts", body: "Suivre ses retraits et les coûts liés au trading financé." },
+        { title: "Reviews", body: "Analyser chaque semaine et chaque mois ce qui fonctionne et ce qui doit changer." },
+      ],
+      cta: "Découvrir le Trader OS",
+    },
+    disciplines: {
+      eyebrow: "Deux univers",
+      title: "Deux univers. Une même logique : le capital.",
+      body: "Le trading apprend à lire les marchés. La finance corporative apprend à lire les entreprises.",
+      closing: "Les deux développent une même compétence : comprendre le capital.",
+      choose: "Choisir un univers",
+      items: [
+        {
+          id: "markets",
+          name: "Marchés financiers",
+          line: "Comprendre les marchés, développer son processus et progresser dans son trading.",
+          body: "Pour les membres qui prennent le trading au sérieux et veulent améliorer leur processus.",
+          image: "/club/lp-markets.jpg",
+          alt: "Poste de trading avec graphiques et analyses.",
+          tags: ["Trading", "Macro", "Structure du marché", "Risque", "Psychologie", "Revue de transactions", "Trading financé"],
         },
         {
           id: "corporate",
           name: "Finance corporative",
-          line: "Lire une entreprise comme un marché.",
-          body: "États financiers, structure du capital, évaluation. Pour comprendre ce que l’on achète, ce que l’on bâtit, et avec qui l’on s’associe.",
+          line: "Comprendre comment les entreprises créent de la valeur et utilisent leur capital.",
+          body: "Pour élargir la lecture du capital au-delà du graphique.",
           image: "/club/lp-board.jpg",
           alt: "Une salle du conseil au-dessus de la ville.",
-          specs: [
-            { label: "Sujets", value: "États financiers, capital, évaluation" },
-            { label: "Usage", value: "Analyser, s’associer, bâtir" },
-            { label: "Principe", value: "Les chiffres avant l’histoire" },
-          ],
-        },
-        {
-          id: "realestate",
-          name: "Immobilier",
-          line: "L’actif, le financement, le risque.",
-          body: "Lire un immeuble comme un actif : son financement, son rendement, ce qui peut mal tourner. Sans formule magique.",
-          image: "/club/lp-facade.jpg",
-          alt: "Une façade de pierre et de verre.",
-          specs: [
-            { label: "Sujets", value: "Acquisition, financement, levier" },
-            { label: "Regard", value: "Le risque avant le rendement" },
-            { label: "Principe", value: "Aucune promesse de gain" },
-          ],
-        },
-        {
-          id: "build",
-          name: "Bâtir",
-          line: "Parfois, créer ensemble.",
-          body: "Quand les bonnes personnes se rencontrent, des collaborations, des investissements et des entreprises peuvent naître. Le club rend la rencontre possible. Il ne garantit rien d’autre.",
-          image: "/club/lp-lounge.jpg",
-          alt: "Un salon privé au crépuscule.",
-          specs: [
-            { label: "Forme", value: "Collaborations, associations, projets" },
-            { label: "Condition", value: "Les bonnes personnes" },
-            { label: "Principe", value: "Aucune affaire garantie" },
-          ],
+          tags: ["Performance", "Analyse financière", "Valorisation", "Acquisitions", "Croissance", "Allocation du capital"],
         },
       ],
     },
-    figures: {
-      eyebrow: "Le club en chiffres",
-      items: [
-        { value: 100, label: "places de membres fondateurs" },
-        { value: 6, label: "disciplines" },
-        { value: 1, label: "première ville : Montréal" },
-        { value: 0, label: "signal de trading" },
-      ],
-      note: "Ce sont des intentions de lancement, pas des résultats.",
-    },
-    desk: {
-      eyebrow: "Sur le desk",
-      title: "Chaque idée s’écrit. Chaque trade se revoit.",
-      body: "Au club, une idée n’est pas un appel. C’est un raisonnement écrit, que les autres membres peuvent questionner. Voici le format.",
-      noteLabel: "Format d’une note de membre",
-      notRecommendation: "Pas une recommandation",
-      market: "Futures",
-      symbol: "ES — Short",
-      disclaimer: "Exemple de format. Ce n’est ni une idée en cours, ni un signal, ni une invitation à prendre position.",
+    process: {
+      eyebrow: "Le format",
+      title: "Pas un signal. Un raisonnement.",
+      symbol: "ES — Vente",
+      market: "Contrats à terme",
       fields: [
-        { title: "Thèse", body: "Pourquoi l’idée existe, dans les mots du membre." },
-        { title: "Entrée", body: "La condition qui ouvrirait le trade." },
-        { title: "Invalidation", body: "Le point où l’idée est fausse." },
-        { title: "Risque", body: "Taille et perte maximale, définies avant l’ordre." },
-        { title: "Gestion", body: "Comment le trade est mené s’il bouge." },
-        { title: "Revue", body: "Ce qui était prévu, ce qui a été fait, ce qui change." },
+        { title: "Thèse", body: "Retour dans une zone de déséquilibre." },
+        { title: "Invalidation", body: "Niveau défini avant l’entrée." },
+        { title: "Risque", body: "Défini avant l’exécution." },
+        { title: "Revue", body: "Analyse de la décision après le trade." },
       ],
-      image: "/club/lp-desk.jpg",
+      disclaimer: "Exemple du format de partage utilisé dans la communauté. Aucun signal de trading.",
+      cta: "Voir comment les membres travaillent",
+    },
+    beyond: {
+      eyebrow: "Au-delà du trading",
+      title: "Le patrimoine ne se construit pas sur un seul marché.",
+      body: "Le trading peut être un point de départ. Mais à mesure que les membres développent leur capital, leurs compétences et leurs relations, leur réflexion peut naturellement s’élargir.",
+      universes: [
+        { title: "Immobilier", items: ["Investissement", "Projets", "Partenariats"] },
+        { title: "Entreprises", items: ["Acquisitions", "Entrepreneuriat", "Création de valeur"] },
+        { title: "Capital", items: ["Allocation", "Diversification", "Investissements"] },
+      ],
+      closing:
+        "L’objectif n’est pas de tout faire. C’est de créer un environnement où les bonnes personnes peuvent se rencontrer lorsque les bonnes opportunités apparaissent.",
     },
     network: {
-      eyebrow: "Réseau",
-      title: "Les bonnes personnes changent la trajectoire.",
-      body: "Un réseau de gens qui visent plus haut et qui tirent les autres avec eux. Des introductions, des conversations sérieuses, et parfois des projets.",
-      alt: "Un dîner privé entre membres. Image d’ambiance.",
-      profilesTitle: "Pour qui",
-      profiles: [
-        { title: "Le trader", body: "Indépendant ou financé, il cherche des pairs, pas un flux de signaux." },
-        { title: "Le professionnel de la finance", body: "Il travaille déjà dans les marchés et veut un cercle plus large." },
-        { title: "L’entrepreneur", body: "Il bâtit quelque chose et veut des relations qui comprennent les marchés." },
-        { title: "L’ambitieux", body: "Il veut progresser financièrement, auprès de gens exigeants." },
+      eyebrow: "Le réseau",
+      title: "Les bonnes personnes peuvent changer une trajectoire.",
+      lines: [
+        "Un trader peut rencontrer un entrepreneur.",
+        "Un professionnel de la finance peut rencontrer un investisseur.",
+        "Un entrepreneur peut rencontrer quelqu’un capable de comprendre son acquisition.",
       ],
-      note: "Images d’ambiance. Ce ne sont pas des membres actuels.",
+      principle: "Les relations viennent avant les opportunités.",
+      alt: "Un souper privé entre membres. Image d’ambiance.",
+      profilesTitle: "Profils recherchés",
+      profiles: [
+        { title: "Trader indépendant", body: "Des pairs exigeants, pas un flux de signaux." },
+        { title: "Trader financé", body: "Un cercle sérieux autour du processus." },
+        { title: "Professionnel de la finance", body: "Un réseau plus large que son bureau." },
+        { title: "Entrepreneur / investisseur", body: "Des relations qui comprennent les marchés." },
+      ],
+      note: "Exemples de profils recherchés. Ils ne représentent pas des membres actuellement inscrits.",
     },
     room: {
-      eyebrow: "La salle",
-      title: "Le club existe aussi hors de l’écran.",
-      body: "Montréal sera la première salle. Ces rencontres sont prévues, aucune n’a encore eu lieu.",
+      eyebrow: "Les rencontres",
+      title: "Une communauté qui se vit aussi hors écran.",
+      body: "Les relations solides ne se construisent pas uniquement dans un chat.",
       gatherings: [
-        { title: "Dîners privés", body: "Peu de personnes. Des conversations sérieuses." },
-        { title: "Sessions de marché", body: "Reprendre la semaine ensemble, sans signal à recopier." },
-        { title: "Rencontres", body: "Mettre un visage sur les membres du club." },
-        { title: "Sommet annuel", body: "Une salle, plus tard, quand le club le justifiera." },
+        { title: "Soupers privés", body: "Petits groupes, conversations approfondies." },
+        { title: "Sessions de marché", body: "Marchés, macro et actualité." },
+        { title: "Tables Orchestra", body: "Finance, investissement et affaires." },
+        { title: "Rassemblement annuel", body: "Un moment pour réunir la communauté." },
       ],
-      city: "Montréal",
-      alt: "Une table privée à la lumière basse.",
+      cities: "Québec · Montréal · et autres villes selon la communauté",
+      alt: "Des membres réunis autour d’une table pour discuter.",
+    },
+    culture: {
+      eyebrow: "Notre culture",
+      title: "Une ambition commune. Des principes clairs.",
+      body: "Ces principes guident la façon dont les membres échangent, progressent et se rencontrent.",
+      principles: [
+        { title: "Le processus avant le résultat.", body: "Nous valorisons la réflexion, la discipline et l’exécution." },
+        { title: "La connaissance avant la spéculation.", body: "Nous cherchons à comprendre avant de prendre position." },
+        { title: "Les relations avant les opportunités.", body: "La confiance se construit avant les affaires." },
+        { title: "La qualité avant la quantité.", body: "Nous privilégions la qualité des échanges et des membres." },
+      ],
     },
     membership: {
       eyebrow: "Adhésion",
       title: "Une adhésion, pas un abonnement.",
-      body: "On entre dans The Orchestra sur candidature. Le nombre de places est limité pour garder la qualité des échanges.",
+      body: "The Orchestra n’est pas conçu comme une bibliothèque de contenu ou un accès à un serveur. L’adhésion donne accès à un environnement : une communauté sélectionnée, des espaces d’échange, des outils de progression, des rencontres et un réseau.",
+      includes: "L’adhésion comprend",
       terms: [
-        { title: "Le club", body: "Une communauté privée : discussions, salles, profils de membres." },
-        { title: "Le trading", body: "Le processus, les journaux, les revues. Jamais de signaux." },
-        { title: "Le savoir", body: "Finance personnelle, fiscalité, finance corporative, immobilier." },
-        { title: "Le réseau", body: "Des introductions et, lorsqu’elles existent, des rencontres. Rien n’est garanti." },
+        { title: "La communauté", body: "Accès à l’environnement privé de The Orchestra." },
+        { title: "Les marchés", body: "Discussions, analyses et revues de transactions." },
+        { title: "Le Trader OS", body: "Cadre de suivi du risque, des comptes, des trades et de la progression." },
+        { title: "Les rencontres", body: "Événements et rencontres de membres." },
+        { title: "Le réseau", body: "Relations avec des traders, professionnels, entrepreneurs et investisseurs." },
+        { title: "Les activités", body: "Finance corporative, investissements, entreprises et discussions thématiques." },
       ],
-      note: "Les candidatures ouvrent périodiquement. Aucun prix n’est annoncé avant l’ouverture.",
+      note: "L’adhésion repose sur une candidature et une sélection. Aucun prix n’est annoncé avant l’ouverture.",
     },
     founding: {
       eyebrow: "Membres fondateurs",
-      title: "La première génération de The Orchestra.",
-      body: "Cent places. Pour celles et ceux qui veulent être dans la première salle.",
+      title: "Faites partie de la première génération.",
+      body: "Dix places sont prévues pour le lancement. Elles ne représentent pas dix membres déjà inscrits.",
       benefits: [
         "Statut de membre fondateur à vie",
-        "Accès prioritaire à l’ouverture",
-        "Tarif d’adhésion préférentiel",
-        "Groupe privé des fondateurs",
-        "Une voix sur la culture du club",
+        "Accès prioritaire au club",
+        "Tarif préférentiel",
+        "Accès à un espace réservé aux fondateurs",
+        "Possibilité de contribuer à l’évolution de la culture du club",
       ],
       cta: "Rejoindre la liste des fondateurs",
       alt: "Un salon privé, le soir.",
     },
-    founders: {
-      eyebrow: "Fondateurs",
-      title: "Bâti par des traders. Pensé comme un club.",
-      paragraphs: [
-        "The Orchestra a été fondé par deux traders aux parcours différents et à la même obsession : les marchés.",
-        "L’un construit son chemin vers une rentabilité constante. L’autre trade déjà avec un compte financé.",
-        "Nous ne trouvions pas d’endroit sérieux pour échanger sur le processus, apprendre au-delà du trading et rencontrer des gens qui visent haut. Nous l’avons donc créé.",
+    faq: {
+      eyebrow: "Questions",
+      title: "Les questions essentielles.",
+      items: [
+        {
+          title: "Qu’est-ce que The Orchestra ?",
+          body: "Un club privé pour développer son rapport au capital : commencer par les marchés, progresser avec une communauté exigeante, puis élargir ses horizons.",
+        },
+        {
+          title: "À qui s’adresse le club ?",
+          body: "Aux traders, professionnels de la finance, investisseurs et entrepreneurs qui veulent progresser sérieusement.",
+        },
+        {
+          title: "Dois-je être un trader expérimenté ?",
+          body: "Non. L’exigence porte sur l’intention, la discipline et la qualité des échanges.",
+        },
+        {
+          title: "Est-ce un groupe de signaux ?",
+          body: "Non. Aucun signal n’est diffusé. Les membres partagent un raisonnement et un processus.",
+        },
+        {
+          title: "Que comprend l’adhésion ?",
+          body: "La communauté, les échanges sur les marchés, le Trader OS, les rencontres, le réseau et les activités thématiques.",
+        },
+        {
+          title: "Est-ce que les membres investissent ensemble ?",
+          body: "Cela fait partie de l’ambition à long terme. Ce n’est pas un service d’investissement actuellement offert, ni une garantie de participation à des projets.",
+        },
+        {
+          title: "Comment fonctionne la sélection ?",
+          body: "Par candidature. Les places sont limitées pour préserver la qualité des échanges.",
+        },
       ],
-      back: "Retour au club",
     },
     closing: {
       eyebrow: "Liste des fondateurs",
-      title: "La prochaine étape commence avec les bonnes personnes.",
-      body: "Laissez vos coordonnées. Vous serez parmi les premiers informés de l’ouverture des candidatures.",
+      title: "L’ambition ne se joue pas en solo.",
+      body: "Rejoignez un environnement où les marchés sont le point de départ, où les relations créent de nouvelles possibilités et où l’ambition va bien au-delà du trading.",
+    },
+    clubPage: {
+      eyebrow: "Le club",
+      title: "Plus qu’un groupe de trading.",
+      body: "The Orchestra est un environnement dans lequel les membres viennent travailler leur trading, échanger avec leurs pairs, développer leur réseau et élargir leur compréhension du capital.",
+      weekEyebrow: "Le rythme",
+      weekTitle: "Une semaine dans The Orchestra",
+      week: [
+        { title: "Lundi — Markets", body: "Discussion sur les marchés et les scénarios de la semaine." },
+        { title: "Pendant la semaine — Trading", body: "Partage d’analyses et de transactions." },
+        { title: "Fin de semaine — Review", body: "Retour sur les décisions, erreurs et performances." },
+        { title: "Chaque mois — Orchestra Table", body: "Rencontre en petit groupe." },
+        { title: "Régulièrement — Sessions", body: "Finance corporative, investissement, entreprises et autres sujets." },
+        { title: "Chaque année — Gathering", body: "Rassemblement de la communauté." },
+      ],
+      cta: "Rejoindre la liste des fondateurs",
+    },
+    osPage: {
+      eyebrow: "The Orchestra Trader OS",
+      title: "Trade avec intention. Mesure ton processus. Construis ta constance.",
+      subtitle: "Le système qui structure la progression du trader.",
+      body: "Le Trader OS est le système de suivi développé pour les membres de The Orchestra afin de transformer leur trading en processus mesurable.",
+      modules: [
+        { num: "01", title: "Accounts", body: "Tous les comptes au même endroit." },
+        { num: "02", title: "Risk", body: "Risque par compte, drawdown, limites et exposition." },
+        { num: "03", title: "Trading", body: "Trades, setups, entrées, sorties et décisions." },
+        { num: "04", title: "Performance", body: "Win rate, expectancy, R, drawdown, performance par setup." },
+        { num: "05", title: "Payouts", body: "Payouts, frais, coûts de prop firms et revenu net." },
+        { num: "06", title: "Reviews", body: "Revues quotidiennes, hebdomadaires et mensuelles." },
+      ],
+      closingTitle: "Le but n’est pas de remplir un journal.",
+      closingBody: "Le but est de comprendre son trading.",
+      cta: "Rejoindre la liste des fondateurs",
+    },
+    aboutPage: {
+      eyebrow: "À propos",
+      title: "Pourquoi The Orchestra existe.",
+      why: [
+        "The Orchestra est né d’un constat simple : il existe de nombreuses communautés autour du trading, mais beaucoup moins d’environnements qui réunissent réellement trading, finance, entrepreneuriat et relations humaines.",
+        "Nous voulons créer un club privé pour les personnes qui veulent développer leur rapport au capital : commencer par les marchés, progresser avec une communauté exigeante et, avec le temps, élargir leurs horizons.",
+      ],
+      foundersEyebrow: "Les fondateurs",
+      foundersTitle: "Bâti par des traders. Pensé comme un club.",
+      foundersBody: [
+        "Nous sommes nous-mêmes passionnés par les marchés, la finance et la création de valeur.",
+        "Nous construisons The Orchestra avec la même philosophie que celle que nous voulons voir chez ses membres : apprendre, tester, mesurer, progresser et partager.",
+      ],
+      back: "Retour à l’accueil",
     },
     form: {
       name: "Nom",
       email: "Courriel",
       city: "Ville",
       focus: "Ce que vous faites",
-      submit: "Rejoindre la liste",
+      submit: "Rejoindre la liste des fondateurs",
       error: "Un nom et un courriel valide sont requis.",
       note: "Rien n’est envoyé pour l’instant : la liste n’est pas encore ouverte et ceci ne confirme pas de place.",
       kept: "Conservé sur cet appareil. Rien n’a été envoyé.",
       notOpen: "{name}, la liste des fondateurs n’est pas encore ouverte. Ceci ne confirme pas de place.",
     },
     footer: {
-      line: "La force d’une ambition collective.",
+      line: "Trade. Connect. Invest. Build.",
       contact: "Contact",
-      founders: "Fondateurs",
-      club: "Montréal, Québec",
+      founders: "À propos",
+      club: "Québec",
       label: "Pied de page",
       legal: "The Orchestra ne fournit aucun conseil financier, fiscal ou en placement, ni aucun signal de trading.",
+      social: "Réseaux",
     },
     contact: {
       eyebrow: "Contact",
@@ -340,9 +507,13 @@ export const copy: Record<Lang, Copy> = {
     meta: {
       homeTitle: "The Orchestra — The strength of a collective ambition.",
       description:
-        "The Orchestra is a private club born in Montreal. Trading brings its members together. Personal finance, tax, corporate finance, real estate and the network move them forward.",
-      aboutTitle: "Founders — The Orchestra",
-      aboutDescription: "The Orchestra was founded by two traders who were looking for a serious club.",
+        "The Orchestra is a private club to develop your relationship with capital: markets, community, progression and broader horizons.",
+      aboutTitle: "About — The Orchestra",
+      aboutDescription: "Why The Orchestra exists, its philosophy and its founders.",
+      clubTitle: "The club — The Orchestra",
+      clubDescription: "What you actually do once you become a member of The Orchestra.",
+      osTitle: "Trader OS — The Orchestra",
+      osDescription: "The system that structures a trader’s progression inside The Orchestra.",
       contactTitle: "Contact — The Orchestra",
       contactDescription: "Join The Orchestra founding member list.",
     },
@@ -350,8 +521,9 @@ export const copy: Record<Lang, Copy> = {
       primary: "Main navigation",
       mobile: "Mobile navigation",
       club: "The club",
-      disciplines: "Disciplines",
-      network: "Network",
+      experience: "Experience",
+      os: "Trader OS",
+      about: "About",
       membership: "Membership",
       waitlist: "Join the list",
       openMenu: "Open menu",
@@ -361,7 +533,8 @@ export const copy: Record<Lang, Copy> = {
     hero: {
       eyebrow: "Private club",
       title: ["The strength of", "a collective ambition."],
-      body: "",
+      body: "A private club for traders, investors and people who want to better understand markets, grow their capital and build relationships that matter.",
+      meta: "Quebec · Private launch",
       primary: "Join the list",
       secondary: "Discover the club",
       scroll: "Scroll",
@@ -370,210 +543,312 @@ export const copy: Record<Lang, Copy> = {
     intro: {
       eyebrow: "The club",
       statement: "Trading brings us together. Ambition moves us forward.",
-      body: "The Orchestra brings together traders, finance professionals and entrepreneurs who take their progress seriously. You come for the markets. You stay for the people, the knowledge, and what can be built together.",
-      not: ["Not a signal group", "Not a trading Discord", "Not a course for sale"],
+      paragraphs: [
+        "The Orchestra brings together traders, finance professionals, investors and entrepreneurs who want to progress, share their experience and grow their network.",
+        "You come for the markets. You stay for the people, the possibilities and what can be built together.",
+      ],
+      positioning: "A community built around process, progression and relationships.",
+      not: ["Not a signal group.", "Not a course for sale.", "Not just another Discord server."],
     },
-    disciplines: {
-      eyebrow: "Disciplines",
-      title: "Six disciplines. One standard.",
-      body: "Trading is the way in. The club covers everything that builds a solid financial trajectory.",
-      choose: "Choose a discipline",
+    ambition: {
+      eyebrow: "The concept",
+      title: "Trade. Connect. Invest. Build.",
+      signature: "Trading is the starting point. It is not the destination.",
+      steps: [
+        {
+          num: "01",
+          title: "Trade",
+          body: "Develop your understanding of markets, share analysis and improve your trading process.",
+        },
+        {
+          num: "02",
+          title: "Connect",
+          body: "Meet traders, finance professionals, entrepreneurs and investors who share a similar ambition.",
+        },
+        {
+          num: "03",
+          title: "Invest",
+          body: "Widen your thinking beyond trading: real estate, companies, capital allocation and other opportunities.",
+        },
+        {
+          num: "04",
+          title: "Build",
+          body: "Turn some relationships into collaborations, projects and eventually investments.",
+        },
+      ],
+    },
+    experience: {
+      eyebrow: "The experience",
+      title: "What do I actually do in The Orchestra?",
+      body: "Membership is not access to content. It is an environment where you work, exchange and progress.",
+      closing:
+        "The Orchestra is not simply a place to talk about trading. It is an environment where members can progress, grow their network and gradually widen their view of capital.",
+      cta: "See club life",
       items: [
         {
-          id: "trading",
-          name: "Trading",
-          line: "The gathering point.",
-          body: "Futures, equities, forex. Members share their process, write their ideas down and review their trades. The culture is process, never signals.",
-          image: "/club/lp-desk.jpg",
-          alt: "A member writes in a notebook at the desk.",
-          specs: [
-            { label: "Markets", value: "Futures, equities, forex" },
-            { label: "Format", value: "Rooms, journals, post-trade reviews" },
-            { label: "Principle", value: "Process before outcome" },
-          ],
+          title: "Trader",
+          body: "Share. Analyse. Progress. Discuss markets, present scenarios, review trades and challenge ideas.",
         },
         {
-          id: "personal",
-          name: "Personal finance",
-          line: "The base, kept seriously.",
-          body: "Budget, credit, debt, savings. Before looking for the next trade, members run their own finances with the same discipline.",
-          image: "/club/lp-library.jpg",
-          alt: "A reading room in concrete and oak.",
-          specs: [
-            { label: "Topics", value: "Budget, credit, debt" },
-            { label: "Horizon", value: "Long-term wealth" },
-            { label: "Principle", value: "Understand before investing" },
-          ],
+          title: "Review",
+          body: "Measure. Correct. Restart. Use a shared framework to track performance, risk and process.",
         },
         {
-          id: "tax",
-          name: "Tax",
-          line: "Tax, understood before the decision.",
-          body: "Personal tax, investment income, gains and losses. Members discuss it to understand it. This is not tax advice.",
-          image: "/club/lp-papers.jpg",
-          alt: "Documents and a fountain pen on a stone desk.",
-          specs: [
-            { label: "Topics", value: "Personal tax, investment income" },
-            { label: "Context", value: "Quebec and Canada" },
-            { label: "Principle", value: "Discussion, not professional advice" },
-          ],
+          title: "Connect",
+          body: "Meet the right people. Exchange with profiles from markets, finance, entrepreneurship and investing.",
+        },
+        {
+          title: "Gather",
+          body: "Meet off-screen. Private dinners, discussion tables, market sessions and events across Quebec.",
+        },
+      ],
+    },
+    osTeaser: {
+      eyebrow: "The Orchestra Trader OS",
+      title: "Trade with a system. Not only with a strategy.",
+      body: "Strong results do not come only from a good entry. They also come from risk management, discipline, repetition and the ability to understand what actually works.",
+      system: "A shared system to help members structure their trading.",
+      modules: [
+        { title: "Accounts", body: "Manage accounts and their rules." },
+        { title: "Risk", body: "Define risk and limits." },
+        { title: "Trading", body: "Document trades and setups." },
+        { title: "Performance", body: "Measure results." },
+        { title: "Payouts", body: "Track withdrawals and funded-trading costs." },
+        { title: "Reviews", body: "Review weekly and monthly what works and what must change." },
+      ],
+      cta: "Discover Trader OS",
+    },
+    disciplines: {
+      eyebrow: "Two universes",
+      title: "Two universes. One logic: capital.",
+      body: "Trading teaches you to read markets. Corporate finance teaches you to read companies.",
+      closing: "Both develop the same skill: understanding capital.",
+      choose: "Choose a universe",
+      items: [
+        {
+          id: "markets",
+          name: "Financial Markets",
+          line: "Understand markets, develop your process and progress as a trader.",
+          body: "For members who take trading seriously and want to improve their process.",
+          image: "/club/lp-markets.jpg",
+          alt: "Trading desk with charts and analysis.",
+          tags: ["Trading", "Macro", "Market structure", "Risk", "Psychology", "Trade reviews", "Funded trading"],
         },
         {
           id: "corporate",
-          name: "Corporate finance",
-          line: "Read a company like a market.",
-          body: "Financial statements, capital structure, valuation. To understand what you buy, what you build, and who you partner with.",
+          name: "Corporate Finance",
+          line: "Understand how companies create value and use capital.",
+          body: "To widen the reading of capital beyond the chart.",
           image: "/club/lp-board.jpg",
           alt: "A boardroom above the city.",
-          specs: [
-            { label: "Topics", value: "Statements, capital, valuation" },
-            { label: "Use", value: "Analyse, partner, build" },
-            { label: "Principle", value: "Numbers before the story" },
-          ],
-        },
-        {
-          id: "realestate",
-          name: "Real estate",
-          line: "The asset, the financing, the risk.",
-          body: "Read a building as an asset: its financing, its yield, and what can go wrong. No magic formula.",
-          image: "/club/lp-facade.jpg",
-          alt: "A stone and glass facade.",
-          specs: [
-            { label: "Topics", value: "Acquisition, financing, leverage" },
-            { label: "Lens", value: "Risk before return" },
-            { label: "Principle", value: "No promised gain" },
-          ],
-        },
-        {
-          id: "build",
-          name: "Building",
-          line: "Sometimes, creating together.",
-          body: "When the right people meet, collaborations, investments and companies can follow. The club makes the meeting possible. It guarantees nothing else.",
-          image: "/club/lp-lounge.jpg",
-          alt: "A private lounge at dusk.",
-          specs: [
-            { label: "Form", value: "Collaborations, partnerships, projects" },
-            { label: "Condition", value: "The right people" },
-            { label: "Principle", value: "No guaranteed deal" },
-          ],
+          tags: ["Performance", "Financial analysis", "Valuation", "Acquisitions", "Growth", "Capital allocation"],
         },
       ],
     },
-    figures: {
-      eyebrow: "The club in numbers",
-      items: [
-        { value: 100, label: "founding member places" },
-        { value: 6, label: "disciplines" },
-        { value: 1, label: "first city: Montreal" },
-        { value: 0, label: "trading signals" },
-      ],
-      note: "These are launch intentions, not results.",
-    },
-    desk: {
-      eyebrow: "On the desk",
-      title: "Every idea is written. Every trade is reviewed.",
-      body: "In the club, an idea is not a call. It is written reasoning that other members can question. This is the format.",
-      noteLabel: "Member note format",
-      notRecommendation: "Not a recommendation",
-      market: "Futures",
+    process: {
+      eyebrow: "The format",
+      title: "Not a signal. A reasoning.",
       symbol: "ES — Short",
-      disclaimer: "Example format. Not a live idea, not a signal, and not an invitation to take a position.",
+      market: "Futures",
       fields: [
-        { title: "Thesis", body: "Why the idea exists, in the member’s words." },
-        { title: "Entry", body: "The condition that would open the trade." },
-        { title: "Invalidation", body: "The point where the idea is wrong." },
-        { title: "Risk", body: "Size and maximum loss, set before the order." },
-        { title: "Management", body: "How the trade is handled if it moves." },
-        { title: "Review", body: "What was planned, what was done, what changes." },
+        { title: "Thesis", body: "Return into an imbalance zone." },
+        { title: "Invalidation", body: "Level defined before entry." },
+        { title: "Risk", body: "Defined before execution." },
+        { title: "Review", body: "Analysis of the decision after the trade." },
       ],
-      image: "/club/lp-desk.jpg",
+      disclaimer: "Example of the sharing format used in the community. No trading signals.",
+      cta: "See how members work",
+    },
+    beyond: {
+      eyebrow: "Beyond trading",
+      title: "Wealth is not built on a single market.",
+      body: "Trading can be a starting point. But as members grow their capital, skills and relationships, their thinking can naturally widen.",
+      universes: [
+        { title: "Real estate", items: ["Investment", "Projects", "Partnerships"] },
+        { title: "Companies", items: ["Acquisitions", "Entrepreneurship", "Value creation"] },
+        { title: "Capital", items: ["Allocation", "Diversification", "Investments"] },
+      ],
+      closing:
+        "The goal is not to do everything. It is to create an environment where the right people can meet when the right opportunities appear.",
     },
     network: {
-      eyebrow: "Network",
-      title: "The right people change the trajectory.",
-      body: "A network of people who aim higher and bring others with them. Introductions, serious conversations, and sometimes projects.",
-      alt: "A private dinner between members. Atmosphere image.",
-      profilesTitle: "Who it is for",
-      profiles: [
-        { title: "The trader", body: "Independent or funded, looking for peers rather than a signal feed." },
-        { title: "The finance professional", body: "Already working in markets, looking for a wider circle." },
-        { title: "The entrepreneur", body: "Building something, and wanting relationships that understand markets." },
-        { title: "The ambitious", body: "Wanting to progress financially, among demanding people." },
+      eyebrow: "The network",
+      title: "The right people can change a trajectory.",
+      lines: [
+        "A trader can meet an entrepreneur.",
+        "A finance professional can meet an investor.",
+        "An entrepreneur can meet someone able to understand an acquisition.",
       ],
-      note: "Atmosphere images. These are not current members.",
+      principle: "Relationships come before opportunities.",
+      alt: "A private dinner between members. Atmosphere image.",
+      profilesTitle: "Profiles we look for",
+      profiles: [
+        { title: "Independent trader", body: "Demanding peers, not a signal feed." },
+        { title: "Funded trader", body: "A serious circle around process." },
+        { title: "Finance professional", body: "A wider network than the office." },
+        { title: "Entrepreneur / investor", body: "Relationships that understand markets." },
+      ],
+      note: "Examples of profiles we look for. They do not represent currently enrolled members.",
     },
     room: {
-      eyebrow: "The room",
-      title: "The club also exists off the screen.",
-      body: "Montreal will be the first room. These gatherings are planned; none has taken place yet.",
+      eyebrow: "Gatherings",
+      title: "A community that also lives off-screen.",
+      body: "Strong relationships are not built only in a chat.",
       gatherings: [
-        { title: "Private dinners", body: "Few people. Serious conversations." },
-        { title: "Market sessions", body: "Working through the week together, with nothing to copy." },
-        { title: "Meetups", body: "Putting faces to the members of the club." },
-        { title: "Annual summit", body: "One room, later, when the club earns it." },
+        { title: "Private dinners", body: "Small groups, deeper conversations." },
+        { title: "Market sessions", body: "Markets, macro and news." },
+        { title: "Orchestra Tables", body: "Finance, investing and business." },
+        { title: "Annual gathering", body: "A moment to bring the community together." },
       ],
-      city: "Montreal",
-      alt: "A private table in low light.",
+      cities: "Quebec City · Montreal · and other cities as the community grows",
+      alt: "Members gathered around a table in conversation.",
+    },
+    culture: {
+      eyebrow: "Our culture",
+      title: "A shared ambition. Clear principles.",
+      body: "These principles guide how members exchange, progress and meet.",
+      principles: [
+        { title: "Process before outcome.", body: "We value reasoning, discipline and execution." },
+        { title: "Knowledge before speculation.", body: "We seek to understand before taking a position." },
+        { title: "Relationships before opportunities.", body: "Trust is built before business." },
+        { title: "Quality before quantity.", body: "We favour the quality of exchanges and of members." },
+      ],
     },
     membership: {
       eyebrow: "Membership",
       title: "A membership, not a subscription.",
-      body: "The Orchestra is joined by application. Places are limited to keep the quality of the conversation.",
+      body: "The Orchestra is not designed as a content library or server access. Membership gives access to an environment: a selected community, exchange spaces, progression tools, gatherings and a network.",
+      includes: "Membership includes",
       terms: [
-        { title: "The club", body: "A private community: discussion, rooms, member profiles." },
-        { title: "Trading", body: "Process, journals, reviews. Never signals." },
-        { title: "Knowledge", body: "Personal finance, tax, corporate finance, real estate." },
-        { title: "The network", body: "Introductions and, when they exist, gatherings. Nothing is guaranteed." },
+        { title: "The community", body: "Access to The Orchestra’s private environment." },
+        { title: "Markets", body: "Discussions, analysis and trade reviews." },
+        { title: "Trader OS", body: "A framework to track risk, accounts, trades and progression." },
+        { title: "Gatherings", body: "Member events and meetings." },
+        { title: "The network", body: "Relationships with traders, professionals, entrepreneurs and investors." },
+        { title: "Activities", body: "Corporate finance, investments, companies and thematic discussions." },
       ],
-      note: "Applications open periodically. No price is announced before opening.",
+      note: "Membership is based on an application and a selection. No price is announced before opening.",
     },
     founding: {
       eyebrow: "Founding members",
-      title: "The first generation of The Orchestra.",
-      body: "One hundred places. For those who want to be in the first room.",
+      title: "Be part of the first generation.",
+      body: "Ten places are planned for launch. They do not represent ten members already enrolled.",
       benefits: [
         "Lifetime founding member status",
-        "Priority access at opening",
-        "Preferred membership pricing",
-        "Private founders’ group",
-        "A voice in the club’s culture",
+        "Priority access to the club",
+        "Preferred pricing",
+        "Access to a founders-only space",
+        "A chance to shape the club’s culture",
       ],
       cta: "Join the founding list",
       alt: "A private lounge in the evening.",
     },
-    founders: {
-      eyebrow: "Founders",
-      title: "Built by traders. Designed as a club.",
-      paragraphs: [
-        "The Orchestra was founded by two traders with different paths and the same obsession: the markets.",
-        "One is building toward consistent profitability. The other already trades a funded account.",
-        "We could not find a serious place to discuss process, learn beyond trading and meet people who aim high. So we built it.",
+    faq: {
+      eyebrow: "FAQ",
+      title: "The essential questions.",
+      items: [
+        {
+          title: "What is The Orchestra?",
+          body: "A private club to develop your relationship with capital: start with markets, progress with a demanding community, then widen your horizons.",
+        },
+        {
+          title: "Who is the club for?",
+          body: "Traders, finance professionals, investors and entrepreneurs who want to progress seriously.",
+        },
+        {
+          title: "Do I need to be an experienced trader?",
+          body: "No. The standard is intent, discipline and the quality of exchange.",
+        },
+        {
+          title: "Is this a signal group?",
+          body: "No. No signals are shared. Members share reasoning and process.",
+        },
+        {
+          title: "What does membership include?",
+          body: "The community, market exchanges, Trader OS, gatherings, the network and thematic activities.",
+        },
+        {
+          title: "Do members invest together?",
+          body: "That is part of the long-term ambition. It is not an investment service currently offered, nor a guarantee of participation in projects.",
+        },
+        {
+          title: "How does selection work?",
+          body: "By application. Places are limited to preserve the quality of exchange.",
+        },
       ],
-      back: "Back to the club",
     },
     closing: {
       eyebrow: "Founding list",
-      title: "The next step starts with the right people.",
-      body: "Leave your details. You will be among the first to know when applications open.",
+      title: "Ambition is not a solo game.",
+      body: "Join an environment where markets are the starting point, relationships create new possibilities, and ambition goes well beyond trading.",
+    },
+    clubPage: {
+      eyebrow: "The club",
+      title: "More than a trading group.",
+      body: "The Orchestra is an environment where members come to work on their trading, exchange with peers, grow their network and widen their understanding of capital.",
+      weekEyebrow: "The rhythm",
+      weekTitle: "A week in The Orchestra",
+      week: [
+        { title: "Monday — Markets", body: "Discussion of markets and the week’s scenarios." },
+        { title: "During the week — Trading", body: "Sharing analysis and trades." },
+        { title: "Weekend — Review", body: "Review of decisions, mistakes and performance." },
+        { title: "Each month — Orchestra Table", body: "A small-group gathering." },
+        { title: "Regularly — Sessions", body: "Corporate finance, investing, companies and other topics." },
+        { title: "Each year — Gathering", body: "A community gathering." },
+      ],
+      cta: "Join the founding list",
+    },
+    osPage: {
+      eyebrow: "The Orchestra Trader OS",
+      title: "Trade with intention. Measure your process. Build consistency.",
+      subtitle: "The system that structures a trader’s progression.",
+      body: "Trader OS is the tracking system developed for The Orchestra members to turn trading into a measurable process.",
+      modules: [
+        { num: "01", title: "Accounts", body: "All accounts in one place." },
+        { num: "02", title: "Risk", body: "Risk per account, drawdown, limits and exposure." },
+        { num: "03", title: "Trading", body: "Trades, setups, entries, exits and decisions." },
+        { num: "04", title: "Performance", body: "Win rate, expectancy, R, drawdown, performance by setup." },
+        { num: "05", title: "Payouts", body: "Payouts, fees, prop-firm costs and net income." },
+        { num: "06", title: "Reviews", body: "Daily, weekly and monthly reviews." },
+      ],
+      closingTitle: "The goal is not to fill a journal.",
+      closingBody: "The goal is to understand your trading.",
+      cta: "Join the founding list",
+    },
+    aboutPage: {
+      eyebrow: "About",
+      title: "Why The Orchestra exists.",
+      why: [
+        "The Orchestra was born from a simple observation: there are many trading communities, but far fewer environments that truly bring together trading, finance, entrepreneurship and human relationships.",
+        "We want to build a private club for people who want to develop their relationship with capital: start with markets, progress with a demanding community and, over time, widen their horizons.",
+      ],
+      foundersEyebrow: "The founders",
+      foundersTitle: "Built by traders. Designed as a club.",
+      foundersBody: [
+        "We ourselves are passionate about markets, finance and value creation.",
+        "We are building The Orchestra with the same philosophy we want for its members: learn, test, measure, progress and share.",
+      ],
+      back: "Back to home",
     },
     form: {
       name: "Name",
       email: "Email",
       city: "City",
       focus: "What you do",
-      submit: "Join the list",
+      submit: "Join the founding list",
       error: "A name and a valid email are required.",
       note: "Nothing is sent for now: the list is not open yet and this does not confirm a place.",
       kept: "Kept on this device. Nothing was sent.",
       notOpen: "{name}, the founding list is not open yet. This does not confirm a place.",
     },
     footer: {
-      line: "The strength of a collective ambition.",
+      line: "Trade. Connect. Invest. Build.",
       contact: "Contact",
-      founders: "Founders",
-      club: "Montreal, Quebec",
+      founders: "About",
+      club: "Quebec",
       label: "Footer",
       legal: "The Orchestra does not provide financial, tax or investment advice, nor trading signals.",
+      social: "Social",
     },
     contact: {
       eyebrow: "Contact",
