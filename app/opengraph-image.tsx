@@ -1,6 +1,8 @@
 import { ImageResponse } from "next/og";
+import { copy } from "@/lib/copy";
+import { brand } from "@/lib/site";
 
-export const alt = "MONEY — Money is more than money.";
+export const alt = copy.fr.meta.homeTitle;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -14,32 +16,24 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#12100E",
-          color: "#F4EFE6",
+          background: "#0d0d0d",
+          color: "#f4f2ee",
           padding: "72px",
         }}
       >
-        <div style={{ fontSize: 28, letterSpacing: 10 }}>MONEY</div>
+        <div style={{ fontSize: 28, letterSpacing: 6 }}>{brand.toUpperCase()}</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ fontSize: 18, letterSpacing: 4, color: "#a88a5c" }}>CLUB PRIVÉ</div>
           <div
             style={{
-              fontSize: 76,
-              lineHeight: 0.95,
+              marginTop: 18,
+              fontSize: 58,
+              lineHeight: 1.05,
               letterSpacing: -1.5,
-              maxWidth: 900,
+              maxWidth: 980,
             }}
           >
-            Money is more than money.
-          </div>
-          <div
-            style={{
-              marginTop: 28,
-              fontSize: 24,
-              color: "#D5CBC0",
-              maxWidth: 720,
-            }}
-          >
-            A physical experience for couples.
+            {copy.fr.hero.title.join(" ")}
           </div>
         </div>
       </div>

@@ -1,17 +1,14 @@
-export const experienceHref = "/#experience";
-export const philosophyHref = "/#philosophy";
-export const discoverHref = "/#discover";
+export const brand = "The Orchestra";
 
-export const instagramUrl = "https://www.instagram.com/";
+export const frame =
+  "mx-auto w-full max-w-[1920px] px-5 sm:px-10 lg:px-12 xl:px-16 2xl:px-20";
 
-export const navLinks = [
-  { href: experienceHref, label: "The Experience" },
-  { href: philosophyHref, label: "Our Philosophy" },
-  { href: discoverHref, label: "Discover MONEY" },
-] as const;
+export const waitlistHref = "/#waitlist";
+export const clubHref = "/#club";
 
-export const footerLinks = [
-  { href: experienceHref, label: "The Experience" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
+export const socialLinks = [
+  { label: "Instagram", href: "https://www.instagram.com/" },
+  { label: "X", href: "https://x.com/" },
+  { label: "YouTube", href: "https://www.youtube.com/" },
+  { label: "Discord", href: "https://discord.com/" },
 ] as const;
