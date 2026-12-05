@@ -4,26 +4,17 @@ export const instant = false
 import { LandingHashScroll } from "@/components/landing-hash-scroll"
 import { GlassmorphismNav } from "@/components/glassmorphism-nav"
 import { HeroSection } from "@/components/hero-section"
-import { HeroMarquee } from "@/components/hero-marquee"
-import { LandingHomeObjectifSection } from "@/components/landing-home-objectif-section"
-import { LandingServicesPairSection } from "@/components/landing-services-pair-section"
-import { LandingHomeApprocheSection } from "@/components/landing-home-approche-section"
-import { LandingHomeCloseSection } from "@/components/landing-home-close-section"
-import { LandingHomeRail } from "@/components/landing-home-rail"
-import { LandingBlogTeaserSection } from "@/components/landing-blog-teaser-section"
-import { PostFeaturesSection } from "@/components/post-features-section"
+import { LandingPortalStage } from "@/components/landing-portal-stage"
+import { LandingProposSection } from "@/components/landing-propos-section"
 import { DemoBookingSection } from "@/components/demo-booking-section"
-import { EmailSubscriptionSection } from "@/components/email-subscription-section"
 import { Footer } from "@/components/footer"
 import {
   LandingEmbedBreakout,
   LandingMobileDesktopFrame,
 } from "@/components/landing-mobile-desktop-frame"
-import { LANDING_SERVICE_MARQUEE_ITEMS } from "@/lib/landing-services-content"
-
-const landingTitle = "Modelisys — Accompagnement financier et solutions Excel"
+const landingTitle = "Modelisys — Club de trading privé"
 const landingDescription =
-  "Deux services complémentaires pour les dirigeants de PME : un accompagnement financier fractionnaire, et des solutions Excel sur mesure. Lire la performance, la trésorerie et la valeur, avec des fichiers qui suivent."
+  "Modelisys est un club de trading privé, tenu par un CPA, CBV. On s’entraide à réussir sur les marchés."
 
 type LandingSearchParams = Promise<{ embed?: string | string[] }>
 
@@ -42,19 +33,15 @@ export async function generateMetadata({
     description: landingDescription,
     applicationName: "Modelisys",
     keywords: [
-      "accompagnement financier fractionnaire",
-      "solutions Excel",
-      "création de valeur",
-      "valeur d'entreprise",
-      "PME",
-      "dirigeants",
-      "valorisation",
-      "lecture de la comptabilité",
+      "club de trading",
+      "Modelisys",
+      "journal de trading",
+      "mentorat",
+      "Québec",
     ],
     openGraph: {
       title: landingTitle,
-      description:
-        "Deux services complémentaires pour les dirigeants de PME : un accompagnement financier fractionnaire, et des solutions Excel sur mesure.",
+      description: landingDescription,
       type: "website",
       locale: "fr_CA",
       siteName: "Modelisys",
@@ -62,8 +49,7 @@ export async function generateMetadata({
     twitter: {
       card: "summary_large_image",
       title: landingTitle,
-      description:
-        "Deux services complémentaires pour les dirigeants de PME : un accompagnement financier fractionnaire, et des solutions Excel sur mesure.",
+      description: landingDescription,
     },
     robots: isDesktopEmbed(embed)
       ? { index: false, follow: false }
@@ -73,27 +59,16 @@ export async function generateMetadata({
 
 function LandingPageBody() {
   return (
-    <div className="ms-landing min-h-screen bg-[#F8FAFC]">
+    <div className="ms-landing min-h-screen bg-[#e6e2db]">
       <main className="min-h-screen relative">
         <div className="relative z-10">
           <LandingEmbedBreakout />
           <LandingHashScroll />
           <GlassmorphismNav />
           <HeroSection variant="services" />
-          <HeroMarquee
-            items={LANDING_SERVICE_MARQUEE_ITEMS}
-            ariaLabel="Insights — performance, trésorerie et valeur"
-          />
-          <LandingHomeRail>
-            <LandingHomeObjectifSection />
-            <LandingServicesPairSection />
-            <LandingHomeApprocheSection />
-            <LandingHomeCloseSection />
-            <LandingBlogTeaserSection />
-            <PostFeaturesSection />
-          </LandingHomeRail>
+          <LandingProposSection />
+          <LandingPortalStage />
           <DemoBookingSection />
-          <EmailSubscriptionSection />
           <Footer />
         </div>
       </main>

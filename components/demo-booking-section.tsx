@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import Link from "next/link"
 import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -13,29 +14,31 @@ const FORMSPREE_DEMO = "https://formspree.io/f/xzdapzyv"
 const STEPS = [
   {
     n: "01",
-    title: "Envoyez votre demande",
-    body: "Indiquez vos coordonnées et, si vous le souhaitez, un court message dans le formulaire.",
+    title: "Déposez votre candidature",
+    body: "Indiquez vos coordonnées et, si vous le souhaitez, ce que vous faites.",
   },
   {
     n: "02",
-    title: "Réponse rapide",
-    body: "Notre équipe vous recontacte dans les plus brefs délais pour convenir d’un créneau.",
+    title: "Sélection",
+    body: "Les places sont lues une à une. Une candidature ne confirme pas une adhésion.",
   },
   {
     n: "03",
-    title: "Rendez-vous sur mesure",
-    body: "Échangez avec notre équipe lors d’une session adaptée à votre contexte.",
+    title: "Première génération",
+    body: "Les 100 places de membres fondateurs sont prévues pour le lancement. Elles ne représentent pas 100 membres déjà inscrits.",
   },
 ] as const
 
 const NOTES = [
-  { title: "30 minutes", sub: "Échange personnalisé" },
-  { title: "Expert dédié", sub: "Accompagnement personnalisé" },
-  { title: "Sans engagement", sub: "Découvrez sans pression" },
+  { title: "Statut à vie", sub: "Membre fondateur" },
+  { title: "Accès prioritaire", sub: "Au club" },
+  { title: "Tarif préférentiel", sub: "Sans prix annoncé" },
+  { title: "Espace fondateurs", sub: "Réservé aux premiers membres" },
+  { title: "Culture du club", sub: "Contribuer à son évolution" },
 ] as const
 
 const fieldClass =
-  "h-12 border-[#2A2F3A]/15 bg-white shadow-none focus-visible:border-[#E0742D]/80 focus-visible:ring-[#E0742D]/25"
+  "h-12 border-[#1c1916]/12 bg-[#f7f4ee] text-[#1c1916] shadow-none placeholder:text-[#1c1916]/35 focus-visible:border-[#E0742D]/80 focus-visible:ring-[#E0742D]/25"
 
 export function DemoBookingSection() {
   const [formData, setFormData] = useState({
@@ -60,7 +63,7 @@ export function DemoBookingSection() {
         },
         body: JSON.stringify({
           ...formData,
-          _subject: "Demande de rendez-vous — Modelisys",
+          _subject: "Candidature membre fondateur — Modelisys",
         }),
       })
 
@@ -92,36 +95,36 @@ export function DemoBookingSection() {
   }
 
   return (
-    <section id="demo" className="relative z-10 scroll-mt-24 bg-[#F0F4F8] py-20 sm:py-28">
-      <div className="mx-auto max-w-[1920px] px-5 sm:px-10 lg:px-12 xl:px-16 2xl:px-20">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">
-          Prendre rendez-vous
-        </p>
-        <h2 className="mt-5 max-w-4xl text-[1.85rem] font-semibold leading-[1.15] tracking-tight text-[#2A2F3A] sm:text-[2.35rem] sm:leading-[1.12]">
-          Planifiez un échange avec notre équipe
+    <section id="demo" className="scroll-mt-28 grid bg-[#0c0e12] text-[#F4EFE6] lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
+      <div className="px-6 py-20 sm:px-12 lg:px-16 lg:py-28">
+        <p className="text-[11px] tracking-[0.32em] text-[#E0742D] uppercase">Candidature</p>
+        <h2 className="mt-5 max-w-xl text-[clamp(2.6rem,4.6vw,4.2rem)] leading-[0.94] font-light tracking-[-0.05em]">
+          La première génération.
         </h2>
-        <p className="mt-6 max-w-2xl text-[15px] leading-[1.75] text-[#5C5F66] sm:text-base">
-          Discutons de vos enjeux et découvrons ensemble comment Modelisys peut vous aider à piloter votre
-          performance financière et augmenter la valeur de votre entreprise.
+        <p className="mt-6 max-w-md text-[15px] leading-[1.75] text-[#E6D6C3]/70">
+          Cent places sont prévues pour le lancement. Elles ne représentent pas cent membres déjà inscrits. Le
+          journal et l’adhésion se distinguent sur la page des tarifs. Le montant se confirme à la sélection.
         </p>
+        <Link href="/tarifs" className="mt-8 inline-flex items-center gap-2 text-sm text-[#E0742D]">
+          Voir les deux accès
+          <ArrowRight className="h-4 w-4" />
+        </Link>
 
-        <div className="mt-14 grid grid-cols-1 gap-14 lg:mt-16 lg:grid-cols-[minmax(16rem,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
-          <div>
-            <ol className="border-t border-[#2A2F3A]/15">
+        <ol className="mt-14 border-t border-white/10">
               {STEPS.map((step) => (
-                <li key={step.n} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4 border-b border-[#2A2F3A]/15 py-5">
-                  <span className="pt-1 text-[11px] font-medium tracking-[0.18em] text-[#E0742D]">{step.n}</span>
+                <li key={step.n} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4 border-b border-white/10 py-5">
+                  <span className="pt-1 text-[11px] tracking-[0.18em] text-[#E0742D]">{step.n}</span>
                   <div>
-                    <h3 className="text-base font-semibold text-[#2A2F3A]">{step.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-[#5C5F66]">{step.body}</p>
+                    <h3 className="text-base font-light tracking-[-0.02em] text-[#F4EFE6]">{step.title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-[#E6D6C3]/65">{step.body}</p>
                   </div>
                 </li>
               ))}
             </ol>
             <ul className="mt-8 space-y-3">
               {NOTES.map((note) => (
-                <li key={note.title} className="text-sm text-[#5C5F66]">
-                  <span className="font-medium text-[#2A2F3A]">{note.title}</span>
+                <li key={note.title} className="text-sm text-[#E6D6C3]/65">
+                  <span className="text-[#F4EFE6]">{note.title}</span>
                   <span className="mx-2 text-[#E0742D]">·</span>
                   {note.sub}
                 </li>
@@ -129,20 +132,19 @@ export function DemoBookingSection() {
             </ul>
           </div>
 
-          <div className="border-t border-[#2A2F3A]/15 pt-8">
-            <h3 className="text-xl font-semibold tracking-tight text-[#2A2F3A]">Demande de rendez-vous</h3>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#5C5F66] sm:text-[15px]">
-              Laissez-nous vos informations : notre équipe vous contactera dans les plus brefs délais pour
-              planifier votre rendez-vous.
+          <div className="bg-[#f7f4ee] px-6 py-16 text-[#1c1916] sm:px-10 lg:px-14 lg:py-28">
+            <h3 className="text-xl font-light tracking-[-0.03em] text-[#1c1916]">Candidature</h3>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#1c1916]/62 sm:text-[15px]">
+              Aucun montant n’est demandé ici. Une candidature ne confirme pas une place.
             </p>
 
             {isSubmitted ? (
               <div className="mt-10 flex items-start gap-4">
                 <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#E0742D]" />
                 <div>
-                  <p className="font-medium text-[#2A2F3A]">Demande bien reçue</p>
-                  <p className="mt-1 max-w-md text-sm leading-relaxed text-[#5C5F66]">
-                    Merci ! Nous vous recontactons très bientôt pour convenir d’un créneau qui vous convient.
+                  <p className="text-[#1c1916]">Candidature bien reçue</p>
+                  <p className="mt-1 max-w-md text-sm leading-relaxed text-[#1c1916]/62">
+                    Merci. Ceci ne confirme pas une place de membre fondateur.
                   </p>
                 </div>
               </div>
@@ -150,7 +152,7 @@ export function DemoBookingSection() {
               <form onSubmit={handleSubmit} className="mt-8 space-y-6">
                 <div className="grid gap-6 sm:grid-cols-2">
                   <div className="space-y-2">
-                    <Label htmlFor="demo-name" className="text-[#2A2F3A]">
+                    <Label htmlFor="demo-name" className="text-[#1c1916]/80">
                       Nom complet <span className="text-[#E0742D]">*</span>
                     </Label>
                     <Input
@@ -166,7 +168,7 @@ export function DemoBookingSection() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="demo-email" className="text-[#2A2F3A]">
+                    <Label htmlFor="demo-email" className="text-[#1c1916]/80">
                       Courriel <span className="text-[#E0742D]">*</span>
                     </Label>
                     <Input
@@ -185,8 +187,8 @@ export function DemoBookingSection() {
 
                 <div className="grid gap-6 sm:grid-cols-2">
                   <div className="space-y-2">
-                    <Label htmlFor="demo-company" className="text-[#2A2F3A]">
-                      Entreprise
+                    <Label htmlFor="demo-company" className="text-[#1c1916]/80">
+                      Ville
                     </Label>
                     <Input
                       id="demo-company"
@@ -196,11 +198,11 @@ export function DemoBookingSection() {
                       value={formData.company}
                       onChange={handleChange}
                       className={fieldClass}
-                      placeholder="Nom de l’organisation"
+                      placeholder="Votre ville"
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="demo-phone" className="text-[#2A2F3A]">
+                    <Label htmlFor="demo-phone" className="text-[#1c1916]/80">
                       Téléphone
                     </Label>
                     <Input
@@ -211,14 +213,14 @@ export function DemoBookingSection() {
                       value={formData.phone}
                       onChange={handleChange}
                       className={fieldClass}
-                      placeholder="+1 (450) 822-2436"
+                      placeholder="Optionnel"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="demo-message" className="text-[#2A2F3A]">
-                    Message <span className="text-slate-400">(facultatif)</span>
+                  <Label htmlFor="demo-message" className="text-[#1c1916]/80">
+                    Message <span className="text-[#1c1916]/40">(facultatif)</span>
                   </Label>
                   <Textarea
                     id="demo-message"
@@ -226,8 +228,8 @@ export function DemoBookingSection() {
                     rows={6}
                     value={formData.message}
                     onChange={handleChange}
-                    className={cn("resize-none", fieldClass)}
-                    placeholder="Contexte, besoins ou disponibilités…"
+                    className={cn(fieldClass, "h-auto min-h-36 resize-none")}
+                    placeholder="Ce que vous faites, et pourquoi le club vous intéresse."
                   />
                 </div>
 
@@ -235,23 +237,20 @@ export function DemoBookingSection() {
                   type="submit"
                   disabled={isSubmitting}
                   className={cn(
-                    "group h-auto w-fit rounded-full bg-[#222732] px-5 py-2.5 text-sm font-normal text-[#E6D6C3] shadow-none transition-colors duration-200 hover:bg-[#E6D6C3] hover:text-[#222732]",
+                    "group h-auto w-fit rounded-full bg-[#E0742D] px-5 py-2.5 text-sm font-medium text-[#1a120c] shadow-none transition-colors duration-200 hover:bg-[#f0a06a]",
                     isSubmitting && "cursor-not-allowed opacity-50",
                   )}
                 >
                   <ArrowRight className="mr-2 h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-                  {isSubmitting ? "Envoi en cours..." : "Envoyer ma demande"}
+                  {isSubmitting ? "Envoi en cours..." : "Rejoindre la liste des fondateurs"}
                 </Button>
 
-                <p className="max-w-xl text-xs leading-relaxed text-[#5C5F66]">
-                  En envoyant ce formulaire, vous acceptez que nous utilisions ces informations pour vous
-                  recontacter au sujet d’un rendez-vous.
+                <p className="max-w-xl text-xs leading-relaxed text-[#1c1916]/55">
+                  En envoyant ce formulaire, vous demandez à être considéré pour la liste des fondateurs. Cela ne confirme pas une place.
                 </p>
               </form>
             )}
           </div>
-        </div>
-      </div>
     </section>
   )
 }

@@ -4,21 +4,14 @@ import { useEffect, useRef, useState } from "react"
 import { APPROCHE_SCROLL_TARGET_ID, APPROCHE_SECTION_ID } from "@/lib/approche-navigation"
 
 const STEPS = [
-  {
-    index: "01",
-    title: "Comprendre",
-    body: "Nous analysons vos états financiers, vos fichiers, vos divisions et vos processus afin de comprendre votre réalité d’affaires.",
-  },
-  {
-    index: "02",
-    title: "Planifier",
-    body: "Nous établissons des projections, évaluons différents scénarios et définissons les priorités financières avec la direction.",
-  },
-  {
-    index: "03",
-    title: "Exécuter",
-    body: "Nous assurons un suivi périodique des résultats, mesurons les écarts et adaptons les recommandations à l’évolution de votre entreprise.",
-  },
+  { index: "01", title: "Instrument", body: "ES." },
+  { index: "02", title: "Position", body: "Short." },
+  { index: "03", title: "Thèse", body: "Retour dans une zone de déséquilibre baissière." },
+  { index: "04", title: "Entrée", body: "Après confirmation du rejet." },
+  { index: "05", title: "Invalidation", body: "Au-dessus de la zone analysée." },
+  { index: "06", title: "Risque", body: "Défini avant l’entrée." },
+  { index: "07", title: "Gestion", body: "Suivi de la réaction du prix." },
+  { index: "08", title: "Revue", body: "Analyse de l’exécution et des erreurs éventuelles." },
 ] as const
 
 export function LandingHomeApprocheSection() {
@@ -53,11 +46,14 @@ export function LandingHomeApprocheSection() {
           }`}
         >
           <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-slate-500">
-            L&apos;approche Modelisys
+            Sur le desk
           </p>
           <h2 className="mt-6 max-w-3xl text-[1.85rem] font-semibold leading-[1.15] tracking-tight text-[#2A2F3A] sm:text-[2.35rem] sm:leading-[1.12] xl:text-[2.55rem]">
-            Une approche structurée, adaptée à votre entreprise.
+            Le processus avant le résultat.
           </h2>
+          <p className="mt-6 max-w-2xl text-[15px] leading-[1.75] text-[#5C5F66] sm:text-base">
+            Voici comment un membre peut présenter une transaction : la thèse, le risque et la revue, avant le résultat.
+          </p>
 
           <ol className="mt-12 border-t border-[#2A2F3A]/10 sm:mt-14">
             {STEPS.map((step) => (
@@ -74,9 +70,8 @@ export function LandingHomeApprocheSection() {
             ))}
           </ol>
 
-          <p className="mt-10 max-w-2xl border-l-2 border-[#E0742D] pl-5 text-[15px] leading-[1.75] text-[#2A2F3A] sm:text-base">
-            Les solutions Excel peuvent être intégrées à cette démarche ou réalisées indépendamment,
-            selon vos besoins.
+          <p className="mt-10 max-w-2xl text-sm leading-relaxed text-[#5C5F66]">
+            Exemple illustratif du format de partage. Il ne s’agit pas d’un signal de trading ni d’une recommandation d’investissement.
           </p>
         </div>
       </div>
