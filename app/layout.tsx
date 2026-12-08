@@ -1,23 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Outfit } from "next/font/google";
-import { LanguageProvider, SkipLink } from "@/components/language";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
+import { Geist } from "next/font/google";
 import { copy } from "@/lib/copy";
+import { brand } from "@/lib/site";
 import "./globals.css";
 
-const serif = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-
-const sans = Outfit({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-outfit",
+const geist = Geist({
+  subsets: ["latin", "latin-ext"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-geist",
   display: "swap",
 });
 
@@ -26,23 +16,26 @@ const french = copy.fr;
 export const metadata: Metadata = {
   title: {
     default: french.meta.homeTitle,
-    template: "%s — MONEY",
+    template: `%s — ${brand}`,
   },
   description: french.meta.description,
-  applicationName: "MONEY",
+  applicationName: brand,
   keywords: [
-    "MONEY",
-    "club de trading privé",
+    brand,
+    "club privé",
     "traders",
-    "marchés",
-    "réseau",
+    "finance personnelle",
+    "fiscalité",
+    "finance corporative",
+    "immobilier",
+    "Montréal",
   ],
   openGraph: {
     title: french.meta.homeTitle,
     description: french.meta.description,
     type: "website",
     locale: "fr_CA",
-    siteName: "MONEY",
+    siteName: brand,
   },
   twitter: {
     card: "summary_large_image",
@@ -56,7 +49,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#111111",
+  themeColor: "#0d0d0d",
   colorScheme: "light",
 };
 
@@ -66,19 +59,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="fr"
-      data-scroll-behavior="smooth"
-      className={`${serif.variable} ${sans.variable} h-full antialiased`}
-    >
-      <body className="min-h-full bg-ivory text-ink">
-        <LanguageProvider>
-          <SkipLink />
-          <SiteHeader />
-          <main id="content">{children}</main>
-          <SiteFooter />
-        </LanguageProvider>
-      </body>
+    <html lang="fr" data-scroll-behavior="smooth" className={`${geist.variable} h-full antialiased`}>
+      <body className="min-h-full bg-ivory text-ink">{children}</body>
     </html>
   );
 }

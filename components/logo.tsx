@@ -1,45 +1,20 @@
 import { brand } from "@/lib/site";
 
-export function Logo({
-  tone = "light",
-  word = true,
-}: {
-  tone?: "light" | "dark";
-  word?: boolean;
-}) {
-  const color = tone === "light" ? "#FFFFFF" : "#111111";
-
+export function Mark({ className = "h-7 w-7" }: { className?: string }) {
   return (
-    <span className="inline-flex items-center gap-2.5">
-      <svg
-        width="22"
-        height="22"
-        viewBox="0 0 22 22"
-        aria-hidden="true"
-        className="shrink-0"
-      >
-        <rect
-          x="0.75"
-          y="0.75"
-          width="20.5"
-          height="20.5"
-          fill="none"
-          stroke="#2F6BFF"
-          strokeWidth="1"
-        />
-        <path
-          fill="#2F6BFF"
-          d="M5.4 16.2V5.8h1.85l3.75 7.15L14.75 5.8H16.6v10.4h-1.55V8.55l-3.35 6.15h-.9L7 8.55v7.65H5.4Z"
-        />
-      </svg>
-      {word ? (
-        <span
-          className="text-lg font-semibold tracking-tight md:text-xl"
-          style={{ color }}
-        >
-          {brand}
-        </span>
-      ) : null}
+    <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
+      <rect x="0.75" y="0.75" width="30.5" height="30.5" fill="none" stroke="currentColor" strokeWidth="1" />
+      <circle cx="16" cy="16" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.2" />
+    </svg>
+  );
+}
+
+export function Logo({ className = "" }: { className?: string }) {
+  return (
+    <span
+      className={`inline-flex items-baseline text-[12px] leading-none font-medium tracking-[0.18em] uppercase sm:text-[13px] lg:text-[14px] ${className}`}
+    >
+      {brand}
     </span>
   );
 }
