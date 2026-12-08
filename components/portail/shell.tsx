@@ -3,6 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { logoutAction } from "@/lib/auth-actions";
+import { memberHref } from "@/lib/mentor";
+import { PortalProvider, usePortal } from "@/components/portail/portal-context";
+import { ReadingBar } from "@/components/portail/reading-bar";
 import "@/app/portail-cockpit.css";
 
 const links = [
@@ -12,10 +15,20 @@ const links = [
   { href: "/portail/strategie", label: "Stratégie" },
   { href: "/portail/risque", label: "Risque" },
   { href: "/portail/rapports", label: "Rapports" },
+  { href: "/portail/mentor", label: "Mentor" },
 ];
 
 export function PortailShell({ email, children }: { email: string; children: React.ReactNode }) {
+  return (
+    <PortalProvider email={email}>
+      <ShellFrame>{children}</ShellFrame>
+    </PortalProvider>
+  );
+}
+
+function ShellFrame({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const { email, subject } = usePortal();
 
   return (
     <div className="cockpit">
@@ -31,7 +44,7 @@ export function PortailShell({ email, children }: { email: string; children: Rea
               return (
                 <Link
                   key={link.href}
-                  href={link.href}
+                  href={memberHref(link.href, subject)}
                   aria-current={active ? "page" : undefined}
                   className={`shrink-0 px-2.5 py-2 text-[15px] transition-colors duration-200 xl:px-3 ${
                     active
@@ -57,6 +70,7 @@ export function PortailShell({ email, children }: { email: string; children: Rea
           </div>
         </div>
       </header>
+      <ReadingBar />
       <main className="min-h-[calc(100vh-4.5rem)] overflow-x-clip px-6 py-8 sm:px-10 lg:px-14 lg:py-12 xl:px-20">{children}</main>
     </div>
   );

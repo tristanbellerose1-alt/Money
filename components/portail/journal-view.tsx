@@ -11,7 +11,7 @@ import type { Direction, JournalMode, Outcome, Trade, YesNo } from "@/lib/journa
 
 export function JournalView() {
   const router = useRouter();
-  const { trades, addTrade, updateTrade, removeTrade, hiddenCount, restoreHidden } = useTrades();
+  const { trades, addTrade, updateTrade, removeTrade, hiddenCount, restoreHidden, readonly, denied } = useTrades();
   const formRef = useRef<HTMLFormElement>(null);
   const openedTrade = useRef(false);
   const [mode, setMode] = useState<BookFilter>("backtest");
@@ -34,13 +34,13 @@ export function JournalView() {
     const day = params.get("date") ?? "";
     if (/^\d{4}-\d{2}-\d{2}$/.test(day)) setDayFilter((current) => (current === day ? current : day));
     const id = Number(params.get("trade"));
-    if (!id || openedTrade.current) return;
+    if (readonly || !id || openedTrade.current) return;
     const trade = trades.find((item) => item.id === id);
     if (!trade) return;
     openedTrade.current = true;
     setMode(trade.mode);
     void edit(trade);
-  }, [trades]);
+  }, [trades, readonly]);
 
   const rows = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -135,15 +135,21 @@ export function JournalView() {
       <header className="flex flex-wrap items-end justify-between gap-6">
         <div>
           <p className="text-[11px] tracking-[0.2em] text-[#E0742D] uppercase">Journal</p>
-          <h1 className="mt-3 text-3xl font-medium tracking-[-0.03em]">Saisir un trade</h1>
+          <h1 className="mt-3 text-3xl font-medium tracking-[-0.03em]">{readonly ? "Journal du membre" : "Saisir un trade"}</h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#C9B8A5]">
-            Les mêmes colonnes que le classeur : résultat, checklist SMT / IFVG / RSI, risque et psychologie.
-            Les trades ajoutés ou modifiés restent dans ce navigateur.
+            {readonly
+              ? "Lecture seule. Ce livre ne reprend pas les trades de démonstration, seulement ceux du compte lié."
+              : "Les mêmes colonnes que le classeur : résultat, checklist SMT / IFVG / RSI, risque et psychologie. Les trades ajoutés ou modifiés restent dans ce navigateur."}
           </p>
         </div>
         <ModeSwitch mode={mode} onChange={setMode} />
       </header>
 
+      {denied ? (
+        <p className="border-t border-[#E6D6C3]/15 pt-6 text-sm text-[#C9B8A5]">Ce compte n’est pas lié. Le journal reste fermé.</p>
+      ) : null}
+
+      {readonly ? null : (
       <form ref={formRef} onSubmit={submit} className="border-t border-[#E6D6C3]/15 pt-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-lg font-medium">{editing == null ? "Nouveau trade" : `Modifier le trade ${editing}`}</h2>
@@ -292,6 +298,7 @@ export function JournalView() {
           ) : null}
         </div>
       </form>
+      )}
 
       {dayFilter ? (
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E0742D]/45 pt-4">
@@ -301,7 +308,11 @@ export function JournalView() {
             className="text-[11px] tracking-[0.14em] text-[#E0742D] uppercase"
             onClick={() => {
               setDayFilter("");
-              router.replace("/portail/journal");
+              const next = new URLSearchParams(window.location.search);
+              next.delete("date");
+              next.delete("trade");
+              const query = next.toString();
+              router.replace(query ? `/portail/journal?${query}` : "/portail/journal");
             }}
           >
             Tout le journal
@@ -344,7 +355,7 @@ export function JournalView() {
         <table className="w-full min-w-[1100px] text-left text-sm">
           <thead className="text-[11px] tracking-[0.12em] text-[#C9B8A5] uppercase">
             <tr>
-              {["Date", "Heure", "Ticker", "Dir.", "Résultat", "R", "P&L", "RR prévu", "SMT", "IFVG", "RSI", "Émotion", ""].map((label) => (
+              {["Date", "Heure", "Ticker", "Dir.", "Résultat", "R", "P&L", "RR prévu", "SMT", "IFVG", "RSI", "Émotion", ...(readonly ? [] : [""])].map((label) => (
                 <th key={label || "actions"} className="px-3 py-3 font-medium">
                   {label}
                 </th>
@@ -366,14 +377,16 @@ export function JournalView() {
                 <td className="px-3 py-3">{trade.ifvg || "—"}</td>
                 <td className="px-3 py-3">{trade.rsi || "—"}</td>
                 <td className="px-3 py-3">{trade.emotion || "—"}</td>
-                <td className="px-3 py-3 text-right">
-                  <button type="button" className="text-[#E0742D]" onClick={() => edit(trade)}>
-                    Modifier
-                  </button>
-                  <button type="button" className="ml-3 text-[#C9B8A5]" onClick={() => remove(trade)}>
-                    Retirer
-                  </button>
-                </td>
+                {readonly ? null : (
+                  <td className="px-3 py-3 text-right">
+                    <button type="button" className="text-[#E0742D]" onClick={() => edit(trade)}>
+                      Modifier
+                    </button>
+                    <button type="button" className="ml-3 text-[#C9B8A5]" onClick={() => remove(trade)}>
+                      Retirer
+                    </button>
+                  </td>
+                )}
               </tr>
             ))}
           </tbody>

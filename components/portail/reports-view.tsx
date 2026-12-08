@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Dial } from "@/components/portail/charts";
+import { ReportNotes } from "@/components/portail/report-notes";
 import { ModeSwitch, type BookFilter } from "@/components/portail/mode-switch";
 import { useTrades } from "@/components/portail/use-trades";
 import { listPeriods, periodSlices, periodTrades, tradeRead, type ReportKind } from "@/lib/journal/reports";
@@ -260,10 +261,10 @@ export function ReportsView() {
           <section>
             <h2 className="text-[11px] tracking-[0.24em] text-[#C9B8A5] uppercase">Trades</h2>
             <div className="mt-4 overflow-x-auto">
-              <table className="w-full min-w-[52rem] text-left text-sm">
+              <table className="w-full min-w-[60rem] text-left text-sm">
                 <thead className="text-[11px] tracking-[0.06em] text-[#C9B8A5]/80 uppercase">
                   <tr>
-                    {["Date", "Heure", "Ticker", "Sens", "Résultat", "R", "RR prévu", "Stratégie", "Risque"].map((heading) => (
+                    {["Date", "Heure", "Ticker", "Sens", "Résultat", "R", "Stratégie", "Risque", "Émotions", "Erreurs"].map((heading) => (
                       <th key={heading} className="py-2 text-right font-medium first:text-left">
                         {heading}
                       </th>
@@ -294,11 +295,14 @@ export function ReportsView() {
                         <td className="py-2.5 text-right">{trade.direction}</td>
                         <td className="py-2.5 text-right">{trade.outcome}</td>
                         <td className={`py-2.5 text-right tabular-nums ${signedTone(trade.r)}`}>{rValue(trade.r, 1)}</td>
-                        <td className="py-2.5 text-right tabular-nums text-[#C9B8A5]">
-                          {trade.plannedRr ? trade.plannedRr.toFixed(2).replace(".", ",") : "—"}
-                        </td>
                         <td className={`py-2.5 text-right ${read.strategyOk ? "text-[#C9B8A5]" : "tone-loss"}`}>{read.strategy}</td>
                         <td className={`py-2.5 text-right ${read.riskOk ? "text-[#C9B8A5]" : "tone-loss"}`}>{read.risk}</td>
+                        <td className="py-2.5 text-right whitespace-nowrap">
+                          <LoggedPill value={trade.emotion} ok={emotionOk(trade.emotion)} />
+                        </td>
+                        <td className="py-2.5 text-right whitespace-nowrap">
+                          <LoggedPill value={trade.error} ok={errorOk(trade.error)} />
+                        </td>
                       </tr>
                     );
                   })}
@@ -313,6 +317,8 @@ export function ReportsView() {
           Ce livre n’a pas encore de trade sur une période à mesurer.
         </p>
       )}
+
+      <ReportNotes kind={kind} periodId={selected?.id ?? null} periodLabel={selected?.label ?? ""} />
     </div>
   );
 }
@@ -501,6 +507,24 @@ function TradeFocus({ trade }: { trade: Trade }) {
       ))}
     </dl>
   );
+}
+
+function emotionOk(value: string) {
+  const label = value.trim();
+  if (!label) return null;
+  return label === "Calme" || label === "Confiant";
+}
+
+function errorOk(value: string) {
+  const label = value.trim();
+  if (!label) return null;
+  return label === "Aucune";
+}
+
+function LoggedPill({ value, ok }: { value: string; ok: boolean | null }) {
+  const label = value.trim();
+  if (!label || ok == null) return <span className="text-[#C9B8A5]/55">—</span>;
+  return <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${ok ? "mark-gain" : "mark-loss"}`}>{label}</span>;
 }
 
 function formatDate(value: string) {

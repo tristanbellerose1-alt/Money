@@ -4,12 +4,15 @@ import { useEffect, useState, type ReactNode } from "react"
 import { cn } from "@/lib/utils"
 
 const SECTIONS = [
-  { id: "notre-objectif", label: "Objectif" },
-  { id: "ce-que-nous-faisons", label: "Services" },
-  { id: "approche-modelisys", label: "Approche" },
-  { id: "expertise", label: "Expertise" },
-  { id: "blog-vedette", label: "Blog" },
-  { id: "features", label: "Valeur" },
+  { id: "notre-objectif", label: "Le club" },
+  { id: "ambition", label: "Ambition" },
+  { id: "ce-que-nous-faisons", label: "Trading" },
+  { id: "reseau", label: "Le réseau" },
+  { id: "rencontres", label: "Rencontres" },
+  { id: "culture", label: "Culture" },
+  { id: "adhesion", label: "Adhésion" },
+  { id: "demo", label: "Fondateurs" },
+  { id: "features", label: "Les fondateurs" },
 ] as const
 
 function SectionLinks({

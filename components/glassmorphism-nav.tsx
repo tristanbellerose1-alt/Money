@@ -14,51 +14,37 @@ type NavItem =
   | { name: string; href?: string; children: NavChild[]; panel: NavPanel }
 
 const desktopNavItems: readonly NavItem[] = [
-  { name: "Notre objectif", href: "/#notre-objectif" },
   {
-    name: "Nos services",
+    name: "Le club",
+    href: "/#propos",
     children: [
-      {
-        name: "Accompagnement financier fractionnaire",
-        href: "/accompagnement-financier",
-        note: "Expertise financière auprès de la direction, sans directeur financier à temps plein.",
-      },
-      {
-        name: "Solutions Excel",
-        href: "/solutions-excel",
-        note: "Des outils de gestion conçus selon vos processus, vos données et les besoins de votre entreprise.",
-      },
+      { name: "Le propos", href: "/#propos", note: "Ce que le club est, et ce qu’il n’est pas." },
+      { name: "Le cercle", href: "/#cercle", note: "Revue chaque semaine, mentorat, rencontres au Québec." },
+      { name: "Les tarifs", href: "/tarifs", note: "Le journal seul, ou l’adhésion. Le montant se confirme à la sélection." },
     ],
     panel: {
-      text: "Un accompagnement financier et des solutions de gestion, pour relier vos données à des décisions concrètes.",
-      cta: "Prendre rendez-vous",
-      href: "/#demo",
+      text: "Un club privé, tenu par un CPA, CBV. On vient pour les marchés. On reste pour les personnes qui relisent le travail.",
+      cta: "Lire le propos",
+      href: "/#propos",
     },
   },
-  { name: "Notre approche", href: "/#approche-modelisys" },
   {
-    name: "Ressources",
-    href: "/ressources",
+    name: "Le métier",
+    href: "/journal",
     children: [
-      {
-        name: "Blog",
-        href: "/blog",
-        note: "Articles pour approfondir la valorisation, le reporting et les projections.",
-      },
-      {
-        name: "Quiz",
-        href: "/ressources",
-        note: "De courts quiz pour situer votre lecture.",
-      },
+      { name: "Aperçu", href: "/#portail", note: "Tableau, exécution, journal et risque, sur la page d’accueil." },
+      { name: "Le portail", href: "/journal", note: "Tableau, exécution, journal, stratégie, risque, rapports, mentor." },
     ],
     panel: {
-      text: "Des articles pour structurer vos analyses, et de courts quiz pour situer votre lecture.",
-      cta: "Commencer un quiz",
-      href: "/ressources",
+      text: "Le portail tient le métier : préparer la séance, noter le trade, mesurer, se faire relire.",
+      cta: "Lire le portail",
+      href: "/journal",
     },
   },
-  { name: "À propos", href: "/a-propos" },
-  { name: "Tarification", href: "/tarification" },
+  {
+    name: "Tarifs",
+    href: "/tarifs",
+  },
 ]
 
 const mobileNavItems = desktopNavItems.flatMap((item) =>
@@ -95,7 +81,7 @@ function DesktopMenuPanel({
   onNavigate: () => void
 }) {
   return (
-    <div className="relative overflow-hidden border-b border-[#E6D6C3]/15 bg-[#161A22]">
+    <div className="relative overflow-hidden rounded-b-2xl border border-white/10 border-t-0 bg-[#10141c]">
       <div className="relative z-10 mx-auto grid w-full max-w-[1920px] md:grid-cols-[minmax(0,1fr)_minmax(22rem,32rem)]">
         <div className="flex flex-col justify-center px-5 py-7 sm:px-10 lg:px-16 lg:py-9 xl:px-20">
           {item.children.map((sub, index) => (
@@ -217,9 +203,9 @@ export function GlassmorphismNav() {
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          isVisible ? "translate-y-0 opacity-100" : "-translate-y-20 md:-translate-y-24 opacity-0"
-        } ${hasLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
+        className={`fixed top-3 right-3 left-3 z-50 transition-all duration-500 sm:top-4 sm:right-4 sm:left-4 ${
+          isVisible || isOpen || openMenu ? "translate-y-0 opacity-100" : "-translate-y-24 opacity-0"
+        } ${hasLoaded ? "" : "opacity-0 translate-y-4"}`}
         style={{
           transition: hasLoaded ? "all 0.5s ease-out" : "opacity 0.8s ease-out, transform 0.8s ease-out",
         }}
@@ -232,38 +218,35 @@ export function GlassmorphismNav() {
           }}
         >
           <div
-            className={`border-b px-5 sm:px-10 lg:px-16 xl:px-20 py-3 md:py-3.5 transition-colors duration-300 ${
-              openMenu
-                ? "border-transparent bg-[#222732]"
-                : "border-white/10 bg-[#222732]/95 backdrop-blur-md"
-            } ${scrolled && !openMenu ? "shadow-lg" : ""}`}
+            className={`px-4 py-3 transition-all duration-300 sm:px-6 lg:px-8 ${
+              scrolled || openMenu
+                ? `border border-white/10 bg-[#10141c]/95 shadow-[0_18px_40px_rgba(0,0,0,0.35)] backdrop-blur-md ${
+                    openMenu ? "rounded-t-2xl border-b-0" : "rounded-2xl"
+                  }`
+                : ""
+            }`}
           >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-6 md:gap-8">
+            <div className="flex items-center justify-between gap-4">
+              <div className="flex min-w-0 items-center gap-5 lg:gap-7">
                 <Link
                   href="/"
-                  className="flex items-center cursor-pointer"
+                  className="shrink-0 text-[15px] font-medium tracking-[-0.04em] text-white"
                   onClick={(e) => {
                     if (typeof window === "undefined") return
                     if (window.location.pathname !== "/") return
                     e.preventDefault()
                     window.scrollTo({ top: 0, behavior: "smooth" })
+                    setIsOpen(false)
+                    setOpenMenu(null)
                   }}
                 >
-                  <span className="text-lg md:text-xl font-semibold tracking-tight text-[#E6D6C3]">
-                    modelisys<span className="text-[#E0742D]">.</span>
-                  </span>
+                  modelisys<span className="text-[#E0742D]">.</span>
                 </Link>
 
-                <span
-                  className="hidden md:block h-5 w-px shrink-0 bg-[#E6D6C3]/25"
-                  aria-hidden
-                />
-
-                <div className="hidden md:flex items-center space-x-1">
+                <div className="hidden items-center lg:flex">
                   {desktopNavItems.map((item) => {
                     const itemClass =
-                      "px-2.5 py-2 text-[15px] text-[#C9B8A5]/90 transition-colors duration-200 hover:text-[#E6D6C3] xl:px-3"
+                      "px-2.5 py-2 text-[13px] whitespace-nowrap text-white/58 transition-colors duration-200 hover:text-white"
                     const triggerClass = `inline-flex items-center gap-1.5 ${itemClass} ${
                       openMenu === item.name ? "text-[#E6D6C3] underline decoration-[#E6D6C3] underline-offset-8" : ""
                     }`
@@ -318,11 +301,11 @@ export function GlassmorphismNav() {
                 </div>
               </div>
 
-              <div className="hidden md:flex items-center gap-3">
+              <div className="hidden items-center gap-2 lg:flex">
                 <Link
                   href="/login"
                   onMouseEnter={() => setOpenMenu(null)}
-                  className="inline-flex items-center rounded-full bg-[#E0742D] px-5 py-2.5 text-sm font-medium text-[#161A22] transition hover:bg-[#c96324] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E0742D]"
+                  className="px-2.5 py-2 text-[13px] text-white/58 transition-colors duration-200 hover:text-white"
                 >
                   Connexion
                 </Link>
@@ -330,10 +313,12 @@ export function GlassmorphismNav() {
                   href="/#demo"
                   onMouseEnter={() => setOpenMenu(null)}
                   onClick={(e) => goToLandingSection(e, "/#demo")}
-                  className="group inline-flex items-center gap-2 rounded-full border border-[#E6D6C3]/75 px-5 py-2.5 text-sm text-[#E6D6C3] transition hover:border-[#E6D6C3] hover:bg-[#E6D6C3] hover:text-[#222732] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6D6C3]/60"
+                  className="group inline-flex items-center gap-2 rounded-full bg-[#E0742D] py-2 pr-2 pl-4 text-[13px] font-medium text-[#1a120c] transition hover:bg-[#f0a06a]"
                 >
-                  <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
-                  Prendre rendez-vous
+                  Candidater
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#1a120c]/10">
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </span>
                 </Link>
               </div>
 
@@ -342,7 +327,7 @@ export function GlassmorphismNav() {
                 onClick={() => setIsOpen(!isOpen)}
                 aria-expanded={isOpen}
                 aria-label={isOpen ? "Fermer le menu" : "Ouvrir le menu"}
-                className="flex md:hidden h-11 w-11 items-center justify-center text-white"
+                className="flex h-11 w-11 items-center justify-center text-white lg:hidden"
               >
                 <div className="relative w-6 h-6">
                   <Menu
@@ -365,7 +350,7 @@ export function GlassmorphismNav() {
             "children" in item && openMenu === item.name ? (
               <div
                 key={item.name}
-                className="absolute inset-x-0 top-full z-50 hidden animate-in fade-in-0 slide-in-from-top-1 shadow-[0_28px_48px_-24px_rgba(0,0,0,0.55)] duration-200 md:block"
+                className="absolute inset-x-0 top-full z-50 hidden animate-in fade-in-0 slide-in-from-top-1 shadow-[0_28px_48px_-24px_rgba(0,0,0,0.55)] duration-200 lg:block"
               >
                 <DesktopMenuPanel item={item} onNavigate={() => setOpenMenu(null)} />
               </div>
@@ -373,34 +358,19 @@ export function GlassmorphismNav() {
           )}
         </div>
 
-        <div className="relative z-40 md:hidden">
-          {isOpen && (
-            <div
-              className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm transition-opacity duration-300"
-              onClick={() => setIsOpen(false)}
-              aria-hidden
-            />
-          )}
-
-          <div
-            className={`relative z-50 mt-0 w-full px-5 sm:px-10 lg:px-16 xl:px-20 transition-all duration-500 ease-out transform-gpu ${
-              isOpen ? "translate-y-0 scale-100 opacity-100" : "hidden"
-            }`}
-            aria-hidden={!isOpen}
-          >
-            <div className="bg-[#2A2F3A]/92 backdrop-blur-md border border-white/10 rounded-lg p-4 shadow-xl">
-              <div className="flex flex-col space-y-1">
+        <div className="lg:hidden">
+          <div className={`mt-2 ${isOpen ? "block" : "hidden"}`} aria-hidden={!isOpen}>
+            <div className="max-h-[calc(100svh-5.5rem)] overflow-y-auto rounded-2xl border border-white/10 bg-[#10141c] px-6 py-6 shadow-[0_28px_60px_rgba(0,0,0,0.45)]">
+              <div className="flex flex-col">
                 {mobileNavItems.map((item, index) =>
                   item.href ? (
                     <Link
-                      key={`${item.href}-${item.name}`}
+                      key={`${item.href}-${item.name}-${index}`}
                       href={item.href}
-                      className={`text-[#C9B8A5]/90 hover:text-[#E6D6C3] hover:bg-white/5 rounded-md py-3 text-left transition-colors duration-200 font-medium cursor-pointer ${
-                        item.indent ? "pl-8 text-sm text-[#C9B8A5]/80" : "px-3"
-                      } ${isOpen ? "animate-mobile-menu-item" : ""}`}
-                      style={{
-                        animationDelay: isOpen ? `${index * 80 + 100}ms` : "0ms",
-                      }}
+                      className={`club-rise border-b border-white/10 py-3.5 text-left text-[#E6D6C3] transition-colors duration-200 hover:text-white ${
+                        item.indent ? "pl-4 text-[15px] text-[#C9B8A5]/80" : "text-[1.65rem] font-light tracking-[-0.03em]"
+                      }`}
+                      style={{ animationDelay: `${index * 45}ms` }}
                       onClick={(e) => {
                         goToLandingSection(e, item.href!)
                         setIsOpen(false)
@@ -411,46 +381,35 @@ export function GlassmorphismNav() {
                   ) : (
                     <p
                       key={item.name}
-                      className={`px-3 py-3 text-left font-medium text-[#E6D6C3] ${
-                        isOpen ? "animate-mobile-menu-item" : ""
-                      }`}
-                      style={{
-                        animationDelay: isOpen ? `${index * 80 + 100}ms` : "0ms",
-                      }}
+                      className="club-rise border-b border-white/10 py-3.5 text-[1.65rem] font-light tracking-[-0.03em] text-[#E6D6C3]"
+                      style={{ animationDelay: `${index * 45}ms` }}
                     >
                       {item.name}
                     </p>
                   ),
                 )}
-                <div className="h-px bg-white/10 my-2" />
-                <Link
-                  href="/login"
-                  className={`flex cursor-pointer items-center rounded-md bg-[#E0742D] px-6 py-3 font-semibold text-[#161A22] transition-colors duration-200 hover:bg-[#c96324] ${
-                    isOpen ? "animate-mobile-menu-item" : ""
-                  }`}
-                  style={{
-                    animationDelay: isOpen ? `${mobileNavItems.length * 80 + 100}ms` : "0ms",
-                  }}
-                  onClick={() => setIsOpen(false)}
-                >
-                  Connexion
-                </Link>
-                <Link
-                  href="/#demo"
-                  className={`group relative flex cursor-pointer items-center rounded-md border border-white/10 bg-white/[0.04] px-6 py-3 font-semibold text-slate-200 transition-colors duration-200 hover:bg-white/[0.07] hover:text-slate-100 ${
-                    isOpen ? "animate-mobile-menu-item" : ""
-                  }`}
-                  style={{
-                    animationDelay: isOpen ? `${(mobileNavItems.length + 1) * 80 + 100}ms` : "0ms",
-                  }}
-                  onClick={(e) => {
-                    goToLandingSection(e, "/#demo")
-                    setIsOpen(false)
-                  }}
-                >
-                  <span className="mr-2 text-xs font-semibold tracking-wide">PRENDRE RENDEZ-VOUS</span>
-                  <ArrowRight className="w-4 h-4 text-[#E0742D] transition-transform duration-300 group-hover:translate-x-0.5" />
-                </Link>
+                <div className="mt-6 flex flex-col gap-3">
+                  <Link
+                    href="/login"
+                    className="py-2 text-sm text-[#C9B8A5] transition-colors duration-200 hover:text-[#E6D6C3]"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    Connexion
+                  </Link>
+                  <Link
+                    href="/#demo"
+                    className="group inline-flex w-fit items-center gap-3 rounded-full bg-[#E0742D] py-2.5 pr-2 pl-5 text-sm font-medium text-[#1a120c] transition hover:bg-[#f0a06a]"
+                    onClick={(e) => {
+                      goToLandingSection(e, "/#demo")
+                      setIsOpen(false)
+                    }}
+                  >
+                    Candidater
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1a120c]/10">
+                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                    </span>
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

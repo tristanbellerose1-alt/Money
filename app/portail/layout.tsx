@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { PortailShell } from "@/components/portail/shell";
 import { getSession } from "@/lib/auth";
@@ -14,5 +15,9 @@ export default async function PortailLayout({ children }: { children: React.Reac
   const session = await getSession();
   if (!session) redirect("/login");
 
-  return <PortailShell email={session.email}>{children}</PortailShell>;
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#161A22]" />}>
+      <PortailShell email={session.email}>{children}</PortailShell>
+    </Suspense>
+  );
 }
