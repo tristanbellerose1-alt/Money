@@ -223,10 +223,10 @@ export function Dashboard() {
         <div className="xl:pr-12">
           {recent.length ? (
             <div className="rail overflow-x-auto pb-4">
-              <table className="w-full min-w-[1080px] text-left text-sm">
+              <table className="w-full min-w-[640px] text-left text-sm">
                 <thead className="text-[11px] tracking-[0.06em] text-[#C9B8A5]/80 uppercase">
                   <tr>
-                    {["Date", "Heure", "Mois", "Jour", "Ticker", "Sens", "Résultat", "R", "Stratégie", "Risque", "Émotion", "Erreur"].map((heading) => (
+                    {["Date", "Heure", "Mois", "Jour", "Ticker", "Sens", "Résultat", "R"].map((heading) => (
                       <th key={heading} className="pb-2 text-right font-medium first:text-left">
                         {heading}
                       </th>
@@ -235,7 +235,6 @@ export function Dashboard() {
                 </thead>
                 <tbody>
                   {recent.map((trade) => {
-                    const mark = tradeMark(trade);
                     const selected = selectedTrade?.id === trade.id;
                     return (
                       <tr
@@ -262,18 +261,6 @@ export function Dashboard() {
                         </td>
                         <td className={`py-2.5 text-right font-medium tabular-nums ${signedTone(trade.r)}`}>
                           {rValue(trade.r, 1)}
-                        </td>
-                        <td className="py-2.5 text-right whitespace-nowrap">
-                          <PlanCell ok={mark.strategyOk} label={mark.strategy} />
-                        </td>
-                        <td className="py-2.5 text-right whitespace-nowrap">
-                          <PlanCell ok={mark.riskOk} label={mark.risk} />
-                        </td>
-                        <td className="py-2.5 text-right whitespace-nowrap">
-                          <LoggedCell value={mark.emotion} ok={mark.emotionOk} />
-                        </td>
-                        <td className="py-2.5 text-right whitespace-nowrap">
-                          <LoggedCell value={mark.error} ok={mark.errorOk} />
                         </td>
                       </tr>
                     );
@@ -895,15 +882,6 @@ function TradeFocus({ trade }: { trade: Trade }) {
       </dl>
     </div>
   );
-}
-
-function PlanCell({ ok, label }: { ok: boolean; label: string }) {
-  return <span className={ok ? "tone-gain" : "tone-loss"}>{label}</span>;
-}
-
-function LoggedCell({ value, ok }: { value: string | null; ok: boolean | null }) {
-  if (!value || ok == null) return <span className="text-[#C9B8A5]/55">—</span>;
-  return <span className={ok ? "tone-gain" : "tone-loss"}>{value}</span>;
 }
 
 function OutcomePill({ outcome }: { outcome: string }) {

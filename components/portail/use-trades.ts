@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePortal } from "@/components/portail/portal-context";
+import { getMemberBook } from "@/lib/mentor-actions";
+import type { JournalBook } from "@/lib/journal/book";
 import { seedTrades } from "@/lib/journal/seed";
 import { MONTHS, RULES, sortTrades } from "@/lib/journal/stats";
 import type { Direction, JournalMode, Outcome, Trade, YesNo } from "@/lib/journal/types";
@@ -29,13 +32,7 @@ export type TradeDraft = {
   discipline: string;
 };
 
-type Book = {
-  added: Trade[];
-  overrides: Record<string, Trade>;
-  hidden: number[];
-};
-
-const emptyBook: Book = { added: [], overrides: {}, hidden: [] };
+const emptyBook: JournalBook = { added: [], overrides: {}, hidden: [] };
 
 function yesNo(value: unknown): YesNo {
   return value === "Oui" || value === "Non" ? value : "";
@@ -99,10 +96,10 @@ function annotate(trades: Trade[]) {
   return sortTrades([...stamped.values()]);
 }
 
-function readBook(raw: string | null): Book {
+function readBook(raw: string | null): JournalBook {
   if (!raw) return emptyBook;
   try {
-    const parsed = JSON.parse(raw) as Book | Trade[];
+    const parsed = JSON.parse(raw) as JournalBook | Trade[];
     if (Array.isArray(parsed)) return { added: parsed.map((trade) => normalize(trade)), overrides: {}, hidden: [] };
     return {
       added: Array.isArray(parsed.added) ? parsed.added.map((trade) => normalize(trade)) : [],
@@ -199,35 +196,75 @@ function toTrade(draft: TradeDraft, id: number): Trade {
 }
 
 export function useTrades() {
-  const [book, setBook] = useState<Book>(emptyBook);
+  const { subject } = usePortal();
+  const reading = subject != null;
+  const [book, setBook] = useState<JournalBook>(emptyBook);
   const [ready, setReady] = useState(false);
+  const [denied, setDenied] = useState(false);
+  const [scope, setScope] = useState(subject);
+
+  if (scope !== subject) {
+    setScope(subject);
+    setBook(emptyBook);
+    setReady(false);
+    setDenied(false);
+  }
 
   useEffect(() => {
-    const next = readBook(window.localStorage.getItem(STORAGE_KEY));
-    setBook(next);
+    let cancelled = false;
+    if (subject) {
+      getMemberBook(subject).then((result) => {
+        if (cancelled) return;
+        if (!result.ok) {
+          setBook(emptyBook);
+          setDenied(true);
+          setReady(true);
+          return;
+        }
+        setBook(result.book);
+        setDenied(false);
+        setReady(true);
+      });
+      return () => {
+        cancelled = true;
+      };
+    }
+    setBook(readBook(window.localStorage.getItem(STORAGE_KEY)));
+    setDenied(false);
     setReady(true);
-  }, []);
+    return () => {
+      cancelled = true;
+    };
+  }, [subject]);
 
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || reading) return;
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(book));
-  }, [book, ready]);
+  }, [book, ready, reading]);
 
   const hidden = new Set(book.hidden);
-  const trades = annotate([
-    ...seedTrades
-      .filter((trade) => !hidden.has(trade.id))
-      .map((trade) => book.overrides[String(trade.id)] ?? normalize(trade)),
-    ...book.added,
-  ]);
+  const trades = annotate(
+    reading
+      ? ready && !denied
+        ? book.added.map((trade) => normalize(trade))
+        : []
+      : [
+          ...seedTrades
+            .filter((trade) => !hidden.has(trade.id))
+            .map((trade) => book.overrides[String(trade.id)] ?? normalize(trade)),
+          ...book.added,
+        ],
+  );
 
   function addTrade(draft: TradeDraft) {
+    if (reading) return 0;
     const id = Date.now();
     setBook((current) => ({ ...current, added: [...current.added, toTrade(draft, id)] }));
     return id;
   }
 
   function updateTrade(id: number, draft: TradeDraft) {
+    if (reading) return;
     const next = toTrade(draft, id);
     setBook((current) => {
       if (current.added.some((trade) => trade.id === id)) {
@@ -238,6 +275,7 @@ export function useTrades() {
   }
 
   function removeTrade(id: number) {
+    if (reading) return;
     setBook((current) => {
       if (current.added.some((trade) => trade.id === id)) {
         return { ...current, added: current.added.filter((trade) => trade.id !== id) };
@@ -249,8 +287,18 @@ export function useTrades() {
   }
 
   function restoreHidden() {
+    if (reading) return;
     setBook((current) => ({ ...current, hidden: [] }));
   }
 
-  return { trades, addTrade, updateTrade, removeTrade, hiddenCount: book.hidden.length, restoreHidden };
+  return {
+    trades,
+    addTrade,
+    updateTrade,
+    removeTrade,
+    hiddenCount: reading ? 0 : book.hidden.length,
+    restoreHidden,
+    readonly: reading,
+    denied: reading && denied,
+  };
 }
